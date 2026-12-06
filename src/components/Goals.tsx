@@ -54,14 +54,14 @@ const rise = (delay = 0) => ({
   transition: { delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
 });
 
-const label = 'text-xs text-ink-3';
+const label = 'label text-ink-3';
 
 export function Goals({ onContact }: { onContact?: () => void }) {
   const { t } = useLang();
 
   return (
     <Section id="goals" eyebrow={t('section.goals')} title={t('section.goals.title')}>
-      <PullQuote key={t('goals.intro')} text={t('goals.intro')} className="-mt-2 mb-20 max-w-4xl font-serif text-3xl leading-[1.2] text-ink sm:text-[2.6rem]" />
+      <PullQuote key={t('goals.intro')} text={t('goals.intro')} className="-mt-2 mb-20 max-w-4xl font-serif text-[1.75rem] leading-[1.25] font-[350] tracking-[-0.018em] text-ink sm:text-[2.25rem]" />
 
       <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         {/* Roadmap, read like a table of contents: one ruled line per step, the goal set in vermilion. */}
@@ -77,7 +77,7 @@ export function Goals({ onContact }: { onContact?: () => void }) {
                     {s.n}
                   </span>
                   <div>
-                    <span className={`inline-flex items-center gap-2 text-xs ${goal ? 'text-accent' : now ? 'text-good' : 'text-ink-3'}`}>
+                    <span className={`inline-flex items-center gap-2 label ${goal ? 'text-accent' : now ? 'text-good' : 'text-ink-3'}`}>
                       {now && <span className="size-1.5 rounded-full bg-good" aria-hidden="true" />}
                       {t(`goals.s${s.n}.tag` as const)}
                     </span>

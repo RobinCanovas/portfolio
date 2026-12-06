@@ -244,7 +244,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
             className="absolute flex items-baseline gap-3 whitespace-nowrap"
             style={{ left: L.caption.x, top: L.caption.y, opacity: built ? 1 : 0, ...at(0, 700) }}
           >
-            <span className="font-mono text-[11px] tracking-[0.25em] text-ink-3 uppercase">{t('intro.fig')}</span>
+            <span className="label text-ink-3">{t('intro.fig')}</span>
             <span className="font-serif text-xl text-ink-2 italic sm:text-2xl">{t('intro.caption')}</span>
           </p>
 
@@ -408,7 +408,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
           skip();
         }}
         style={{ opacity: built && !gone ? 1 : 0, transition: `opacity 400ms ${EASE} ${gone ? 0 : 500}ms` }}
-        className="absolute top-5 right-5 rounded-full px-4 py-1.5 font-mono text-[11px] tracking-widest text-ink-3 uppercase hover:text-ink focus-visible:opacity-100 sm:top-7 sm:right-8"
+        className="absolute top-5 right-5 rounded-full px-4 py-1.5 label text-ink-3 hover:text-ink focus-visible:opacity-100 sm:top-7 sm:right-8"
       >
         {t('intro.skip')}
       </button>
