@@ -1,8 +1,47 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useLang } from '../i18n';
 import type { Company } from '../types';
+
+const easeSoft = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * A title whose words rise out of their own line, one after the other, like type being set.
+ * Real spaces between words keep the accessible name readable. Animates when a parent motion
+ * element switches to its "show" variant.
+ */
+export function MaskedWords({ text, stagger = 0.05, delay = 0.1 }: { text: string; stagger?: number; delay?: number }) {
+  const words = text.split(' ');
+  return (
+    <motion.span variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }} className="inline">
+      {words.map((word, i) => (
+        <Fragment key={i}>
+          <span className="mask-line">
+            <motion.span
+              variants={{ hidden: { y: '110%' }, show: { y: '0%', transition: { duration: 0.9, ease: easeSoft } } }}
+              className="inline-block"
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 && ' '}
+        </Fragment>
+      ))}
+    </motion.span>
+  );
+}
+
+/** A hairline that draws itself from the left when its parent motion element shows. */
+export function DrawnRule({ className = '' }: { className?: string }) {
+  return (
+    <motion.span
+      aria-hidden="true"
+      variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.1, ease: easeSoft } } }}
+      className={`block h-px origin-left ${className}`}
+    />
+  );
+}
 
 export function Section({
   id,
@@ -15,19 +54,22 @@ export function Section({
   title: string;
   children: ReactNode;
 }) {
-  // Eyebrows are written "05 · Label": only the label is shown.
-  const label = eyebrow.split(' · ')[1] ?? eyebrow;
+  // Eyebrows are written "05 · Label": the folio in italic, then the label.
+  const [index, label] = eyebrow.split(' · ');
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <motion.header
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }}
-        viewport={{ once: true, margin: '-80px' }}
-        className="mb-10 sm:mb-14"
-      >
-        <p className="text-sm font-medium text-accent">{label}</p>
-        <h2 id={`${id}-title`} className="mt-2 font-serif text-5xl leading-[1.05] tracking-[-0.01em] text-ink sm:text-6xl">
-          {title}
+      <motion.header initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} className="mb-10 sm:mb-14">
+        {/* Running head, like the top of a chapter in a printed report: a full rule, the folio, the rubric. */}
+        <DrawnRule className="bg-ink/80" />
+        <motion.p
+          variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6, delay: 0.25 } } }}
+          className="mt-3 flex items-baseline gap-3"
+        >
+          {label && <span className="font-serif text-lg text-accent italic tabular-nums">{index}</span>}
+          <span className="label text-ink-3">{label ?? eyebrow}</span>
+        </motion.p>
+        <h2 id={`${id}-title`} className="mt-5 font-serif text-5xl leading-[1.02] tracking-[-0.025em] text-ink sm:text-[4.25rem]">
+          <MaskedWords text={title} />
         </h2>
       </motion.header>
       {children}
@@ -40,7 +82,7 @@ export function Badge({ children, active = false }: { children: ReactNode; activ
   return (
     <span
       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs whitespace-nowrap ${
-        active ? 'border-ink bg-ink text-paper' : 'border-ink/15 bg-transparent text-ink-2'
+        active ? 'border-navy bg-navy text-paper' : 'border-ink/15 bg-transparent text-ink-2'
       }`}
     >
       {children}
@@ -99,7 +141,7 @@ function Monogram({ company, size }: { company: Company; size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label={`${company.name} logo`} className="shrink-0">
       <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="8" fill="#fbfaf6" stroke="#1b1915" strokeOpacity=".18" strokeWidth="1.5" />
-      <text x="24" y="30" textAnchor="middle" fontFamily="'Instrument Serif', Georgia, serif" fontSize={company.monogram.length > 2 ? 16 : 20} fill="#1b1915">
+      <text x="24" y="30" textAnchor="middle" fontFamily="'Newsreader Variable', Georgia, serif" fontSize={company.monogram.length > 2 ? 16 : 20} fill="#1b1915">
         {company.monogram}
       </text>
     </svg>
@@ -154,7 +196,7 @@ export function Modal({
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
-      previouslyFocused?.focus();
+        previouslyFocused?.focus();
     };
   }, [open]);
 
@@ -162,7 +204,7 @@ export function Modal({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30 p-0 sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-navy/45 p-0 sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
