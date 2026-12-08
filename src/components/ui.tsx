@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useLang } from '../i18n';
 import type { Company } from '../types';
+import { lockScroll } from '../lib/smoothScroll';
 
 const easeSoft = [0.16, 1, 0.3, 1] as const;
 
@@ -173,6 +174,7 @@ export function Modal({
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
+    lockScroll(true);
     panelRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -196,7 +198,8 @@ export function Modal({
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
-        previouslyFocused?.focus();
+      lockScroll(false);
+      previouslyFocused?.focus();
     };
   }, [open]);
 
@@ -216,6 +219,7 @@ export function Modal({
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
+            data-lenis-prevent
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}

@@ -13,11 +13,13 @@ import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
 import { HYPER_EVENT, triggerHyperMode, useKonami, usePauseOffscreen } from './components/fx/effects';
 import { Intro, IntroContext, shouldPlayIntro } from './components/fx/Intro';
-import { BackToTop, LocalTime } from './components/fx/Extras';
+import { BackToTop } from './components/fx/Extras';
 import { StackLine } from './components/fx/StackLine';
 import { AnimatePresence, motion } from 'framer-motion';
 import { findExperience, findProject, profile } from './data/profile';
 import type { Domain } from './types';
+import { scrollToTarget, startSmoothScroll } from './lib/smoothScroll';
+import { Colophon } from './components/Colophon';
 
 const ExperiencePage = lazy(() => import('./pages/ExperiencePage').then((m) => ({ default: m.ExperiencePage })));
 const ProjectPage = lazy(() => import('./pages/ProjectPage').then((m) => ({ default: m.ProjectPage })));
@@ -78,6 +80,7 @@ function Portfolio() {
   const { t } = useLang();
   useKonami(triggerHyperMode);
   usePauseOffscreen();
+  useEffect(() => startSmoothScroll(), []);
   const route = useRoute();
   const content = useContent();
 
@@ -123,14 +126,14 @@ function Portfolio() {
     const fromPage = previousRoute.current !== 'home';
     previousRoute.current = route.name;
     if (route.name !== 'home') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      scrollToTarget(0, true);
       return;
     }
     if (route.anchor) {
       const el = document.getElementById(route.anchor);
-      el?.scrollIntoView({ behavior: fromPage ? ('instant' as ScrollBehavior) : 'smooth', block: 'start' });
+      if (el) scrollToTarget(el, fromPage);
     } else if (fromPage) {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      scrollToTarget(0, true);
     }
   }, [route]);
 
@@ -172,7 +175,12 @@ function Portfolio() {
       <Navbar key={route.name} onHome={route.name === 'home'} onFilter={filterProjects} onOpenExperience={openExperience} onFocusProject={openProject} onContact={openContact} onPalette={openPalette} />
       <main id="main" tabIndex={-1} className="outline-none">
         {page ? (
-          <Suspense fallback={<div className="min-h-screen" />}>{page}</Suspense>
+          <Suspense fallback={<div className="min-h-screen" />}>
+            {/* Detail pages come in like a turned page: a short rise and fade. */}
+            <motion.div key={page.key} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+              {page}
+            </motion.div>
+          </Suspense>
         ) : (
           <>
             <Hero onContact={openContact} />
@@ -184,23 +192,14 @@ function Portfolio() {
             <Goals onContact={openContact} />
           </>
         )}
-        <Contact open={contactOpen} onOpen={openContact} onClose={closeContact} />
       </main>
       <CommandPalette open={paletteOpen} onClose={closePalette} onOpenExperience={openExperience} onFocusProject={openProject} onContact={openContact} />
       <BackToTop />
-      <footer className="border-t border-ink/10 py-8 font-mono text-xs text-ink-3">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
-          <span>
-            © {new Date().getFullYear()} {profile.name} · {t('footer.built')}
-          </span>
-          <span className="flex items-center gap-4">
-            <LocalTime />
-            <button type="button" onClick={openPalette} className="underline decoration-dotted underline-offset-4 hover:text-ink-2">
-              Ctrl K
-            </button>
-          </span>
-        </div>
-      </footer>
+      {/* The page closes on night-blue stock: contact, then the colophon. */}
+      <div className="theme-night">
+        <Contact open={contactOpen} onOpen={openContact} onClose={closeContact} />
+        <Colophon onPalette={openPalette} />
+      </div>
     </IntroContext.Provider>
   );
 }
