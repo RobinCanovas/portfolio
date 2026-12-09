@@ -52,8 +52,8 @@ export const fr: FrOverlay = {
     status: 'Ouvert aux opportunités',
     currentRole: 'Développeur web @ Éditions Ellipses',
     pitch:
-      'Solide en maths comme en informatique, je construis un profil généraliste avec un master sélectif ou une grande école en ligne de mire. En parallèle de mes études, je transforme déjà des besoins métier en logiciels fiables, y compris pour une filiale de BNP Paribas et d’EDF. La suite : la data, l’IA et la finance.',
-    ambition: 'Mon projet d’études : après le BUT, un master sélectif ou une grande école, pour approfondir les maths, la data et la prise de décision. À plus long terme, je vise des métiers exigeants où la technologie éclaire les décisions, sans me fermer de portes.',
+      'Solide en maths comme en informatique, je construis un profil généraliste avec un projet d’études clair : une L3 à l’université, puis un master sélectif, la MIAGE en tête. En parallèle de mes études, je transforme déjà des besoins métier en logiciels fiables, y compris pour une filiale de BNP Paribas et d’EDF. La suite : la data, l’IA et la finance.',
+    ambition: 'Étudiant à l’interface de l’informatique et des mathématiques appliquées, je vise la data/IA, la finance et le conseil. Mon projet d’études : après le BUT, une L3 à l’université, puis un master sélectif, la MIAGE en tête, pour approfondir les maths, la data et la prise de décision.',
   },
 
   companies: {
@@ -327,6 +327,76 @@ export const fr: FrOverlay = {
         { title: 'Erreur', detail: 'Erreur quadratique moyenne entre prédictions et points.' },
         { title: 'Gradient', detail: 'Dérivées partielles de l’erreur par rapport à w et b.' },
         { title: 'Mise à jour', detail: 'θ ← θ − η·∇E, répété jusqu’à ce que l’erreur ne baisse plus.' },
+      ],
+    },
+    'lobbying-graph': {
+      title: 'Graphe de connaissances du lobbying financier en France',
+      context: 'IUT d’Orsay · Représentation de connaissances sur le Web, en binôme',
+      description:
+        'Quelles banques, assurances et fédérations financières déclarent faire du lobbying, auprès de quels ministères et sur quelles décisions ? Un graphe de connaissances construit à partir de données ouvertes (répertoire de la HATVP, Sirene), interrogeable en SPARQL.',
+      problem:
+        'Le répertoire des représentants d’intérêts de la HATVP est public mais difficile à lire : des milliers de déclarations, des fédérations imbriquées dans d’autres, aucun lien avec les codes d’activité des entreprises. L’objectif : répondre à des questions précises, dont certaines ne trouvent leur réponse complète que grâce à l’inférence.',
+      outcome: [
+        'Une conversion Python rejouable des données du secteur financier en RDF : 432 organisations et environ 27 000 triplets pour 2024 et 2025.',
+        'Une ontologie OWL avec des hiérarchies à plusieurs niveaux, une propriété de rattachement transitive et la chaîne des codes NAF.',
+        'Des requêtes SPARQL vérifiées avec un raisonneur OWL-RL, comme « par quelles fédérations, directes ou indirectes, cette banque est-elle représentée ? ».',
+        'En cours : l’enrichissement par Wikidata, puis une application web pensée pour un citoyen non spécialiste.',
+      ],
+      highlights: ['RDF, OWL et SPARQL', 'Inférence avec un raisonneur OWL-RL', 'Données ouvertes : HATVP et Sirene'],
+      build: [
+        { title: 'Sources', detail: 'Répertoire de la HATVP et base Sirene, en données ouvertes.' },
+        { title: 'Conversion', detail: 'Script Python (rdflib) qui transforme les déclarations en triplets RDF.' },
+        { title: 'Ontologie', detail: 'Classes et propriétés en OWL, libellées en français et en anglais.' },
+        { title: 'GraphDB', detail: 'Graphe chargé avec le jeu de règles OWL2-RL pour inférer de nouveaux faits.' },
+        { title: 'SPARQL', detail: 'Une requête commentée par question à laquelle le graphe doit répondre.' },
+      ],
+    },
+    'credit-scoring': {
+      title: 'Scoring de crédit : où un prêteur doit-il placer son seuil ?',
+      context: 'Personnel · Data et finance, en binôme, en cours',
+      description:
+        'Un organisme de crédit à la consommation veut ajuster son seuil d’acceptation : quel seuil maximise le profit attendu, et que perd-il si le modèle se trompe ? Une analyse sur données publiques (30 000 clients de cartes de crédit, UCI).',
+      problem:
+        'Passer d’une prédiction à une décision : un modèle de défaut ne sert que s’il dit au prêteur qui accepter, avec des hypothèses de marge et de perte posées clairement.',
+      outcome: [
+        'La règle de décision écrite avant tout modèle : accepter quand (1 − p)·m − p·L > 0.',
+        'Un plan sur cinq semaines : exploration, régression logistique, comparaison et calibration des modèles, courbe profit-seuil, puis une note de 2 pages.',
+        'Le travail réparti entre nous deux et relu par pull requests, pour que l’historique montre qui a fait quoi.',
+        'Aucun résultat n’est publié avant d’avoir été calculé.',
+      ],
+      highlights: ['Probabilité de défaut', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
+      build: [
+        { title: 'Données', detail: 'Jeu de données UCI « Default of Credit Card Clients », téléchargé par le notebook.' },
+        { title: 'Exploration', detail: 'Notebook pandas et premiers graphiques.' },
+        { title: 'Modèles', detail: 'Régression logistique, puis arbres boostés, comparés et calibrés.' },
+        { title: 'Décision', detail: 'Seuil optimal, sensibilité aux hypothèses, vérification d’équité.' },
+      ],
+      maths: [
+        {
+          title: 'Quand un prêt vaut-il la peine ?',
+          text: 'p est la probabilité de défaut estimée, m la marge si le client rembourse et L la perte s’il fait défaut. Le seuil dépend d’abord du rapport entre marge et perte, que l’analyse fait varier.',
+        },
+      ],
+    },
+    'training-app': {
+      title: 'Application d’entraînement : musculation, course et nutrition',
+      context: 'Personnel · Application web progressive',
+      description:
+        'Une application web pensée pour le mobile, pour planifier et suivre un programme de plusieurs semaines en musculation, course à pied et nutrition : suggestions de progression, objectifs caloriques adaptatifs, statistiques et sauvegardes automatiques. Sans serveur ni compte.',
+      problem: 'Suivre un programme structuré jour après jour sur un téléphone, même hors ligne, sans confier ses données personnelles à un service en ligne.',
+      outcome: [
+        'Journal de musculation avec suggestions de double progression et minuteur de repos ; journal de course avec allure, dénivelé et fréquence cardiaque.',
+        'Un objectif calorique quotidien qui s’adapte, calibré sur les données de l’utilisateur.',
+        'Des statistiques : courbe de poids face à l’objectif, charges, kilomètres par semaine.',
+        'Installable et utilisable hors ligne, avec export JSON et sauvegardes locales automatiques.',
+      ],
+      highlights: ['React et état local', 'Application web progressive hors ligne', 'Tests de bout en bout avec Playwright'],
+      build: [
+        { title: 'Interface', detail: 'React 18 et Tailwind CSS, regroupés par esbuild en une seule page.' },
+        { title: 'État', detail: 'Store externe enregistré dans le localStorage, avec export et import JSON.' },
+        { title: 'Calculs', detail: 'Modules purs pour les objectifs, les estimations, l’analyse des imports et le budget.' },
+        { title: 'Tests', detail: 'Tests Playwright de bout en bout sur des écrans de 390 px et 360 px.' },
+        { title: 'Publication', detail: 'GitHub Pages, installable sur l’écran d’accueil.' },
       ],
     },
     'neural-network': {

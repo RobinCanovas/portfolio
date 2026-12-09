@@ -14,8 +14,8 @@ export const profile = {
   status: 'Open to opportunities',
   currentRole: 'Web Developer @ Éditions Ellipses',
   pitch:
-    'Strong in maths as well as computing, I’m building a generalist profile with a selective master’s programme or a grande école in sight. Alongside my studies, I already turn business requirements into reliable software, including for a subsidiary of BNP Paribas and EDF. Next: data, AI and finance.',
-  ambition: 'My study project: after the BUT, a selective master’s or a grande école, to go deeper into maths, data and decision-making. In the long run, I want demanding roles where technology informs decisions, without closing any doors.',
+    'Strong in maths as well as computing, I’m building a generalist profile with a clear study plan: an L3 at university, then a selective master’s, MIAGE first. Alongside my studies, I already turn business requirements into reliable software, including for a subsidiary of BNP Paribas and EDF. Next: data, AI and finance.',
+  ambition: 'Student at the intersection of computer science and applied mathematics, aiming for data/AI, finance and consulting. My study project: after the BUT, an L3 at university, then a selective master’s, MIAGE first, to go deeper into maths, data and decision-making.',
   /** Head-and-shoulders portrait, 4:5, framed on the face. */
   portrait: './robin-canovas.jpg',
   /** Tight square crop for small round avatars. */
@@ -486,6 +486,94 @@ export const projects: Project[] = [
     demoUrl: 'https://aeroboat-france.com',
   },
   {
+    id: 'lobbying-graph',
+    domain: 'data',
+    featured: true,
+    title: 'Knowledge graph of financial lobbying in France',
+    context: 'IUT d’Orsay · Web knowledge representation, team of 2',
+    year: '2026',
+    description:
+      'Which banks, insurers and financial federations declare lobbying, towards which ministries and on which decisions? A knowledge graph built from open data (HATVP register, Sirene), queryable in SPARQL.',
+    problem:
+      'The French lobbying register (HATVP) is public but hard to read: thousands of declarations, federations nested in other federations, no link with business activity codes. The goal is to answer precise questions, including some that only inference can fully answer.',
+    outcome: [
+      'A replayable Python conversion of the finance-sector data to RDF: 432 organisations and about 27,000 triples for 2024 and 2025.',
+      'An OWL ontology with multi-level hierarchies, a transitive affiliation property and the chain of NAF activity codes.',
+      'SPARQL queries checked with an OWL-RL reasoner, such as “which federations represent this bank, directly or indirectly?”.',
+      'In progress: Wikidata enrichment, then a web app for citizens who are not specialists.',
+    ],
+    highlights: ['RDF, OWL & SPARQL', 'Inference with an OWL-RL reasoner', 'Open data: HATVP & Sirene'],
+    build: [
+      { icon: 'file', title: 'Sources', detail: 'HATVP register and Sirene directory, both open data.' },
+      { icon: 'code', title: 'Conversion', detail: 'Python script (rdflib) that turns the declarations into RDF triples.' },
+      { icon: 'layout', title: 'Ontology', detail: 'Classes and properties in OWL, labelled in French and English.' },
+      { icon: 'database', title: 'GraphDB', detail: 'Graph loaded with the OWL2-RL ruleset to infer new facts.' },
+      { icon: 'search', title: 'SPARQL', detail: 'One commented query per question the graph must answer.' },
+    ],
+    stack: ['Python'],
+    repoUrl: 'https://github.com/RobinCanovas/rcw-lobbying-finance',
+  },
+  {
+    id: 'credit-scoring',
+    domain: 'finance',
+    title: 'Credit scoring: where should a lender set its threshold?',
+    context: 'Personal · Data & finance, team of 2, in progress',
+    year: '2026',
+    description:
+      'A consumer-credit lender wants to adjust its acceptance threshold: which threshold maximises expected profit, and what does it lose if the model is wrong? An analysis on public data (30,000 credit-card clients, UCI).',
+    problem:
+      'Go from a prediction to a decision: a default model is only useful once it tells the lender whom to accept, under margin and loss assumptions stated openly.',
+    outcome: [
+      'The decision rule written down before any model: accept when (1 − p)·m − p·L > 0.',
+      'A five-week plan: exploration, logistic regression, model comparison and calibration, profit-versus-threshold curve, then a 2-page memo.',
+      'Work split between the two of us and reviewed through pull requests, so the history shows who did what.',
+      'No result is published before it has been computed.',
+    ],
+    highlights: ['Probability of default', 'Expected profit vs threshold', 'Explicit assumptions, public data'],
+    build: [
+      { icon: 'file', title: 'Data', detail: 'UCI “Default of Credit Card Clients” dataset, downloaded by the notebook.' },
+      { icon: 'search', title: 'Exploration', detail: 'pandas notebook and first charts.' },
+      { icon: 'cpu', title: 'Models', detail: 'Logistic regression, then boosted trees, compared and calibrated.' },
+      { icon: 'check', title: 'Decision', detail: 'Optimal threshold, sensitivity to the assumptions, fairness check.' },
+    ],
+    stack: ['Python', 'Maths', 'AI'],
+    repoUrl: 'https://github.com/RobinCanovas/Project-finance-credit-scoring',
+    maths: [
+      {
+        title: 'When is a loan worth granting?',
+        formula: '(1 − p)·m − p·L > 0   ⟺   p < m / (m + L)',
+        text: 'p is the estimated probability of default, m the margin if the client repays and L the loss if they default. The threshold depends first on the ratio between margin and loss, which the analysis makes vary.',
+      },
+    ],
+  },
+  {
+    id: 'training-app',
+    domain: 'dev',
+    title: 'Training app: strength, running and nutrition',
+    context: 'Personal · Progressive web app',
+    year: '2026',
+    description:
+      'A mobile-first web app to plan and track a multi-week programme of strength training, running and nutrition, with progression suggestions, adaptive calorie targets, statistics and automatic backups. No server, no account.',
+    problem: 'Follow a structured programme day after day on a phone, even offline, without handing personal data to an online service.',
+    outcome: [
+      'Gym log with double-progression suggestions and a rest timer; run log with pace, elevation and heart rate.',
+      'A daily calorie target that adapts, calibrated on the user’s own data.',
+      'Statistics: weight trend against the target curve, lifts, weekly kilometres.',
+      'Installable and usable offline, with JSON export and automatic local backups.',
+    ],
+    highlights: ['React & local state', 'Offline progressive web app', 'End-to-end tests with Playwright'],
+    build: [
+      { icon: 'layout', title: 'Interface', detail: 'React 18 and Tailwind CSS, bundled with esbuild into a single page.' },
+      { icon: 'database', title: 'State', detail: 'External store persisted in localStorage, with JSON export and import.' },
+      { icon: 'cpu', title: 'Calculations', detail: 'Pure modules for targets, estimates, parsing and budget.' },
+      { icon: 'check', title: 'Tests', detail: 'Playwright end-to-end tests on 390 px and 360 px screens.' },
+      { icon: 'rocket', title: 'Publishing', detail: 'GitHub Pages, installable on the home screen.' },
+    ],
+    stack: ['React', 'JavaScript'],
+    demoUrl: 'https://robincanovas.github.io/Training-app/',
+    repoUrl: 'https://github.com/RobinCanovas/Training-app',
+  },
+  {
     id: 'gradient-descent',
     domain: 'data',
     title: 'Gradient descent, visualised',
@@ -901,25 +989,21 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-/** Schools targeted after the BUT (parallel admissions). Logos: local file first, then Wikimedia. */
-export const targetSchools = [
-  { id: 'paris-saclay', name: 'Université Paris-Saclay', logos: ['./logos/paris-saclay.png', 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_Universit%C3%A9_Paris-Saclay_2019-12.svg'] },
-  { id: 'sorbonne', name: 'Sorbonne Université', logos: ['https://upload.wikimedia.org/wikipedia/commons/0/0e/Logo_of_Sorbonne_University.svg'] },
+/**
+ * Universities targeted after the BUT: an L3 next year, then a master's (MIAGE first).
+ * Logos: local file first, then Wikimedia.
+ */
+export const targetSchools: { id: string; name: string; logos: string[] }[] = [
   { id: 'dauphine', name: 'Université Paris Dauphine-PSL', logos: ['./logos/dauphine.png', 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Dauphine_logo_2019_-_Bleu.png'] },
+  { id: 'paris-saclay', name: 'Université Paris-Saclay', logos: ['./logos/paris-saclay.png', 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_Universit%C3%A9_Paris-Saclay_2019-12.svg'] },
+  { id: 'paris-1', name: 'Université Paris 1 Panthéon-Sorbonne', logos: ['./logos/paris1.svg', 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Logo_Universit%C3%A9_Paris_1_Panth%C3%A9on-Sorbonne_2024.svg'] },
+  { id: 'sorbonne', name: 'Sorbonne Université', logos: ['https://upload.wikimedia.org/wikipedia/commons/0/0e/Logo_of_Sorbonne_University.svg'] },
   { id: 'paris-cite', name: 'Université Paris Cité', logos: ['./logos/paris-cite.png', 'https://u-paris.fr/wp-content/uploads/2026/01/logo-universite-paris-cite.png'] },
-  { id: 'centrale', name: 'CentraleSupélec', logos: ['./logos/centralesupelec.svg', 'https://upload.wikimedia.org/wikipedia/commons/b/b3/Ecole_Centrale_Supelec_logo.svg'] },
-  { id: 'centrale-med', name: 'Centrale Méditerranée', logos: ['https://upload.wikimedia.org/wikipedia/commons/6/60/Logo_Centrale_M%C3%A9diterrann%C3%A9e.png'] },
-  { id: 'ensta', name: 'ENSTA Paris', logos: ['https://upload.wikimedia.org/wikipedia/commons/4/45/Logo_ENSTA_Paris.jpg'] },
-  { id: 'ensae', name: 'ENSAE Paris', logos: ['https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/LOGO-ENSAE.png/500px-LOGO-ENSAE.png'] },
-  { id: 'essec', name: 'ESSEC Business School', logos: ['https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_essec2.svg'] },
-  { id: 'escp', name: 'ESCP Business School', logos: ['https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/ESCP_LOGO_CMJN.png/500px-ESCP_LOGO_CMJN.png'] },
-  { id: 'telecom-paris', name: 'Télécom Paris', logos: ['./logos/telecom-paris.svg'] },
-  { id: 'telecom-sudparis', name: 'Télécom SudParis', logos: ['./logos/telecom-sudparis.svg', 'https://upload.wikimedia.org/wikipedia/fr/1/1d/Logo_T%C3%A9l%C3%A9com_SudParis.svg'] },
 ];
 
 export const languages = [
   { name: 'French', level: 'Native', code: 'FR' },
-  { name: 'English', level: 'B2', code: 'EN' },
+  { name: 'English', level: 'B1', code: 'EN' },
   { name: 'Spanish', level: 'B1', code: 'ES' },
 ];
 

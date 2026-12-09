@@ -114,7 +114,7 @@ export function Goals({ onContact }: { onContact?: () => void }) {
       <div className="mt-20">
         <h3 className={label}>{t('goals.schools')}</h3>
         <p className="mt-2 text-sm text-ink-2">{t('goals.schoolsNote')}</p>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {targetSchools.map((s, i) => (
             <motion.li
               key={s.id}
@@ -124,9 +124,8 @@ export function Goals({ onContact }: { onContact?: () => void }) {
               <span className="flex h-28 items-center justify-center px-7 py-6">
                 <SchoolLogo sources={s.logos} name={s.name} />
               </span>
-              <span className="flex items-center justify-between gap-2 border-t border-ink/10 px-4 py-3">
-                <span className="truncate font-serif text-[17px] leading-tight text-ink">{s.name}</span>
-                <span className="font-mono text-[10px] text-ink-4">{String(i + 1).padStart(2, '0')}</span>
+              <span className="flex flex-1 items-center border-t border-ink/10 px-4 py-3">
+                <span className="font-serif text-[16px] leading-tight text-ink">{s.name}</span>
               </span>
             </motion.li>
           ))}
