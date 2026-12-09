@@ -62,6 +62,9 @@ describe('profile data', () => {
     for (const p of projects.filter((x) => x.demoUrl)) {
       expect(p.demoUrl).toMatch(/^(https:\/\/|\.\/projects\/)/);
     }
+    for (const p of projects.filter((x) => x.repoUrl)) {
+      expect(p.repoUrl).toMatch(/^https:\/\/github\.com\/RobinCanovas\//);
+    }
     expect(links.cv).toBe('./Robin-Canovas-CV-EN.pdf');
   });
 

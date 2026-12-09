@@ -881,6 +881,110 @@ function Cuve() {
   );
 }
 
+/** Lobbying knowledge graph: organisations get linked, then the reasoner infers the indirect link. */
+function KnowledgeGraph() {
+  const nodes: { x: number; y: number; r: number; c: string; label: string }[] = [
+    { x: 70, y: 112, r: 9, c: F, label: 'BNK' },
+    { x: 150, y: 70, r: 8, c: C, label: 'FED' },
+    { x: 238, y: 40, r: 8, c: C, label: 'FED' },
+    { x: 246, y: 118, r: 8, c: E, label: 'MIN' },
+  ];
+  const edges: [number, number][] = [
+    [0, 1],
+    [1, 2],
+    [0, 3],
+  ];
+  return (
+    <Frame hue={[C, F]}>
+      {() => (
+        <>
+          {edges.map(([a, b], i) => (
+            <path
+              key={i}
+              d={`M${nodes[a].x} ${nodes[a].y} L${nodes[b].x} ${nodes[b].y}`}
+              stroke={VL}
+              strokeWidth="1.4"
+              pathLength={1}
+              {...st('draw', 0.35 + i * 0.3, { d: 0.5 })}
+            />
+          ))}
+          {/* Inferred: the bank is represented by the top federation too */}
+          <path d="M70 112 Q120 30 238 40" fill="none" stroke={F} strokeWidth="1.6" strokeDasharray="4 4" {...st('fade', 1.45, { do: 0.6 })} />
+          {nodes.map((n, i) => (
+            <g key={i} {...st('pop', 0.05 + i * 0.14, { d: 0.4 })}>
+              <circle cx={n.x} cy={n.y} r={n.r} fill={n.c} />
+              <text x={n.x + n.r + 5} y={n.y + 3} fill={ink(0.55)} fontFamily={MONO} fontSize="8">
+                {n.label}
+              </text>
+            </g>
+          ))}
+          <circle cx="238" cy="40" r="10" fill="none" stroke={F} {...ev('ring', 1.6, { d: 0.9, s: 2.2, peak: 0.5 })} />
+          <text x="22" y="28" fill={ink(0.6)} fontFamily={MONO} fontSize="9" {...st('fade', 0.9, { do: 0.6 })}>
+            SELECT ?federation
+          </text>
+        </>
+      )}
+    </Frame>
+  );
+}
+
+/** Credit scoring: the expected-profit curve is drawn, then the threshold settles on its peak. */
+function CreditThreshold() {
+  return (
+    <Frame hue={[E, F]}>
+      {() => (
+        <>
+          <path d="M40 132 H292 M40 132 V26" stroke={LINE} />
+          <path d="M40 96 H292" stroke={ink(0.12)} strokeDasharray="2 4" />
+          <path d="M44 124 C90 120 120 44 166 42 S250 104 288 126" fill="none" stroke={C} strokeWidth="2.2" strokeLinecap="round" pathLength={1} {...st('draw', 0.2, { d: 1.1 })} />
+          <path d="M166 132 V34" stroke={F} strokeWidth="1.6" {...st('move', 1.2, { x: 70, d: 0.8, e: 'cubic-bezier(0.3, 1.4, 0.5, 1)' })} />
+          <circle cx="166" cy="42" r="4.5" fill={F} stroke={PANEL} strokeWidth="1.5" {...st('pop', 1.95, { d: 0.4 })} />
+          <circle cx="166" cy="42" r="8" fill="none" stroke={F} {...ev('ring', 2, { d: 0.9, s: 2.2, peak: 0.5 })} />
+          <text x="52" y="22" fill={ink(0.6)} fontFamily={MONO} fontSize="9" {...st('fade', 0.4, { do: 0.6 })}>
+            p &lt; m / (m + L)
+          </text>
+          <text x="250" y="146" fill={ink(0.45)} fontFamily={MONO} fontSize="8">
+            t*
+          </text>
+        </>
+      )}
+    </Frame>
+  );
+}
+
+/** Training app: a phone logs the week, kilometres stack up and the weight trend meets its target. */
+function TrainingPhone() {
+  const km = [18, 26, 22, 34, 30, 42];
+  return (
+    <Frame hue={[E, C]}>
+      {() => (
+        <>
+          <rect x="40" y="18" width="78" height="128" rx="12" fill={PANEL} stroke={LINE} />
+          <path d="M68 25 H90" stroke={ink(0.25)} strokeWidth="2" strokeLinecap="round" />
+          {km.map((h, i) => (
+            <rect key={i} x={51 + i * 10} y={118 - h} width="6" height={h} rx="1.5" fill={i === km.length - 1 ? F : C} {...st('rise', 0.15 + i * 0.12, { y: 12, d: 0.45 })} />
+          ))}
+          <path d="M50 124 H108" stroke={LINE} />
+          {[0, 1, 2].map((i) => (
+            <path key={i} d={`M52 ${40 + i * 12} l3 3 l6 -6`} fill="none" stroke={E} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} {...st('draw', 0.9 + i * 0.15, { d: 0.3 })} />
+          ))}
+          {[0, 1, 2].map((i) => (
+            <path key={i} d={`M66 ${42 + i * 12} H${100 - i * 8}`} stroke={ink(0.2)} strokeWidth="2" strokeLinecap="round" />
+          ))}
+          {/* Weight trend against the target curve */}
+          <path d="M150 132 H296 M150 132 V30" stroke={LINE} />
+          <path d="M154 52 L292 104" stroke={ink(0.35)} strokeDasharray="4 4" />
+          <path d="M154 46 L176 58 L196 54 L218 72 L238 76 L262 90 L290 102" fill="none" stroke={F} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" pathLength={1} {...st('draw', 0.6, { d: 1.2 })} />
+          <circle cx="290" cy="102" r="4" fill={F} stroke={PANEL} strokeWidth="1.5" {...st('pop', 1.8, { d: 0.4 })} />
+          <text x="160" y="24" fill={ink(0.6)} fontFamily={MONO} fontSize="9" {...st('fade', 0.3, { do: 0.6 })}>
+            kg · km
+          </text>
+        </>
+      )}
+    </Frame>
+  );
+}
+
 function Generic() {
   const nodes: [number, number][] = [
     [80, 80],
@@ -919,6 +1023,9 @@ const ART: Record<string, () => ReactNode> = {
   debian: RaspberryPi,
   'python-game': Game,
   'wastewater-cuve': Cuve,
+  'lobbying-graph': KnowledgeGraph,
+  'credit-scoring': CreditThreshold,
+  'training-app': TrainingPhone,
 };
 
 export const hasProjectArt = (id: string) => id in ART;

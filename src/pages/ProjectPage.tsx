@@ -239,7 +239,7 @@ export function ProjectPage({ id }: { id: string }) {
         )}
 
         {/* Links */}
-        {(project.demoUrl || exp) && (
+        {(project.demoUrl || project.repoUrl || exp) && (
           <motion.div {...fade()} className="flex flex-wrap gap-3">
             {project.demoUrl && project.demo !== 'cwad' && (
               <a
@@ -249,6 +249,16 @@ export function ProjectPage({ id }: { id: string }) {
                 className="btn-ink inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium"
               >
                 {project.demo === 'sql' ? t('page.proposal') : t('page.liveSite')} <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-line inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium"
+              >
+                {t('page.sourceCode')} <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             )}
             {exp && (
