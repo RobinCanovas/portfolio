@@ -40,7 +40,7 @@ export function Projects({ filter, onFilter }: Props) {
               aria-pressed={on}
               onClick={() => onFilter(domain)}
               className={`inline-flex shrink-0 items-center gap-2 border-b px-1 py-1.5 text-sm transition-colors duration-200 ${
-                on ? 'border-ink text-ink' : 'border-transparent text-ink-3 hover:text-ink'
+                on ? 'border-navy font-medium text-navy' : 'border-transparent text-ink-3 hover:text-ink'
               }`}
             >
               <DomainIcon domain={domain} className="size-3.5" />
