@@ -131,6 +131,8 @@ export interface Project {
   build: BuildStep[];
   stack: Tech[];
   featured?: boolean;
+  /** Kept in the data but not published on the site (e.g. no result to show yet). */
+  hidden?: boolean;
   confidential?: string;
   demoUrl?: string;
   /** Interactive demo rendered inside the project page */

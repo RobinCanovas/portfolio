@@ -16,11 +16,12 @@ interface Props {
 export function Projects({ filter, onFilter }: Props) {
   const { t, lang } = useLang();
   const c = useContent();
-  // Grouped by field, in the order of c.domains; within a field the order of the data is kept.
+  // Featured projects first, in the order of the data; then the rest grouped by field, in the order of c.domains.
   const visible = useMemo(() => {
     if (filter !== 'All') return c.projects.filter((p) => p.domain === filter);
     const rank = (d: Domain) => c.domains.indexOf(d);
-    return [...c.projects].sort((a, b) => rank(a.domain) - rank(b.domain));
+    const key = (p: (typeof c.projects)[number]) => (p.featured ? -1 : rank(p.domain));
+    return [...c.projects].sort((a, b) => key(a) - key(b));
   }, [filter, c.projects, c.domains]);
   const allLabel = lang === 'fr' ? 'Tous' : 'All';
   // Hovering (or focusing) a card tells its illustration's story again.

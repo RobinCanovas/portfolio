@@ -182,6 +182,7 @@ export const experiences: Experience[] = [
     ],
     stack: ['Symfony', 'PHP', 'MySQL'],
     skills: ['PHP', 'Symfony', 'Web development', 'Apache', 'Environment setup'],
+    projectIds: ['ellipses-royalties'],
   },
   {
     id: 'acelys',
@@ -359,7 +360,33 @@ export const experiences: Experience[] = [
   },
 ];
 
-export const projects: Project[] = [
+export const allProjects: Project[] = [
+  {
+    id: 'ellipses-royalties',
+    domain: 'dev',
+    featured: true,
+    title: 'Author royalties module for distributed publishers',
+    context: 'Éditions Ellipses · Apprenticeship',
+    experienceId: 'ellipses',
+    year: '2026',
+    description:
+      'Design and development of a royalties management module, built on DBooker, the publisher’s author portal, and extended to the publishers distributed through Ellipses’ internal platform.',
+    problem:
+      'Author royalties are a sensitive part of publishing: every publisher distributed by Ellipses has to manage its authors’ rights reliably, inside the shared internal platform rather than in separate tools.',
+    outcome: [
+      'A royalties module designed and developed on top of the DBooker author portal.',
+      'The same module opened to the publishers distributed through the platform, each with its own authors.',
+      'Built within the in-house technical team, with its review and testing practices; work in progress.',
+    ],
+    highlights: ['Royalties management', 'Several distributed publishers', 'Symfony · Twig · MySQL', 'In-house team practices'],
+    build: [
+      { icon: 'database', title: 'Data model', detail: 'MySQL schema around publishers, their authors, titles and rights.' },
+      { icon: 'code', title: 'Symfony back end', detail: 'Business rules for the rights, written in PHP within the platform.' },
+      { icon: 'layout', title: 'Twig screens', detail: 'Interfaces for each distributed publisher to manage its authors’ rights.' },
+      { icon: 'user', title: 'DBooker', detail: 'The author portal the module builds on.' },
+    ],
+    stack: ['Symfony', 'PHP', 'MySQL'],
+  },
   {
     id: 'domofinance-mfa',
     domain: 'finance',
@@ -388,6 +415,56 @@ export const projects: Project[] = [
     stack: ['Symfony', 'React', 'API Platform', 'Security', 'Agile'],
     confidential:
       'This project is not showcased in detail on purpose: it runs on a regulated platform of Domofinance (BNP Paribas × EDF), so its code and internals are confidential. What is described here stays at the level of my public LinkedIn profile.',
+  },
+  {
+    id: 'lobbying-graph',
+    domain: 'data',
+    featured: true,
+    title: 'Knowledge graph of financial lobbying in France',
+    context: 'IUT d’Orsay · Web knowledge representation, team of 2',
+    year: '2026',
+    description:
+      'Which banks, insurers and financial federations declare lobbying, towards which ministries and on which decisions? A knowledge graph built from open data (HATVP register, Sirene), queryable in SPARQL.',
+    problem:
+      'The French lobbying register (HATVP) is public but hard to read: thousands of declarations, federations nested in other federations, no link with business activity codes. The goal is to answer precise questions, including some that only inference can fully answer.',
+    outcome: [
+      'A replayable Python conversion of the finance-sector data to RDF: 432 organisations and about 27,000 triples for 2024 and 2025.',
+      'An OWL ontology with multi-level hierarchies, a transitive affiliation property and the chain of NAF activity codes.',
+      'SPARQL queries checked with an OWL-RL reasoner, such as “which federations represent this bank, directly or indirectly?”.',
+      'In progress: Wikidata enrichment, then a web app for citizens who are not specialists.',
+    ],
+    highlights: ['RDF, OWL & SPARQL', 'Inference with an OWL-RL reasoner', 'Open data: HATVP & Sirene'],
+    build: [
+      { icon: 'file', title: 'Sources', detail: 'HATVP register and Sirene directory, both open data.' },
+      { icon: 'code', title: 'Conversion', detail: 'Python script (rdflib) that turns the declarations into RDF triples.' },
+      { icon: 'layout', title: 'Ontology', detail: 'Classes and properties in OWL, labelled in French and English.' },
+      { icon: 'database', title: 'GraphDB', detail: 'Graph loaded with the OWL2-RL ruleset to infer new facts.' },
+      { icon: 'search', title: 'SPARQL', detail: 'One commented query per question the graph must answer.' },
+    ],
+    stack: ['Python'],
+    repoUrl: 'https://github.com/RobinCanovas/rcw-lobbying-finance',
+  },
+  {
+    id: 'solstice-dahs',
+    domain: 'data',
+    featured: true,
+    title: 'Environmental software & AI diagnostics',
+    context: 'Solutions Solstice · Apprenticeship',
+    experienceId: 'solstice',
+    year: '2025',
+    description: 'New features and certification work on environmental monitoring software, automated database queries and AI-assisted diagnostics.',
+    problem:
+      'Industrial sites must monitor and report their atmospheric emissions reliably under strict standards. Gas analysis bays measure continuously on site; the software that collects, processes and reports their data has to be certified, and faults have to be diagnosed quickly.',
+    outcome: ['New features integrated into the existing software.', 'Contribution to the certification process.', 'Database queries automated.', 'First steps of AI in system diagnostics.'],
+    highlights: ['Java features & maintenance', 'Standards certification', 'Database query automation', 'AI for diagnostics'],
+    build: [
+      { icon: 'cpu', title: 'Analysis bays', detail: 'Racks of gas analysers installed on industrial sites measure emissions continuously and feed the software.' },
+      { icon: 'code', title: 'Java software', detail: 'Features, fixes and performance work on the application.' },
+      { icon: 'database', title: 'Automated queries', detail: 'Recurring database queries automated.' },
+      { icon: 'search', title: 'AI diagnostics', detail: 'AI introduced to help analyse system diagnostics.' },
+      { icon: 'check', title: 'Certification', detail: 'Solution certified against the applicable standard.' },
+    ],
+    stack: ['Java', 'AI', 'MySQL'],
   },
   {
     id: 'acelys-deploy',
@@ -420,7 +497,6 @@ export const projects: Project[] = [
   {
     id: 'edu-accommodation',
     domain: 'dev',
-    featured: true,
     title: 'Student accommodation files app',
     context: 'Éducation Nationale · Freelance',
     experienceId: 'education',
@@ -436,28 +512,6 @@ export const projects: Project[] = [
       { icon: 'database', title: 'MySQL', detail: 'Database modelled around students and administrative records.' },
     ],
     stack: ['PHP', 'MySQL', 'HTML/CSS', 'Security'],
-  },
-  {
-    id: 'solstice-dahs',
-    domain: 'data',
-    featured: true,
-    title: 'Environmental software & AI diagnostics',
-    context: 'Solutions Solstice · Apprenticeship',
-    experienceId: 'solstice',
-    year: '2025',
-    description: 'New features and certification work on environmental monitoring software, automated database queries and AI-assisted diagnostics.',
-    problem:
-      'Industrial sites must monitor and report their atmospheric emissions reliably under strict standards. Gas analysis bays measure continuously on site; the software that collects, processes and reports their data has to be certified, and faults have to be diagnosed quickly.',
-    outcome: ['New features integrated into the existing software.', 'Contribution to the certification process.', 'Database queries automated.', 'First steps of AI in system diagnostics.'],
-    highlights: ['Java features & maintenance', 'Standards certification', 'Database query automation', 'AI for diagnostics'],
-    build: [
-      { icon: 'cpu', title: 'Analysis bays', detail: 'Racks of gas analysers installed on industrial sites measure emissions continuously and feed the software.' },
-      { icon: 'code', title: 'Java software', detail: 'Features, fixes and performance work on the application.' },
-      { icon: 'database', title: 'Automated queries', detail: 'Recurring database queries automated.' },
-      { icon: 'search', title: 'AI diagnostics', detail: 'AI introduced to help analyse system diagnostics.' },
-      { icon: 'check', title: 'Certification', detail: 'Solution certified against the applicable standard.' },
-    ],
-    stack: ['Java', 'AI', 'MySQL'],
   },
   {
     id: 'aeroboat-site',
@@ -486,36 +540,10 @@ export const projects: Project[] = [
     demoUrl: 'https://aeroboat-france.com',
   },
   {
-    id: 'lobbying-graph',
-    domain: 'data',
-    featured: true,
-    title: 'Knowledge graph of financial lobbying in France',
-    context: 'IUT d’Orsay · Web knowledge representation, team of 2',
-    year: '2026',
-    description:
-      'Which banks, insurers and financial federations declare lobbying, towards which ministries and on which decisions? A knowledge graph built from open data (HATVP register, Sirene), queryable in SPARQL.',
-    problem:
-      'The French lobbying register (HATVP) is public but hard to read: thousands of declarations, federations nested in other federations, no link with business activity codes. The goal is to answer precise questions, including some that only inference can fully answer.',
-    outcome: [
-      'A replayable Python conversion of the finance-sector data to RDF: 432 organisations and about 27,000 triples for 2024 and 2025.',
-      'An OWL ontology with multi-level hierarchies, a transitive affiliation property and the chain of NAF activity codes.',
-      'SPARQL queries checked with an OWL-RL reasoner, such as “which federations represent this bank, directly or indirectly?”.',
-      'In progress: Wikidata enrichment, then a web app for citizens who are not specialists.',
-    ],
-    highlights: ['RDF, OWL & SPARQL', 'Inference with an OWL-RL reasoner', 'Open data: HATVP & Sirene'],
-    build: [
-      { icon: 'file', title: 'Sources', detail: 'HATVP register and Sirene directory, both open data.' },
-      { icon: 'code', title: 'Conversion', detail: 'Python script (rdflib) that turns the declarations into RDF triples.' },
-      { icon: 'layout', title: 'Ontology', detail: 'Classes and properties in OWL, labelled in French and English.' },
-      { icon: 'database', title: 'GraphDB', detail: 'Graph loaded with the OWL2-RL ruleset to infer new facts.' },
-      { icon: 'search', title: 'SPARQL', detail: 'One commented query per question the graph must answer.' },
-    ],
-    stack: ['Python'],
-    repoUrl: 'https://github.com/RobinCanovas/rcw-lobbying-finance',
-  },
-  {
     id: 'credit-scoring',
     domain: 'finance',
+    // Hidden until the analysis has results to show.
+    hidden: true,
     title: 'Credit scoring: where should a lender set its threshold?',
     context: 'Personal · Data & finance, team of 2, in progress',
     year: '2026',
@@ -595,7 +623,6 @@ export const projects: Project[] = [
   {
     id: 'neural-network',
     domain: 'data',
-    featured: true,
     title: 'A neural network built by hand in Python',
     context: 'Personal · Deep learning, Machine Learnia course',
     year: '2026',
@@ -853,6 +880,9 @@ def neural_network(X, y, n1=32, learning_rate=0.1, n_iter=1000):
     stack: [],
   },
 ];
+
+/** Projects shown on the site: a project marked hidden stays in the data but is not published. */
+export const projects: Project[] = allProjects.filter((p) => !p.hidden);
 
 export const domains: Domain[] = ['finance', 'data', 'business', 'dev'];
 

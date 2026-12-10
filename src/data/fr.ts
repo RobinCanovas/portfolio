@@ -470,6 +470,26 @@ export const fr: FrOverlay = {
         { title: 'Visualisation', detail: 'Bits réseau et bits hôte colorés sur la vue 32 bits.' },
       ],
     },
+    'ellipses-royalties': {
+      title: 'Module de gestion des droits d’auteur pour les éditeurs diffusés',
+      context: 'Éditions Ellipses · Alternance',
+      description:
+        'Conception et développement d’un module de gestion des droits d’auteur, construit sur DBooker, l’espace auteurs de l’éditeur, et étendu aux éditeurs diffusés via la plateforme interne d’Ellipses.',
+      problem:
+        'Les droits d’auteur sont un point sensible de l’édition : chaque éditeur diffusé par Ellipses doit gérer les droits de ses auteurs de façon fiable, au sein de la plateforme interne commune plutôt que dans des outils séparés.',
+      outcome: [
+        'Un module de droits d’auteur conçu et développé sur l’espace auteurs DBooker.',
+        'Le même module ouvert aux éditeurs diffusés via la plateforme, chacun avec ses auteurs.',
+        'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests ; travail en cours.',
+      ],
+      highlights: ['Gestion des droits d’auteur', 'Plusieurs éditeurs diffusés', 'Symfony · Twig · MySQL', 'Pratiques de l’équipe interne'],
+      build: [
+        { title: 'Modèle de données', detail: 'Schéma MySQL autour des éditeurs, de leurs auteurs, des titres et des droits.' },
+        { title: 'Back-end Symfony', detail: 'Règles métier des droits, écrites en PHP dans la plateforme.' },
+        { title: 'Écrans Twig', detail: 'Interfaces pour que chaque éditeur diffusé gère les droits de ses auteurs.' },
+        { title: 'DBooker', detail: 'L’espace auteurs sur lequel le module s’appuie.' },
+      ],
+    },
     'edu-accommodation': {
       title: 'Application de gestion des dossiers d’aménagement',
       context: 'Éducation nationale · Freelance',
