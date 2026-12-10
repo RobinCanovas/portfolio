@@ -225,6 +225,9 @@ export const ui = {
     'contact.cv': 'Download resume',
 
     'footer.built': 'Built with React, TypeScript, Tailwind & Framer Motion',
+    'footer.kicker': 'Next chapter',
+    'footer.lead': 'Let’s write the next one together.',
+    'footer.write': 'Write to me',
     'hyper.toast': '⚡ Hyper mode unlocked, you found the easter egg!',
 
     'page.allExperience': 'All experience',
@@ -518,6 +521,9 @@ export const ui = {
     'contact.cv': 'Télécharger le CV',
 
     'footer.built': 'Réalisé avec React, TypeScript, Tailwind & Framer Motion',
+    'footer.kicker': 'Prochain chapitre',
+    'footer.lead': 'Écrivons le suivant ensemble.',
+    'footer.write': 'M’écrire',
     'hyper.toast': '⚡ Mode hyper débloqué, vous avez trouvé l’easter egg !',
 
     'page.allExperience': 'Toutes les expériences',

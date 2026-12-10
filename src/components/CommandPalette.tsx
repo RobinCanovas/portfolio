@@ -186,7 +186,7 @@ export function CommandPalette({ open, onClose, ...actions }: PaletteActions & {
               <kbd className="rounded-full border border-ink/15 px-2 py-0.5 font-mono text-[10px] text-ink-3">ESC</kbd>
             </div>
 
-            <ul ref={listRef} id="palette-list" role="listbox" aria-label={t('palette.results')} className="max-h-[50vh] overflow-y-auto p-2">
+            <ul ref={listRef} id="palette-list" role="listbox" aria-label={t('palette.results')} data-lenis-prevent className="max-h-[50vh] overflow-y-auto p-2">
               {results.length === 0 && <li className="px-3 py-10 text-center text-sm text-ink-3">{t('palette.none', { q: query })}</li>}
               {results.map((item, i) => {
                 const header = item.group !== lastGroup ? item.group : null;
@@ -194,7 +194,7 @@ export function CommandPalette({ open, onClose, ...actions }: PaletteActions & {
                 return (
                   <li key={item.id} role="presentation">
                     {header && (
-                      <p className="flex items-center gap-1.5 px-3 pt-3 pb-1 text-xs text-ink-3">
+                      <p className="flex items-center gap-1.5 px-3 pt-3 pb-1 label text-ink-3">
                         {header === 'Experience' && <Briefcase className="size-3" aria-hidden="true" />}
                         {t(`palette.${header}` as const)}
                       </p>

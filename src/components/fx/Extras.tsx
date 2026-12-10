@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { useLang } from '../../i18n';
 
@@ -54,21 +54,36 @@ export function LocalTime() {
   );
 }
 
-/** A sentence set apart like a pull quote in a printed article. */
+/** One word of a pull quote: grey ink that darkens as the reader's eye reaches it. */
+function InkWord({ word, progress, from, to }: { word: string; progress: MotionValue<number>; from: number; to: number }) {
+  const opacity = useTransform(progress, [from, to], [0.16, 1]);
+  return <motion.span style={{ opacity }}>{word}</motion.span>;
+}
+
+/**
+ * A sentence set apart like a pull quote in a printed article. As it scrolls through the page,
+ * its words go from pale to full ink, one after the other, as if being read aloud.
+ * With reduced motion it is simply printed.
+ */
 export function PullQuote({ text, className = '' }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.5'] });
+  const words = text.split(' ');
   return (
-    <motion.p
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative pl-8 sm:pl-10 ${className}`}
-    >
+    <p ref={ref} className={`relative pl-8 sm:pl-10 ${className}`}>
       <span aria-hidden="true" className="absolute top-0 left-0 font-serif text-[1.6em] leading-none text-accent">
         “
       </span>
-      {text}
-    </motion.p>
+      {still
+        ? text
+        : words.map((w, i) => (
+            <span key={i}>
+              <InkWord word={w} progress={scrollYProgress} from={i / words.length} to={(i + 1) / words.length} />
+              {i < words.length - 1 && ' '}
+            </span>
+          ))}
+    </p>
   );
 }
 

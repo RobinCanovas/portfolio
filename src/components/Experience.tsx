@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll } from 'framer-motion';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import { useContent, useLang } from '../i18n';
 import { href } from '../router';
@@ -9,10 +10,15 @@ export function Experience() {
   const c = useContent();
   const main = c.experiences.filter((e) => !e.minor && e.contract !== 'Volunteer');
   const minor = c.experiences.filter((e) => e.minor);
+  // A vermilion thread down the margin fills in as the career is read.
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 0.75', 'end 0.6'] });
 
   return (
     <Section id="experience" eyebrow={t('section.experience')} title={t('section.experience.title')}>
-      <ol className="border-b border-ink/10">
+      <ol ref={listRef} className="relative border-b border-ink/10 sm:pl-10">
+        <span aria-hidden="true" className="absolute top-0 bottom-0 left-[3px] hidden w-px bg-ink/10 sm:block" />
+        <motion.span aria-hidden="true" style={{ scaleY: scrollYProgress }} className="absolute top-0 bottom-0 left-[3px] hidden w-px origin-top bg-accent sm:block" />
         {main.map((exp, i) => (
           <motion.li
             key={exp.id}
@@ -20,12 +26,15 @@ export function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-ink/10"
+            className="relative border-t border-ink/10"
           >
-            <a href={href.experience(exp.id)} className="group grid gap-x-8 gap-y-3 py-8 sm:grid-cols-[9.5rem_1fr_auto]">
+            <span aria-hidden="true" className={`absolute top-9 -left-10 hidden size-[7px] rounded-full border sm:block ${exp.current ? 'border-accent bg-accent' : 'border-ink/40 bg-paper'}`} />
+            <a href={href.experience(exp.id)} className="group relative grid gap-x-8 gap-y-3 py-8 sm:grid-cols-[9.5rem_1fr_auto]">
+              {/* On hover, a vermilion hairline runs along the row's top rule. */}
+              <span aria-hidden="true" className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100" />
               {/* Date column, set like the margin notes of a CV */}
-              <div className="font-mono text-xs leading-relaxed text-ink-3">
-                <p className="text-ink-2">{exp.period}</p>
+              <div className="text-[13px] leading-relaxed text-ink-3 tabular-nums">
+                <p className="font-medium text-ink-2">{exp.period}</p>
                 <p>{exp.location}</p>
                 {exp.current && (
                   <p className="mt-2 inline-flex items-center gap-1.5 text-good">
@@ -46,7 +55,7 @@ export function Experience() {
 
                   {exp.client && (
                     <div className="mt-4 inline-flex flex-wrap items-center gap-3 rounded-lg border border-ink/10 bg-card px-3 py-2">
-                      <span className="text-xs text-good">{t('exp.client')}</span>
+                      <span className="label text-good">{t('exp.client')}</span>
                       <LogoTile sources={exp.client.logos} name={exp.client.name} size={30} fallback={<span className="text-sm text-ink">{exp.client.name}</span>} />
                       {exp.client.parents?.map((p) => (
                         <LogoTile key={p.name} sources={p.logos} name={p.name} size={30} fallback={<span className="text-sm text-ink">{p.name}</span>} />
@@ -76,8 +85,8 @@ export function Experience() {
       </ol>
 
       {minor.length > 0 && (
-        <div className="mt-8 sm:pl-[calc(9.5rem+2rem)]">
-          <p className="mb-3 text-xs text-ink-3">{t('exp.also')}</p>
+        <div className="mt-8 sm:pl-[calc(9.5rem+4.5rem)]">
+          <p className="mb-3 label text-ink-3">{t('exp.also')}</p>
           <ul className="space-y-2">
             {minor.map((exp) => (
               <li key={exp.id} className="flex flex-wrap items-center gap-3 text-sm text-ink-3">

@@ -1,13 +1,18 @@
 @import 'tailwindcss';
 
 /*
- * Editorial look: warm paper, black ink, one vermilion accent, thin rules instead of glows.
- * Titles in Instrument Serif, text in Inter, labels and figures in JetBrains Mono.
+ * Editorial look, like an annual report or the business pages of a newspaper: warm paper, black ink,
+ * one vermilion accent, thin rules instead of glows.
+ * Titles in Newsreader (a text serif with optical sizes), text in Inter, figures in JetBrains Mono.
+ * Fonts are self-hosted (see main.tsx).
  */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* One easing for the whole site: quick to start, long soft landing. */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Paper */
   --color-paper: #f4f1ea;
@@ -19,6 +24,10 @@
   --color-ink-3: #77705f;
   --color-ink-4: #a49d8e;
   --color-rule: #ddd6c7;
+  /* Night blue: the house colour. Buttons, the logo, the closing band. Reads "bank" and "report", not "app". */
+  --color-navy: #15233b;
+  --color-navy-2: #1e3050;
+  --color-navy-3: #2b416a;
   /* One accent, and two quiet signal colours */
   --color-accent: #b23c1c;
   --color-accent-2: #8f2f15;
@@ -65,7 +74,7 @@
 
 /* Buttons: ink on paper (turns vermilion on hover), and a hairline outline. */
 @utility btn-ink {
-  background-color: var(--color-ink);
+  background-color: var(--color-navy);
   color: var(--color-paper);
   transition:
     background-color 0.2s ease,
@@ -75,18 +84,46 @@
   }
   &:disabled {
     opacity: 0.5;
-    background-color: var(--color-ink);
+    background-color: var(--color-navy);
   }
 }
 @utility btn-line {
-  border: 1px solid rgb(27 25 21 / 0.18);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 18%, transparent);
   color: var(--color-ink);
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease;
   &:hover {
-    border-color: rgb(27 25 21 / 0.55);
-    background-color: rgb(27 25 21 / 0.03);
+    border-color: color-mix(in oklab, var(--color-ink) 55%, transparent);
+    background-color: color-mix(in oklab, var(--color-ink) 4%, transparent);
+  }
+}
+
+/*
+ * The night band: the same components, printed on night-blue stock. Only the tokens change,
+ * so every text-ink, border-ink/10, panel or button inside flips by itself.
+ */
+@utility theme-night {
+  --color-paper: var(--color-navy);
+  --color-paper-2: var(--color-navy-2);
+  --color-card: var(--color-navy-2);
+  --color-ink: #f3eee3;
+  --color-ink-2: #d3d9e3;
+  --color-ink-3: #9ba8bd;
+  --color-ink-4: #6d7c96;
+  --color-rule: var(--color-navy-3);
+  --color-accent: #e0714f;
+  --color-good: #8cc7a0;
+  background-color: var(--color-navy);
+  color: var(--color-ink);
+  /* Buttons inside: paper on night, vermilion on hover. */
+  & .btn-ink {
+    background-color: #f3eee3;
+    color: var(--color-navy);
+  }
+  & .btn-ink:hover {
+    background-color: var(--color-accent);
+    color: #fff;
   }
 }
 
@@ -100,6 +137,42 @@
 /* Paper fibre: a whisper of noise so large flat areas don't look digital. */
 @utility grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/*
+ * Small labels: sentence case, in the text face, a little tracking. Replaces the shouted
+ * mono capitals, which read as "dashboard" rather than "document".
+ */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A link set in running text: a hairline underline that draws from the left on hover. */
+@utility link-ink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.45s var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Words that rise out of their own line, like type being set (see MaskedWords). */
+.mask-line {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for descenders and accents: the mask must not clip "g" or "É". */
+  padding-block: 0.12em 0.16em;
+  margin-block: -0.12em -0.16em;
+  vertical-align: bottom;
 }
 
 /*
@@ -425,7 +498,14 @@ html.hyper main {
   100% { transform: translate(var(--x1), var(--y1)); opacity: 0; }
 }
 
-/* Instrument Serif comes in a single, fairly light weight: a hairline stroke gives it a little more body. */
-.font-serif {
-  -webkit-text-stroke: 0.012em currentColor;
+/*
+ * Newsreader picks its optical size from the font size: fine contrast in titles, sturdier in captions.
+ * In the base layer so tracking-* and font-* utilities still win.
+ */
+@layer base {
+  .font-serif {
+    font-optical-sizing: auto;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
 }
