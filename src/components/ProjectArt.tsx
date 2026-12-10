@@ -1007,7 +1007,58 @@ function Generic() {
   );
 }
 
+/** Royalties: titles go out, their sales are tallied per publisher, and each author's statement is written. */
+function Royalties() {
+  const sales = [46, 30, 58, 22];
+  return (
+    <Frame hue={[C, A]}>
+      {() => (
+        <>
+          {/* Titles of two distributed publishers */}
+          {[0, 1].map((pub) => (
+            <g key={pub}>
+              <rect x="18" y={26 + pub * 62} width="62" height="48" rx="6" fill="none" stroke={LINE} strokeDasharray="4 3" {...st('fade', pub * 0.15, { do: 0.5 })} />
+              {[0, 1, 2].map((i) => (
+                <g key={i} {...st('rise', 0.15 + pub * 0.15 + i * 0.06, { y: 6, d: 0.45 })}>
+                  <rect x={26 + i * 17} y={34 + pub * 62} width="12" height="32" rx="1.5" fill={[C, F, A][(i + pub) % 3]} fillOpacity="0.3" stroke={[C, F, A][(i + pub) % 3]} strokeOpacity="0.8" />
+                  <path d={`M${28.5 + i * 17} ${40 + pub * 62} H${35.5 + i * 17}`} stroke={[C, F, A][(i + pub) % 3]} />
+                </g>
+              ))}
+            </g>
+          ))}
+          <Wire d="M84 50 C100 50 100 80 116 80" color={C} t={0.75} />
+          <Wire d="M84 112 C100 112 100 80 116 80" color={A} t={0.85} />
+          {/* Sales tallied per title */}
+          <rect x="118" y="34" width="84" height="92" rx="6" fill={PANEL} stroke={LINE} {...st('fade', 0.6, { do: 0.4 })} />
+          {sales.map((w, i) => (
+            <g key={i}>
+              <rect x="128" y={46 + i * 19} width="10" height="8" rx="1.5" fill={ink(0.18)} {...st('fade', 0.9 + i * 0.1)} />
+              <rect x="144" y={47 + i * 19} width={w} height="6" rx="3" fill={i % 2 ? A : C} fillOpacity="0.75" {...st('grow', 1.0 + i * 0.1, { d: 0.5 })} />
+            </g>
+          ))}
+          <Wire d="M204 80 H226" color={F} t={1.55} />
+          {/* The author's statement */}
+          <g {...st('rise', 1.6, { y: 8, d: 0.55 })}>
+            <rect x="228" y="22" width="76" height="116" rx="5" fill={PANEL} stroke={INK} strokeWidth="1.3" />
+            <rect x="238" y="32" width="40" height="5" rx="2.5" fill={INK} />
+          </g>
+          {[0, 1, 2, 3].map((i) => (
+            <path key={i} d={`M238 ${52 + i * 13} H${290 - (i % 2) * 14}`} stroke={ink(0.35)} strokeWidth="2" strokeLinecap="round" pathLength={1} {...st('draw', 1.9 + i * 0.12, { d: 0.3 })} />
+          ))}
+          <path d="M238 108 H294" stroke={ink(0.5)} {...st('fade', 2.4)} />
+          <text x="238" y="125" fontFamily={MONO} fontSize="10" fill={F} {...st('pop', 2.5, { d: 0.45, s: 0.6, o: 'left center' })}>
+            % → €
+          </text>
+          <circle cx="288" cy="121" r="7" fill="none" stroke={E} strokeWidth="1.5" {...st('pop', 2.65, { d: 0.4 })} />
+          <path d="M284.5 121 L287 123.5 L291.5 118.5" fill="none" stroke={E} strokeWidth="1.5" strokeLinecap="round" pathLength={1} {...st('draw', 2.8, { d: 0.25 })} />
+        </>
+      )}
+    </Frame>
+  );
+}
+
 const ART: Record<string, () => ReactNode> = {
+  'ellipses-royalties': Royalties,
   'domofinance-mfa': Mfa,
   'acelys-deploy': Deploy,
   'edu-accommodation': StudentFiles,
