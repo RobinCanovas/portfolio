@@ -114,7 +114,7 @@ export function Goals({ onContact }: { onContact?: () => void }) {
       <div className="mt-20">
         <h3 className={label}>{t('goals.schools')}</h3>
         <p className="mt-2 text-sm text-ink-2">{t('goals.schoolsNote')}</p>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-3">
           {targetSchools.map((s, i) => (
             <motion.li
               key={s.id}
