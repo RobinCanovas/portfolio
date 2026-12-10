@@ -71,15 +71,15 @@ export function Projects({ filter, onFilter }: Props) {
                   href={href.project(p.id)}
                   onPointerEnter={() => replay(p.id)}
                   onFocus={() => replay(p.id)}
-                  className="panel group relative flex w-full flex-col overflow-hidden rounded-xl p-5 transition-colors duration-300 hover:border-ink/35"
+                  className="panel group relative flex w-full flex-col overflow-hidden rounded-md p-5 transition-[border-color,translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:border-ink/30 hover:shadow-[0_18px_36px_-28px_rgb(27_25_21/0.45)]"
                 >
                   <div className="-mx-5 -mt-5 mb-4 aspect-[2.3/1] overflow-hidden border-b border-ink/10">
-                    <ProjectVisual id={p.id} replay={replays[p.id]} className="size-full" />
+                    <ProjectVisual id={p.id} replay={replays[p.id]} className="size-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100" />
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex min-w-0 items-center gap-2">
                       {exp && <CompanyLogo company={exp.company} size={24} />}
-                      <span className="truncate text-xs text-ink-3">{p.context}</span>
+                      <span className="label truncate text-ink-3">{p.context}</span>
                     </span>
                     {p.confidential ? (
                       <Lock className="size-4 shrink-0 text-ochre" aria-label={t('exp.confidential')} />
@@ -91,8 +91,8 @@ export function Projects({ filter, onFilter }: Props) {
                   <p className="mt-2 text-sm leading-relaxed text-ink-2">{p.description}</p>
 
                   {p.outcome[0] && (
-                    <p className="mt-4 text-[13px] leading-snug text-ink-2">
-                      <span className="font-medium text-ink">{t('page.result')} : </span>
+                    <p className="mt-4 border-l-2 border-accent/70 pl-3 text-[13px] leading-snug text-ink">
+                      <span className="mb-0.5 block label text-accent">{t('page.result')}</span>
                       {p.outcome[0]}
                     </p>
                   )}
@@ -111,7 +111,7 @@ export function Projects({ filter, onFilter }: Props) {
                         <PlayCircle className="size-4" strokeWidth={1.75} aria-hidden="true" /> {t('proj.demo')}
                       </span>
                     ) : (
-                      <span className="font-mono text-ink-3">{p.year}</span>
+                      <span className="text-ink-3 tabular-nums">{p.year}</span>
                     )}
                     <span className="inline-flex items-center gap-1 text-ink-2 transition-colors group-hover:text-ink">
                       {t('proj.case')} <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
