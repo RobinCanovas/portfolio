@@ -370,12 +370,12 @@ export const allProjects: Project[] = [
     experienceId: 'ellipses',
     year: '2026',
     description:
-      'Design and development of a royalties management module, built on DBooker, the publisher’s author portal, and extended to the publishers distributed through Ellipses’ internal platform.',
+      'Design and development of a royalties management module for the publishers distributed through Ellipses’ internal platform.',
     problem:
       'Author royalties are a sensitive part of publishing: every publisher distributed by Ellipses has to manage its authors’ rights reliably, inside the shared internal platform rather than in separate tools.',
     outcome: [
-      'A royalties module designed and developed on top of the DBooker author portal.',
-      'The same module opened to the publishers distributed through the platform, each with its own authors.',
+      'A royalties module designed and developed within the publisher’s Symfony platform.',
+      'Each publisher distributed through the platform manages its own authors’ rights.',
       'Built within the in-house technical team, with its review and testing practices; work in progress.',
     ],
     highlights: ['Royalties management', 'Several distributed publishers', 'Symfony · Twig · MySQL', 'In-house team practices'],
@@ -383,7 +383,6 @@ export const allProjects: Project[] = [
       { icon: 'database', title: 'Data model', detail: 'MySQL schema around publishers, their authors, titles and rights.' },
       { icon: 'code', title: 'Symfony back end', detail: 'Business rules for the rights, written in PHP within the platform.' },
       { icon: 'layout', title: 'Twig screens', detail: 'Interfaces for each distributed publisher to manage its authors’ rights.' },
-      { icon: 'user', title: 'DBooker', detail: 'The author portal the module builds on.' },
     ],
     stack: ['Symfony', 'PHP', 'MySQL'],
   },
