@@ -6,8 +6,6 @@ const LOGOS = {
   'ellipses.jpg': 'https://www.editions-ellipses.fr/img/ellipses-logo-1564132122.jpg',
   'acelys.webp': 'https://www.acelys.fr/wp-content/uploads/2026/03/logo-acelys-entete-wp.webp',
   'dauphine.png': 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Dauphine_logo_2019_-_Bleu.png',
-  'centralesupelec.svg': 'https://upload.wikimedia.org/wikipedia/commons/b/b3/Ecole_Centrale_Supelec_logo.svg',
-  'telecom-sudparis.svg': 'https://upload.wikimedia.org/wikipedia/fr/1/1d/Logo_T%C3%A9l%C3%A9com_SudParis.svg',
   'academie-occitanie.svg': 'https://francoise-combes.mon-ent-occitanie.fr/images/logos_portails/region_academique_occitanie.svg',
   'lycee-francoise-combes.webp': 'https://associer.archi/sites/default/files/styles/xlarge_1600/public/images/Madec-PY_Brunaud-1459.jpg.webp',
   'lycee-francoise-combes-2.webp': 'https://associer.archi/sites/default/files/styles/xlarge_1600/public/images/Madec-PY_Brunaud-1600-bleue.jpg.webp',
