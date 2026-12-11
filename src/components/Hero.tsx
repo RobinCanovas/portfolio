@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { ArrowDown, FileText, GraduationCap, Mail, MapPin } from 'lucide-react';
 import { useContent, useLang } from '../i18n';
-import { LinkedinIcon } from './BrandIcons';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { CountUp } from './fx/effects';
 import { useRevealed } from './fx/Intro';
 import { Portrait } from './Portrait';
@@ -88,6 +88,9 @@ export function Hero({ onContact }: { onContact: () => void }) {
             </a>
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="btn-line flex rounded-full p-3 hover:text-[#0a66c2]">
               <LinkedinIcon className="size-5" />
+            </a>
+            <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="btn-line flex rounded-full p-3">
+              <GithubIcon className="size-5" />
             </a>
           </motion.div>
 
