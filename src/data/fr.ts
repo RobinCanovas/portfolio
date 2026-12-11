@@ -52,8 +52,8 @@ export const fr: FrOverlay = {
     status: 'Ouvert aux opportunités',
     currentRole: 'Développeur web @ Éditions Ellipses',
     pitch:
-      'Solide en maths comme en informatique, je construis un profil généraliste avec un projet d’études clair : une L3 en 2027 pour renforcer mes bases en maths et en gestion, puis un master MIAGE. En parallèle de mes études, je transforme déjà des besoins métier en logiciels fiables, y compris pour une filiale de BNP Paribas et d’EDF. La suite : la data, l’IA et la finance.',
-    ambition: 'Étudiant à l’interface de l’informatique et des mathématiques appliquées, je vise la data/IA, la finance et le conseil. Mon projet d’études : après le BUT, une L3 MIAGE en 2027 pour renforcer mes bases en maths et en gestion, puis un master MIAGE, pour approfondir la data et la prise de décision.',
+      'Solide en maths comme en informatique, je construis un profil généraliste. En parallèle de mes études, je transforme déjà des besoins métier en logiciels fiables, y compris pour une filiale de BNP Paribas et d’EDF. La suite : la data, l’IA et la finance.',
+    ambition: 'Étudiant à l’interface de l’informatique et des mathématiques appliquées, je vise la data/IA, la finance et le conseil.',
   },
 
   companies: {

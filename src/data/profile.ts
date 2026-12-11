@@ -14,8 +14,8 @@ export const profile = {
   status: 'Open to opportunities',
   currentRole: 'Web Developer @ Éditions Ellipses',
   pitch:
-    'Strong in maths as well as computing, I’m building a generalist profile with a clear study plan: an L3 in 2027 to strengthen my foundations in maths and management, then a MIAGE master’s. Alongside my studies, I already turn business requirements into reliable software, including for a subsidiary of BNP Paribas and EDF. Next: data, AI and finance.',
-  ambition: 'Student at the intersection of computer science and applied mathematics, aiming for data/AI, finance and consulting. My study project: after the BUT, an L3 MIAGE in 2027 to strengthen my foundations in maths and management, then a MIAGE master’s, to go deeper into data and decision-making.',
+    'Strong in maths as well as computing, I’m building a generalist profile. Alongside my studies, I already turn business requirements into reliable software, including for a subsidiary of BNP Paribas and EDF. Next: data, AI and finance.',
+  ambition: 'Student at the intersection of computer science and applied mathematics, aiming for data/AI, finance and consulting.',
   /** Head-and-shoulders portrait, 4:5, framed on the face. */
   portrait: './robin-canovas.jpg',
   /** Tight square crop for small round avatars. */
@@ -468,7 +468,6 @@ export const allProjects: Project[] = [
   {
     id: 'acelys-deploy',
     domain: 'dev',
-    featured: true,
     title: 'Ansible deployment pipelines',
     context: 'Acelys × Domofinance (BNP Paribas × EDF)',
     experienceId: 'acelys',
@@ -1016,16 +1015,6 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Figma', icon: 'figma', level: 'solid' },
     ],
   },
-];
-
-/**
- * Universities targeted after the BUT: an L3 MIAGE in 2027, then the MIAGE master's.
- * Logos: local file first, then Wikimedia.
- */
-export const targetSchools: { id: string; name: string; logos: string[] }[] = [
-  { id: 'dauphine', name: 'Université Paris Dauphine-PSL', logos: ['./logos/dauphine.png', 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Dauphine_logo_2019_-_Bleu.png'] },
-  { id: 'paris-1', name: 'Université Paris 1 Panthéon-Sorbonne', logos: ['./logos/paris1.svg', 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Logo_Universit%C3%A9_Paris_1_Panth%C3%A9on-Sorbonne_2024.svg'] },
-  { id: 'paris-saclay', name: 'Université Paris-Saclay', logos: ['./logos/paris-saclay.png', 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_Universit%C3%A9_Paris-Saclay_2019-12.svg'] },
 ];
 
 export const languages = [

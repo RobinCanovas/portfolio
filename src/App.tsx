@@ -185,10 +185,10 @@ function Portfolio() {
           <>
             <Hero onContact={openContact} />
             <StackLine />
+            <Education />
             <Experience />
             <Projects filter={filter} onFilter={setFilter} />
             <Skills />
-            <Education />
             <Goals onContact={openContact} />
           </>
         )}

@@ -1,42 +1,13 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Briefcase, Calculator, MessagesSquare, ShieldCheck } from 'lucide-react';
 import { PullQuote } from './fx/Extras';
-import { targetSchools } from '../data/profile';
 import { useLang } from '../i18n';
 import { Section } from './ui';
 
-/**
- * School logo that falls back through its sources, then to the school name. Logos come in every shape
- * (wide wordmarks, square crests): each one is sized to the same visual area, so none shouts or hides.
- */
-const LOGO_AREA = 7600;
-function SchoolLogo({ sources, name }: { sources: string[]; name: string }) {
-  const [i, setI] = useState(0);
-  const [ratio, setRatio] = useState<number | null>(null);
-  if (i >= sources.length) return <span className="font-serif text-lg text-ink-3 italic">{name}</span>;
-  const height = ratio ? Math.min(72, Math.sqrt(LOGO_AREA / ratio), 190 / ratio) : 56;
-  return (
-    <img
-      src={sources[i]}
-      alt={`${name} logo`}
-      onError={() => setI((n) => n + 1)}
-      onLoad={(e) => {
-        const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
-        if (w && h) setRatio(w / h);
-      }}
-      referrerPolicy="no-referrer"
-      loading="lazy"
-      style={{ height }}
-      className="w-auto max-w-full object-contain mix-blend-multiply grayscale-[0.85] contrast-[1.05] opacity-80 transition-[filter,opacity] duration-500 group-hover:opacity-100 group-hover:grayscale-0"
-    />
-  );
-}
 
 const STEPS = [
   { n: 1, state: 'now' },
   { n: 2, state: 'next' },
-  { n: 3, state: 'next' },
   { n: 4, state: 'goal' },
 ] as const;
 
@@ -110,27 +81,6 @@ export function Goals({ onContact }: { onContact?: () => void }) {
         {t('goals.drive')}
       </motion.blockquote>
 
-      {/* Target schools */}
-      <div className="mt-20">
-        <h3 className={label}>{t('goals.schools')}</h3>
-        <p className="mt-2 text-sm text-ink-2">{t('goals.schoolsNote')}</p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-          {targetSchools.map((s, i) => (
-            <motion.li
-              key={s.id}
-              {...rise((i % 4) * 0.05)}
-              className="group panel flex flex-col overflow-hidden rounded-xl transition-colors duration-300 hover:border-ink/30"
-            >
-              <span className="flex h-28 items-center justify-center px-7 py-6">
-                <SchoolLogo sources={s.logos} name={s.name} />
-              </span>
-              <span className="flex flex-1 items-center border-t border-ink/10 px-4 py-3">
-                <span className="font-serif text-[16px] leading-tight text-ink">{s.name}</span>
-              </span>
-            </motion.li>
-          ))}
-        </ul>
-      </div>
 
       {onContact && (
         <motion.div {...rise()} className="mt-20 flex flex-col items-start gap-6 border-y border-ink py-9 sm:flex-row sm:items-center">

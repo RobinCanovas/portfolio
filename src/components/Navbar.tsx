@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, Briefcase, Building2, ChevronDown, Command, GraduationCap, Landmark, Menu, Tent, Trophy, X } from 'lucide-react';
-import { targetSchools } from '../data/profile';
+import { ArrowRight, Briefcase, Building2, ChevronDown, Command, GraduationCap, Menu, Tent, Trophy, X } from 'lucide-react';
 import type { Content } from '../data/content';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useContent, useLang } from '../i18n';
@@ -15,10 +14,10 @@ import { CompanyLogo, LogoTile } from './ui';
 type MenuId = 'experience' | 'projects' | 'goals';
 
 const LINKS: { id: string; label: UiKey; menu?: MenuId }[] = [
+  { id: 'education', label: 'nav.education' },
   { id: 'experience', label: 'nav.experience', menu: 'experience' },
   { id: 'projects', label: 'nav.projects', menu: 'projects' },
   { id: 'skills', label: 'nav.skills' },
-  { id: 'education', label: 'nav.education' },
   { id: 'goals', label: 'nav.goals', menu: 'goals' },
 ];
 const SECTION_IDS = ['home', ...LINKS.map((l) => l.id), 'contact'];
@@ -208,22 +207,9 @@ function ProjectsPanel({ onFilter, onFocusProject, close }: { onFilter: NavActio
 const ROADMAP = [
   { n: 1, icon: Briefcase, tone: 'text-good border-good/40' },
   { n: 2, icon: Building2, tone: 'text-ink-2 border-ink/20' },
-  { n: 3, icon: Landmark, tone: 'text-ink-2 border-ink/20' },
   { n: 4, icon: Trophy, tone: 'text-accent border-accent/40' },
 ] as const;
 
-function SchoolTile({ sources, name }: { sources: string[]; name: string }) {
-  const [i, setI] = useState(0);
-  return (
-    <span className="flex h-12 items-center justify-center rounded-lg bg-white p-2 ring-1 ring-ink/10">
-      {i < sources.length ? (
-        <img src={sources[i]} alt={name} onError={() => setI((n) => n + 1)} referrerPolicy="no-referrer" className="max-h-full max-w-full object-contain" />
-      ) : (
-        <span className="text-[10px] font-semibold text-ink">{name}</span>
-      )}
-    </span>
-  );
-}
 
 function GoalsPanel({ close }: { close: () => void }) {
   const { t } = useLang();
@@ -232,7 +218,7 @@ function GoalsPanel({ close }: { close: () => void }) {
     navigate(href.section('goals'));
   };
   return (
-    <div className="grid w-[min(92vw,700px)] grid-cols-[1.1fr_1fr] gap-2 p-2">
+    <div className="w-[min(92vw,380px)] p-2">
       <div>
         <p className="px-3 pt-2 pb-1 label text-ink-3">{t('nav.roadmap')}</p>
         <ol className="relative">
@@ -252,29 +238,9 @@ function GoalsPanel({ close }: { close: () => void }) {
           ))}
         </ol>
       </div>
-      <div className="flex flex-col gap-2 rounded-lg bg-paper p-2">
-        <p className="px-2 pt-2 pb-1 label text-ink-3">{t('nav.schools')}</p>
-        <div className="grid grid-cols-3 gap-2 px-1">
-          {targetSchools.map((sc, i) => (
-            <motion.button
-              key={sc.id}
-              type="button"
-              data-menu-item
-              onClick={go}
-              title={sc.name}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.04 + i * 0.03, duration: 0.2 }}
-              className="rounded-lg transition-opacity hover:opacity-80"
-            >
-              <SchoolTile sources={sc.logos} name={sc.name} />
-            </motion.button>
-          ))}
-        </div>
         <button type="button" data-menu-item onClick={go} className="mt-auto inline-flex items-center justify-between rounded-lg border-t border-ink/10 px-3 py-2.5 text-xs font-medium text-ink transition-colors hover:text-accent">
           {t('nav.seeGoals')} <ArrowRight className="size-3.5" aria-hidden="true" />
         </button>
-      </div>
     </div>
   );
 }
