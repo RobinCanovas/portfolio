@@ -221,6 +221,7 @@ export const ui = {
     'contact.send': 'Send message',
     'contact.sent': 'Your mail client should open with the message ready.',
     'contact.linkedin': 'Connect on LinkedIn',
+    'contact.github': 'See my code on GitHub',
     'contact.copied': 'Email copied!',
     'contact.cv': 'Download resume',
 
@@ -293,6 +294,7 @@ export const ui = {
     'palette.copy': 'Copy email address',
     'palette.cv': 'Open resume (PDF)',
     'palette.linkedin': 'LinkedIn profile',
+    'palette.github': 'GitHub profile',
     'palette.lang': 'Passer en français',
     'modal.close': 'Close dialog',
   },
@@ -517,6 +519,7 @@ export const ui = {
     'contact.send': 'Envoyer',
     'contact.sent': 'Votre messagerie devrait s’ouvrir avec le message prêt.',
     'contact.linkedin': 'Se connecter sur LinkedIn',
+    'contact.github': 'Voir mon code sur GitHub',
     'contact.copied': 'E-mail copié !',
     'contact.cv': 'Télécharger le CV',
 
@@ -589,6 +592,7 @@ export const ui = {
     'palette.copy': 'Copier l’adresse e-mail',
     'palette.cv': 'Ouvrir le CV (PDF)',
     'palette.linkedin': 'Profil LinkedIn',
+    'palette.github': 'Profil GitHub',
     'palette.lang': 'Switch to English',
     'modal.close': 'Fermer',
   },

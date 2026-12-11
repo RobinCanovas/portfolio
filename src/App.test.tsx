@@ -33,9 +33,11 @@ describe('language switch', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Where I’m heading' })).toBeInTheDocument();
   });
 
-  it('never links to GitHub', () => {
+  it('links to the GitHub profile', () => {
     render(<App />);
-    expect(document.querySelector('a[href*="github.com"]')).toBeNull();
+    const links = document.querySelectorAll('a[href="https://github.com/RobinCanovas"]');
+    expect(links.length).toBeGreaterThan(0);
+    links.forEach((a) => expect(a).toHaveAttribute('rel', 'noopener noreferrer'));
   });
 });
 

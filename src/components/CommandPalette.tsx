@@ -4,7 +4,7 @@ import { Briefcase, Copy, CornerDownLeft, FileText, FolderGit2, Hash, Languages,
 import { getContent, type Content } from '../data/content';
 import { useContent, useLang } from '../i18n';
 import { ui, type UiKey } from '../i18n/ui';
-import { LinkedinIcon } from './BrandIcons';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { CompanyLogo } from './ui';
 
 export interface PaletteActions {
@@ -79,6 +79,7 @@ export function buildItems(
     },
     { id: 'act-cv', group: 'Actions', label: t('palette.cv'), icon: <FileText className="size-4" />, keywords: 'cv resume pdf download', run: open(c.links.cv) },
     { id: 'act-linkedin', group: 'Actions', label: t('palette.linkedin'), icon: <LinkedinIcon className="size-4" />, keywords: 'social network', run: open(c.links.linkedin) },
+    { id: 'act-github', group: 'Actions', label: t('palette.github'), icon: <GithubIcon className="size-4" />, keywords: 'code source repositories dépôts', run: open(c.links.github) },
   ];
   if (onToggleLang) {
     items.push({ id: 'act-lang', group: 'Actions', label: t('palette.lang'), icon: <Languages className="size-4" />, keywords: 'language langue english français fr en', run: onToggleLang });
