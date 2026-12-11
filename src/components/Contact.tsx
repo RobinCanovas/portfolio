@@ -99,7 +99,7 @@ function QuickLinks() {
         type="button"
         onClick={() =>
           downloadVCard(
-            buildVCard({ name: profile.name, title: profile.title, email: links.email, linkedin: links.linkedin, org: 'Éditions Ellipses' }),
+            buildVCard({ name: profile.name, title: profile.title, email: links.email, linkedin: links.linkedin, github: links.github, org: 'Éditions Ellipses' }),
             'robin-canovas.vcf',
           )
         }

@@ -14,7 +14,7 @@ export async function shareCurrentPage(title: string): Promise<'shared' | 'copie
 }
 
 /** Builds a vCard 3.0 so recruiters can save the contact in one click. */
-export function buildVCard(p: { name: string; title: string; email: string; linkedin: string; org?: string }): string {
+export function buildVCard(p: { name: string; title: string; email: string; linkedin: string; github?: string; org?: string }): string {
   const [first, ...rest] = p.name.split(' ');
   const esc = (v: string) => v.replace(/([,;\\])/g, '\\$1');
   return [
@@ -26,6 +26,7 @@ export function buildVCard(p: { name: string; title: string; email: string; link
     p.org ? `ORG:${esc(p.org)}` : '',
     `EMAIL;TYPE=INTERNET:${p.email}`,
     `URL:${p.linkedin}`,
+    p.github ? `URL:${p.github}` : '',
     'END:VCARD',
   ]
     .filter(Boolean)
