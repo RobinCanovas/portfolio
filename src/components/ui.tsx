@@ -66,7 +66,7 @@ export function Section({
           variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6, delay: 0.25 } } }}
           className="mt-3 flex items-baseline gap-3"
         >
-          {label && <span className="font-serif text-lg text-accent italic tabular-nums">{index}</span>}
+          {label && <span className="font-serif text-lg text-accent tabular-nums">{index}</span>}
           <span className="label text-ink-3">{label ?? eyebrow}</span>
         </motion.p>
         <h2 id={`${id}-title`} className="mt-5 font-serif text-5xl leading-[1.02] tracking-[-0.025em] text-ink sm:text-[4.25rem]">

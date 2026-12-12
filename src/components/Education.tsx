@@ -24,7 +24,7 @@ function VModelDiagram() {
         ))}
         <li className="col-span-2 mx-auto rounded bg-ink px-3 py-1.5 text-paper">{t('edu.implementation')}</li>
       </ol>
-      <figcaption className="mt-3 font-serif text-sm text-ink-3 italic">{t('edu.vmodel.caption')}</figcaption>
+      <figcaption className="mt-3 font-serif text-sm text-ink-3">{t('edu.vmodel.caption')}</figcaption>
     </figure>
   );
 }
@@ -160,7 +160,7 @@ export function Education() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 font-serif text-lg leading-snug text-ink-2 italic">{t('edu.scoutNote')}</p>
+            <p className="mt-4 font-serif text-lg leading-snug text-ink-2">{t('edu.scoutNote')}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {t('edu.values')
                 .split('|')
