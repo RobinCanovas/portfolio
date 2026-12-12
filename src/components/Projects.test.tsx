@@ -11,12 +11,13 @@ function Harness() {
   return <Projects filter={filter} onFilter={setFilter} />;
 }
 
-const cardTitles = () => screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+/** Every project, card or index line, is one link to its case study, in the order shown. */
+const projectLinks = () => screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('#/projects/'));
 
 describe('<Projects />', () => {
   it('shows every project by default', () => {
     render(<Harness />);
-    expect(cardTitles()).toHaveLength(projects.length);
+    expect(projectLinks()).toHaveLength(projects.length);
   });
 
   it('filters by field, keeping the grid in order', async () => {
@@ -24,7 +25,8 @@ describe('<Projects />', () => {
     const dataButton = screen.getByRole('button', { name: /^Data, AI & maths\b/ });
     await userEvent.click(dataButton);
     const expected = projects.filter((p) => p.domain === 'data').map((p) => p.title);
-    await waitFor(() => expect(cardTitles()).toEqual(expected));
+    await waitFor(() => expect(projectLinks()).toHaveLength(expected.length));
+    projectLinks().forEach((link, i) => expect(link).toHaveTextContent(expected[i]));
     expect(dataButton).toHaveAttribute('aria-pressed', 'true');
   });
 

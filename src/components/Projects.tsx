@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Lock, PlayCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import { useContent, useLang } from '../i18n';
 import { href } from '../router';
 import type { Domain } from '../types';
 import { DomainIcon } from './DomainIcon';
 import { ProjectVisual } from './ProjectVisual';
-import { Badge, CompanyLogo, Section } from './ui';
+import { CompanyLogo, Section } from './ui';
 
 interface Props {
   filter: Domain | 'All';
@@ -24,6 +24,9 @@ export function Projects({ filter, onFilter }: Props) {
     return [...c.projects].sort((a, b) => key(a) - key(b));
   }, [filter, c.projects, c.domains]);
   const allLabel = lang === 'fr' ? 'Tous' : 'All';
+  // "All" shows the featured projects as cards and the rest as an index; a chosen field shows all its projects as cards.
+  const cards = filter === 'All' ? visible.filter((p) => p.featured) : visible;
+  const rest = filter === 'All' ? visible.filter((p) => !p.featured) : [];
   // Hovering (or focusing) a card tells its illustration's story again.
   const [replays, setReplays] = useState<Record<string, number>>({});
   const replay = (id: string) => setReplays((r) => ({ ...r, [id]: (r[id] ?? 0) + 1 }));
@@ -51,79 +54,86 @@ export function Projects({ filter, onFilter }: Props) {
         })}
       </div>
 
-      <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {visible.map((p, i) => {
-            const exp = p.experienceId ? c.findExperience(p.experienceId) : undefined;
-            return (
-              <motion.li
-                key={p.id}
-                id={`project-${p.id}`}
-                layout
-                // Cards come up as they scroll into view, a beat apart across a row.
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0, transition: { duration: 0.7, delay: (i % 3) * 0.07, ease: [0.16, 1, 0.3, 1] } }}
-                viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-                exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                transition={{ layout: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } }}
-                className="flex min-w-0"
+      {/* The projects that matter most get a full card; the others read as a ruled index, like the back of a report. */}
+      <ul className={`grid gap-6 md:grid-cols-2 ${filter === 'All' ? '' : 'lg:grid-cols-3'}`}>
+        {cards.map((p, i) => {
+          const exp = p.experienceId ? c.findExperience(p.experienceId) : undefined;
+          return (
+            <motion.li
+              key={p.id}
+              id={`project-${p.id}`}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: (i % 2) * 0.06, ease: [0.16, 1, 0.3, 1] } }}
+              viewport={{ once: true, margin: '0px 0px -60px 0px' }}
+              className="flex min-w-0"
+            >
+              <a
+                href={href.project(p.id)}
+                onPointerEnter={() => replay(p.id)}
+                onFocus={() => replay(p.id)}
+                className="panel group relative flex w-full flex-col overflow-hidden rounded-md p-6 transition-colors duration-300 hover:border-ink/30"
               >
+                <div className="-mx-6 -mt-6 mb-5 aspect-[2.3/1] overflow-hidden border-b border-ink/10">
+                  <ProjectVisual id={p.id} replay={replays[p.id]} className="size-full" />
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex min-w-0 items-center gap-2">
+                    {exp && <CompanyLogo company={exp.company} size={24} />}
+                    <span className="label truncate text-ink-3">{p.context}</span>
+                  </span>
+                  {p.confidential && <Lock className="size-4 shrink-0 text-ochre" aria-label={t('exp.confidential')} />}
+                </div>
+                <h3 className="mt-3 font-serif text-[1.7rem] leading-[1.15] text-ink transition-colors duration-200 group-hover:text-accent">{p.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{p.description}</p>
+
+                {p.outcome[0] && (
+                  <p className="mt-4 border-l-2 border-accent/70 pl-3 text-sm leading-snug text-ink">
+                    <span className="mb-0.5 block label text-accent">{t('page.result')}</span>
+                    {p.outcome[0]}
+                  </p>
+                )}
+
+                <div className="mt-auto flex items-center justify-between gap-4 border-t border-ink/10 pt-4 text-xs">
+                  <span className="truncate font-mono text-ink-3">{p.stack.map((tech) => c.tech(tech)).join(' · ')}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 text-ink-2 transition-colors group-hover:text-ink">
+                    {p.demo ? t('proj.demo') : t('proj.case')}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            </motion.li>
+          );
+        })}
+      </ul>
+
+      {rest.length > 0 && (
+        <div className="mt-16">
+          <h3 className="label text-ink-3">
+            {t('proj.others')} <span className="text-ink-4 tabular-nums">{rest.length}</span>
+          </h3>
+          <ul className="mt-4 border-b border-ink/10">
+            {rest.map((p) => (
+              <li key={p.id} id={`project-${p.id}`}>
                 <a
                   href={href.project(p.id)}
-                  onPointerEnter={() => replay(p.id)}
-                  onFocus={() => replay(p.id)}
-                  className="panel group relative flex w-full flex-col overflow-hidden rounded-md p-5 transition-[border-color,translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:border-ink/30 hover:shadow-[0_18px_36px_-28px_rgb(27_25_21/0.45)]"
+                  className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-5 border-t border-ink/10 py-4 transition-colors duration-200 hover:bg-ink/[0.025] sm:grid-cols-[3.5rem_1fr_15rem_auto] sm:gap-x-8"
                 >
-                  <div className="-mx-5 -mt-5 mb-4 aspect-[2.3/1] overflow-hidden border-b border-ink/10">
-                    <ProjectVisual id={p.id} replay={replays[p.id]} className="size-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] motion-reduce:group-hover:scale-100" />
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex min-w-0 items-center gap-2">
-                      {exp && <CompanyLogo company={exp.company} size={24} />}
-                      <span className="label truncate text-ink-3">{p.context}</span>
+                  <span className="font-mono text-xs text-ink-3 tabular-nums">{p.year}</span>
+                  <span className="min-w-0">
+                    <span className="block font-serif text-xl leading-snug text-ink transition-colors duration-200 group-hover:text-accent">{p.title}</span>
+                    <span className="mt-1 block truncate text-sm text-ink-3">
+                      {p.context}
+                      {p.demo && <span className="text-good"> · {t('proj.demo')}</span>}
                     </span>
-                    {p.confidential ? (
-                      <Lock className="size-4 shrink-0 text-ochre" aria-label={t('exp.confidential')} />
-                    ) : (
-                      p.featured && <Badge active>{t('proj.featured')}</Badge>
-                    )}
-                  </div>
-                  <h3 className="mt-3 font-serif text-2xl leading-[1.15] text-ink transition-colors duration-200 group-hover:text-accent">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-2">{p.description}</p>
-
-                  {p.outcome[0] && (
-                    <p className="mt-4 border-l-2 border-accent/70 pl-3 text-[13px] leading-snug text-ink">
-                      <span className="mb-0.5 block label text-accent">{t('page.result')}</span>
-                      {p.outcome[0]}
-                    </p>
-                  )}
-
-                  <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
-                    {p.stack.map((tech) => (
-                      <Badge key={tech}>
-                        {c.tech(tech)}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  <div className="mt-auto flex items-center justify-between border-t border-ink/10 pt-4 text-xs">
-                    {p.demo ? (
-                      <span className="inline-flex items-center gap-1.5 text-good">
-                        <PlayCircle className="size-4" strokeWidth={1.75} aria-hidden="true" /> {t('proj.demo')}
-                      </span>
-                    ) : (
-                      <span className="text-ink-3 tabular-nums">{p.year}</span>
-                    )}
-                    <span className="inline-flex items-center gap-1 text-ink-2 transition-colors group-hover:text-ink">
-                      {t('proj.case')} <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                    </span>
-                  </div>
+                  </span>
+                  <span className="hidden truncate font-mono text-xs text-ink-3 sm:block">{p.stack.map((tech) => c.tech(tech)).join(' · ')}</span>
+                  <ArrowUpRight className="size-4 self-center text-ink-3 transition-colors group-hover:text-ink" aria-hidden="true" />
                 </a>
-              </motion.li>
-            );
-          })}
-        </AnimatePresence>
-      </motion.ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Section>
   );
 }
