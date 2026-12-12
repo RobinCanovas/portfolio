@@ -1,28 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useInView } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-/** Animated number that counts up the first time it scrolls into view. */
-export function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (reducedMotion()) return setValue(to);
-    const controls = animate(0, to, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setValue(Math.round(v)) });
-    return () => controls.stop();
-  }, [inView, to]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {value}
-      {suffix}
-    </span>
-  );
-}
 
 /** Words cycling in place with a vertical slide. */
 export function RotatingWords({ words, interval = 2600, className = '' }: { words: string[]; interval?: number; className?: string }) {
@@ -101,29 +80,3 @@ export function usePauseOffscreen() {
   }, []);
 }
 
-/** Registers the Konami code (↑↑↓↓←→←→BA) and calls `onUnlock`. */
-export function useKonami(onUnlock: () => void) {
-  useEffect(() => {
-    const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    let pos = 0;
-    const onKey = (e: KeyboardEvent) => {
-      pos = e.key.toLowerCase() === code[pos].toLowerCase() ? pos + 1 : e.key === code[0] ? 1 : 0;
-      if (pos === code.length) {
-        pos = 0;
-        onUnlock();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onUnlock]);
-}
-
-export const HYPER_EVENT = 'portfolio:hyper';
-
-/** Toggles the rainbow "hyper mode" easter egg for a few seconds. */
-export function triggerHyperMode() {
-  const root = document.documentElement;
-  root.classList.add('hyper');
-  window.dispatchEvent(new CustomEvent(HYPER_EVENT));
-  window.setTimeout(() => root.classList.remove('hyper'), 6000);
-}
