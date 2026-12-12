@@ -15,8 +15,8 @@ export const profile = {
   status: 'Open to opportunities',
   currentRole: 'Web Developer @ Éditions Ellipses',
   pitch:
-    'Strong in maths as well as computing, I’m building a generalist profile with a clear study plan: an L3 in 2027 to strengthen my foundations in maths and management, then a MIAGE master’s. Alongside my studies, I already turn business requirements into reliable software, including for a subsidiary of BNP Paribas and EDF. Next: data, AI and finance.',
-  ambition: 'Student at the intersection of computer science and applied mathematics, aiming for data/AI, finance and consulting. My study project: after the BUT, an L3 MIAGE in 2027 to strengthen my foundations in maths and management, then a MIAGE master’s, to go deeper into data and decision-making.',
+    'Ambitious and curious, I’m building a generalist profile, between computing and mathematics. Alongside my studies, I already turn business requirements into reliable software, including for a subsidiary of BNP Paribas and EDF. Next: data, AI and finance.',
+  ambition: 'Student at the intersection of computer science and applied mathematics, aiming for data/AI, finance and consulting.',
   /** Head-and-shoulders portrait, 4:5, framed on the face. */
   portrait: './robin-canovas.jpg',
   /** Tight square crop for small round avatars. */
@@ -375,15 +375,17 @@ export const allProjects: Project[] = [
     problem:
       'Author royalties are a sensitive part of publishing: every publisher distributed by Ellipses has to manage its authors’ rights reliably, inside the shared internal platform rather than in separate tools.',
     outcome: [
-      'A royalties module designed and developed within the publisher’s Symfony platform.',
-      'Each publisher distributed through the platform manages its own authors’ rights.',
+      'Sales imported from Excel files (PhpSpreadsheet), checked before anything is saved.',
+      'Royalties calculated automatically, then a payment workflow down to the accounting entries.',
       'Built within the in-house technical team, with its review and testing practices; work in progress.',
     ],
     highlights: ['Royalties management', 'Several distributed publishers', 'Symfony · Twig · MySQL', 'In-house team practices'],
     build: [
-      { icon: 'database', title: 'Data model', detail: 'MySQL schema around publishers, their authors, titles and rights.' },
+      { icon: 'file', title: 'Excel import', detail: 'PhpSpreadsheet reads the sales files; every line is checked before it is saved.' },
+      { icon: 'database', title: 'Data model', detail: 'MySQL schema (Doctrine) around publishers, their authors, titles and rights.' },
       { icon: 'code', title: 'Symfony back end', detail: 'Business rules for the rights, written in PHP within the platform.' },
       { icon: 'layout', title: 'Twig screens', detail: 'Interfaces for each distributed publisher to manage its authors’ rights.' },
+      { icon: 'check', title: 'Payment', detail: 'A payment workflow that ends in the accounting entries.' },
     ],
     stack: ['Symfony', 'PHP', 'MySQL'],
   },
@@ -469,7 +471,6 @@ export const allProjects: Project[] = [
   {
     id: 'acelys-deploy',
     domain: 'dev',
-    featured: true,
     title: 'Ansible deployment pipelines',
     context: 'Acelys × Domofinance (BNP Paribas × EDF)',
     experienceId: 'acelys',
@@ -1017,16 +1018,6 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Figma', icon: 'figma', level: 'solid' },
     ],
   },
-];
-
-/**
- * Universities targeted after the BUT: an L3 MIAGE in 2027, then the MIAGE master's.
- * Logos: local file first, then Wikimedia.
- */
-export const targetSchools: { id: string; name: string; logos: string[] }[] = [
-  { id: 'dauphine', name: 'Université Paris Dauphine-PSL', logos: ['./logos/dauphine.png', 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Dauphine_logo_2019_-_Bleu.png'] },
-  { id: 'paris-1', name: 'Université Paris 1 Panthéon-Sorbonne', logos: ['./logos/paris1.svg', 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Logo_Universit%C3%A9_Paris_1_Panth%C3%A9on-Sorbonne_2024.svg'] },
-  { id: 'paris-saclay', name: 'Université Paris-Saclay', logos: ['./logos/paris-saclay.png', 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_Universit%C3%A9_Paris-Saclay_2019-12.svg'] },
 ];
 
 export const languages = [
