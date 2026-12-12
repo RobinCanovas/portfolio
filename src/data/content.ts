@@ -59,7 +59,6 @@ function build(lang: Lang) {
   return {
     lang,
     links: isFr ? { ...en.links, ...fr.links } : en.links,
-    targetSchools: en.targetSchools,
     profile: isFr ? { ...en.profile, ...fr.profile } : en.profile,
     experiences,
     projects,
