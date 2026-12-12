@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Contact2, Copy, FileText, Mail, Send, UserRound } from 'lucide-react';
 import { buildVCard, downloadVCard } from '../lib/share';
 import { useContent, useLang } from '../i18n';
-import { LinkedinIcon } from './BrandIcons';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { Modal, Section } from './ui';
 
 function Avatar({ size = 'size-24' }: { size?: string }) {
@@ -77,9 +77,12 @@ function QuickLinks() {
   const { links, profile } = useContent();
   const [copied, setCopied] = useState(false);
   return (
-    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="btn-line flex items-center gap-3 rounded-full px-4 py-3 text-sm font-medium">
         <LinkedinIcon className="size-5 shrink-0 text-[#0a66c2]" /> {t('contact.linkedin')}
+      </a>
+      <a href={links.github} target="_blank" rel="noopener noreferrer" className="btn-line flex items-center gap-3 rounded-full px-4 py-3 text-sm font-medium">
+        <GithubIcon className="size-5 shrink-0 text-ink-2" /> {t('contact.github')}
       </a>
       <button
         type="button"
@@ -96,7 +99,7 @@ function QuickLinks() {
         type="button"
         onClick={() =>
           downloadVCard(
-            buildVCard({ name: profile.name, title: profile.title, email: links.email, linkedin: links.linkedin, org: 'Éditions Ellipses' }),
+            buildVCard({ name: profile.name, title: profile.title, email: links.email, linkedin: links.linkedin, github: links.github, org: 'Éditions Ellipses' }),
             'robin-canovas.vcf',
           )
         }

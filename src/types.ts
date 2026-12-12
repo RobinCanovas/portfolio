@@ -169,6 +169,7 @@ export interface SkillGroup {
 
 export interface SocialLinks {
   linkedin: string;
+  github: string;
   email: string;
   cv: string;
 }
