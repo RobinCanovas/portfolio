@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
+import { useState } from 'react';
+import { motion, type Variants } from 'framer-motion';
 import { ArrowDown, FileText, GraduationCap, Mail, MapPin } from 'lucide-react';
 import { useContent, useLang } from '../i18n';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { CountUp } from './fx/effects';
 import { useRevealed } from './fx/Intro';
 import { Portrait } from './Portrait';
 import { MaskedWords } from './ui';
@@ -11,8 +10,6 @@ import { MaskedWords } from './ui';
 const ease = [0.16, 1, 0.3, 1] as const;
 const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } } };
 const item: Variants = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } };
-/** The greeting sits just above the name: it settles down onto it rather than sliding up through it. */
-const above: Variants = { hidden: { opacity: 0, y: -8 }, show: item.show };
 
 export function Hero({ onContact }: { onContact: () => void }) {
   const { t } = useLang();
@@ -21,25 +18,18 @@ export function Hero({ onContact }: { onContact: () => void }) {
   const revealed = useRevealed();
   const [afterIntro] = useState(() => !revealed);
 
-  // Leaving the hero, the portrait drifts down slower than the page and the text lifts slightly faster:
-  // two sheets at slightly different depths. Nothing moves for reduced motion.
-  const sectionRef = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : 120]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -50]);
 
   const stats = [
-    { value: experiences.filter((e) => e.contract !== 'Volunteer').length, label: t('hero.stat.experiences') },
-    { value: 12, suffix: '+', label: t('hero.stat.months') },
-    { value: projects.length, label: t('hero.stat.projects') },
-    { value: null, text: '2027', label: t('hero.stat.graduation') },
+    { value: String(experiences.filter((e) => e.contract !== 'Volunteer').length), label: t('hero.stat.experiences') },
+    { value: '12+', label: t('hero.stat.months') },
+    { value: String(projects.length), label: t('hero.stat.projects') },
+    { value: '2027', label: t('hero.stat.graduation') },
   ];
 
   return (
-    <section ref={sectionRef} id="home" className="relative">
+    <section id="home" className="relative">
       <div className="mx-auto grid min-h-dvh max-w-6xl items-center gap-14 px-4 pt-28 pb-24 sm:px-6 lg:grid-cols-[1.25fr_1fr]">
-        <motion.div variants={container} initial="hidden" animate={revealed ? 'show' : 'hidden'} style={{ y: textY }}>
+        <motion.div variants={container} initial="hidden" animate={revealed ? 'show' : 'hidden'}>
           <motion.p variants={item} className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 label text-ink-3">
             <span className="inline-flex items-center gap-2 text-good">
               <span className="size-1.5 rounded-full bg-good" aria-hidden="true" />
@@ -52,9 +42,6 @@ export function Hero({ onContact }: { onContact: () => void }) {
           </motion.p>
 
           <h1 className="mt-8 font-serif text-[clamp(2.9rem,7.2vw,5.6rem)] leading-[0.98] font-[380] tracking-[-0.035em] text-ink">
-            <motion.span variants={above} className="mb-3 block font-serif text-2xl tracking-normal text-ink-3 italic sm:text-3xl">
-              {t('hero.hi')}
-            </motion.span>
             {/* data-hero-name: the opening intro writes the name at these exact coordinates, then hands over.
                 Without the intro, the name is set word by word out of its own line. */}
             <span data-hero-name className="inline-block">
@@ -98,7 +85,7 @@ export function Hero({ onContact }: { onContact: () => void }) {
             {stats.map((s, i) => (
               <div key={s.label} className={`pt-4 pb-1 ${i > 0 ? 'sm:border-l sm:border-ink/10 sm:pl-5' : ''} ${i % 2 === 1 ? 'border-l border-ink/10 pl-5 sm:pl-5' : ''}`}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-serif text-4xl leading-none text-ink sm:text-[2.6rem]">{s.value === null ? s.text : <CountUp to={s.value} suffix={s.suffix} />}</dd>
+                <dd className="font-serif text-4xl leading-none text-ink sm:text-[2.6rem]">{s.value}</dd>
                 <dd className="mt-1.5 label text-ink-3" aria-hidden="true">
                   {s.label}
                 </dd>
@@ -107,9 +94,9 @@ export function Hero({ onContact }: { onContact: () => void }) {
           </motion.dl>
         </motion.div>
 
-        <motion.div style={{ y: portraitY }}>
+        <div>
           <Portrait show={revealed} />
-        </motion.div>
+        </div>
       </div>
 
       <a

@@ -11,11 +11,11 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
-import { HYPER_EVENT, triggerHyperMode, useKonami, usePauseOffscreen } from './components/fx/effects';
+import { usePauseOffscreen } from './components/fx/effects';
 import { Intro, IntroContext, shouldPlayIntro } from './components/fx/Intro';
 import { BackToTop } from './components/fx/Extras';
 import { StackLine } from './components/fx/StackLine';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { findExperience, findProject, profile } from './data/profile';
 import type { Domain } from './types';
 import { scrollToTarget, startSmoothScroll } from './lib/smoothScroll';
@@ -35,38 +35,6 @@ function Backdrop() {
   );
 }
 
-function HyperToast() {
-  const { t } = useLang();
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    let t = 0;
-    const show = () => {
-      setOn(true);
-      window.clearTimeout(t);
-      t = window.setTimeout(() => setOn(false), 6000);
-    };
-    window.addEventListener(HYPER_EVENT, show);
-    return () => {
-      window.removeEventListener(HYPER_EVENT, show);
-      window.clearTimeout(t);
-    };
-  }, []);
-  return (
-    <AnimatePresence>
-      {on && (
-        <motion.div
-          role="status"
-          initial={{ opacity: 0, y: 30, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.9 }}
-          className="panel fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 rounded-full px-5 py-2.5 font-mono text-sm text-accent shadow-[0_18px_40px_-18px_rgb(27_25_21/0.35)]"
-        >
-          {t('hyper.toast')}
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
 
 export default function App() {
   return (
@@ -78,7 +46,6 @@ export default function App() {
 
 function Portfolio() {
   const { t } = useLang();
-  useKonami(triggerHyperMode);
   usePauseOffscreen();
   useEffect(() => startSmoothScroll(), []);
   const route = useRoute();
@@ -171,7 +138,6 @@ function Portfolio() {
         {t('skip')}
       </button>
       <Backdrop />
-      <HyperToast />
       <Navbar key={route.name} onHome={route.name === 'home'} onFilter={filterProjects} onOpenExperience={openExperience} onFocusProject={openProject} onContact={openContact} onPalette={openPalette} />
       <main id="main" tabIndex={-1} className="outline-none">
         {page ? (
@@ -187,9 +153,9 @@ function Portfolio() {
             <StackLine />
             <Experience />
             <Projects filter={filter} onFilter={setFilter} />
-            <Skills />
             <Education />
-            <Goals onContact={openContact} />
+            <Skills />
+            <Goals />
           </>
         )}
       </main>

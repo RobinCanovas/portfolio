@@ -461,14 +461,6 @@
   animation-play-state: paused !important;
 }
 
-/* Easter egg: Konami code / `hyper` terminal command. */
-html.hyper main {
-  animation: hyper-hue 1.2s linear infinite;
-}
-@keyframes hyper-hue {
-  to { filter: hue-rotate(360deg) saturate(1.6); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

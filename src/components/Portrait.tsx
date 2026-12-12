@@ -50,7 +50,7 @@ export function Portrait({ show = true }: { show?: boolean }) {
         transition={{ duration: 0.8, delay: 0.9 }}
         className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/15 pt-2.5"
       >
-        <span className="font-serif text-[15px] text-ink-2 italic">{profile.title}</span>
+        <span className="font-serif text-[15px] text-ink-2">{profile.title}</span>
         <span className="label shrink-0 text-ink-4">Paris</span>
       </motion.figcaption>
     </figure>

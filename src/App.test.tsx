@@ -18,11 +18,11 @@ afterEach(() => {
 describe('language switch', () => {
   it('opens in French and switches the whole site to English', async () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 2, name: 'Où je vais' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Objectifs' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Expériences' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('fr');
     await userEvent.click(screen.getByRole('button', { name: 'Switch the site to English' }));
-    expect(await screen.findByRole('heading', { level: 2, name: 'Where I’m heading' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Goals' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
     expect(window.localStorage.getItem('portfolio-lang')).toBe('en');
   });
@@ -30,7 +30,7 @@ describe('language switch', () => {
   it('remembers a visitor who chose English', () => {
     window.localStorage.setItem('portfolio-lang', 'en');
     render(<App />);
-    expect(screen.getByRole('heading', { level: 2, name: 'Where I’m heading' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Goals' })).toBeInTheDocument();
   });
 
   it('links to the GitHub profile', () => {

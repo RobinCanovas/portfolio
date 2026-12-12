@@ -52,8 +52,8 @@ export const fr: FrOverlay = {
     status: 'Ouvert aux opportunités',
     currentRole: 'Développeur web @ Éditions Ellipses',
     pitch:
-      'Solide en maths comme en informatique, je construis un profil généraliste avec un projet d’études clair : une L3 en 2027 pour renforcer mes bases en maths et en gestion, puis un master MIAGE. En parallèle de mes études, je transforme déjà des besoins métier en logiciels fiables, y compris pour une filiale de BNP Paribas et d’EDF. La suite : la data, l’IA et la finance.',
-    ambition: 'Étudiant à l’interface de l’informatique et des mathématiques appliquées, je vise la data/IA, la finance et le conseil. Mon projet d’études : après le BUT, une L3 MIAGE en 2027 pour renforcer mes bases en maths et en gestion, puis un master MIAGE, pour approfondir la data et la prise de décision.',
+      'Ambitieux et curieux, je construis un profil généraliste, entre informatique et mathématiques. En parallèle de mes études, je transforme déjà des besoins métier en logiciels fiables, y compris pour une filiale de BNP Paribas et d’EDF. La suite : la data, l’IA et la finance.',
+    ambition: 'Étudiant à l’interface de l’informatique et des mathématiques appliquées, je vise la data/IA, la finance et le conseil.',
   },
 
   companies: {
@@ -478,15 +478,17 @@ export const fr: FrOverlay = {
       problem:
         'Les droits d’auteur sont un point sensible de l’édition : chaque éditeur diffusé par Ellipses doit gérer les droits de ses auteurs de façon fiable, au sein de la plateforme interne commune plutôt que dans des outils séparés.',
       outcome: [
-        'Un module de droits d’auteur conçu et développé dans la plateforme Symfony de l’éditeur.',
-        'Chaque éditeur diffusé via la plateforme gère les droits de ses propres auteurs.',
+        'Import des ventes depuis des fichiers Excel (PhpSpreadsheet), avec des contrôles avant tout enregistrement.',
+        'Calcul automatisé des droits, puis un circuit de paiement jusqu’aux écritures comptables.',
         'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests ; travail en cours.',
       ],
       highlights: ['Gestion des droits d’auteur', 'Plusieurs éditeurs diffusés', 'Symfony · Twig · MySQL', 'Pratiques de l’équipe interne'],
       build: [
-        { title: 'Modèle de données', detail: 'Schéma MySQL autour des éditeurs, de leurs auteurs, des titres et des droits.' },
+        { title: 'Import Excel', detail: 'PhpSpreadsheet lit les fichiers de ventes ; chaque ligne est contrôlée avant d’être enregistrée.' },
+        { title: 'Modèle de données', detail: 'Schéma MySQL (Doctrine) autour des éditeurs, de leurs auteurs, des titres et des droits.' },
         { title: 'Back-end Symfony', detail: 'Règles métier des droits, écrites en PHP dans la plateforme.' },
         { title: 'Écrans Twig', detail: 'Interfaces pour que chaque éditeur diffusé gère les droits de ses auteurs.' },
+        { title: 'Paiement', detail: 'Un circuit de paiement qui aboutit aux écritures comptables.' },
       ],
     },
     'edu-accommodation': {
