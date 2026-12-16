@@ -14,13 +14,13 @@ interface LangState {
 // The site itself (inside LangProvider) opens in French.
 const LangContext = createContext<LangState>({ lang: 'en', setLang: () => undefined, toggle: () => undefined });
 
-/** French unless the visitor switched to English before. */
+/** English unless the visitor switched to French before. */
 function readStoredLang(): Lang {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === 'en' ? 'en' : 'fr';
+    return stored === 'fr' ? 'fr' : 'en';
   } catch {
-    return 'fr';
+    return 'en';
   }
 }
 
