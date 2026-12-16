@@ -16,7 +16,7 @@ describe('SEO', () => {
 
   it('puts the whole page content in plain HTML for crawlers that run no script', () => {
     const html = buildFallbackHtml();
-    const c = getContent('fr');
+    const c = getContent('en');
     expect(html).toContain('<h1>');
     for (const e of c.experiences) expect(html, e.id).toContain(e.company.name.replace(/&/g, '&amp;'));
     for (const p of c.projects) expect(html, p.id).toContain(p.title.replace(/&/g, '&amp;'));
