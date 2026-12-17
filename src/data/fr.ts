@@ -353,28 +353,34 @@ export const fr: FrOverlay = {
     },
     'credit-scoring': {
       title: 'Scoring de crédit : où un prêteur doit-il placer son seuil ?',
-      context: 'Personnel · Data et finance, en binôme, en cours',
+      context: 'Personnel · Data et finance, en binôme, en cours (semaines 1 et 2 sur 5)',
       description:
         'Un organisme de crédit à la consommation veut ajuster son seuil d’acceptation : quel seuil maximise le profit attendu, et que perd-il si le modèle se trompe ? Une analyse sur données publiques (30 000 clients de cartes de crédit, UCI).',
       problem:
         'Passer d’une prédiction à une décision : un modèle de défaut ne sert que s’il dit au prêteur qui accepter, avec des hypothèses de marge et de perte posées clairement.',
       outcome: [
         'La règle de décision écrite avant tout modèle : accepter quand (1 − p)·m − p·L > 0.',
-        'Un plan sur cinq semaines : exploration, régression logistique, comparaison et calibration des modèles, courbe profit-seuil, puis une note de 2 pages.',
-        'Le travail réparti entre nous deux et relu par pull requests, pour que l’historique montre qui a fait quoi.',
-        'Aucun résultat n’est publié avant d’avoir été calculé.',
+        'Exploration (ma partie) : 22,1 % des 30 000 clients font défaut le mois suivant, et le retard de paiement le plus récent est le signal le plus fort : 13,8 % de défaut sans retard en septembre, 69,1 % à deux mois de retard.',
+        'Premier modèle (la partie de mon binôme) : une régression logistique classe les clients avec une AUC de 0,715 sur 9 000 clients de test, et 0,727 sur l’apprentissage, donc pas de surapprentissage visible.',
+        'Une lecture honnête de ce score : le retard de septembre seul atteint déjà 0,683, les 22 autres colonnes n’apportent que +0,032.',
+        'La suite : calibration et arbres boostés, puis la courbe profit attendu selon le seuil et une note de 2 pages. Aucun seuil n’est publié avant d’avoir été calculé.',
       ],
-      highlights: ['Probabilité de défaut', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
+      highlights: ['Probabilité de défaut', 'AUC de test 0,715', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
       build: [
-        { title: 'Données', detail: 'Jeu de données UCI « Default of Credit Card Clients », téléchargé par le notebook.' },
-        { title: 'Exploration', detail: 'Notebook pandas et premiers graphiques.' },
-        { title: 'Modèles', detail: 'Régression logistique, puis arbres boostés, comparés et calibrés.' },
-        { title: 'Décision', detail: 'Seuil optimal, sensibilité aux hypothèses, vérification d’équité.' },
+        { title: 'Données', detail: 'Jeu de données UCI « Default of Credit Card Clients », téléchargé et nettoyé par le notebook.' },
+        { title: 'Exploration', detail: 'Notebook pandas et trois graphiques : taux de défaut selon le plafond de crédit, le retard de paiement et l’âge.' },
+        { title: 'Modèles', detail: 'Régression logistique dans un pipeline scikit-learn, séparation stratifiée 70/30 ; arbres boostés et calibration ensuite.' },
+        { title: 'Travail en binôme', detail: 'Une branche par bloc, chaque pull request relue par l’autre, pour que l’historique montre qui a fait quoi.' },
+        { title: 'Décision', detail: 'Seuil optimal, sensibilité aux hypothèses, vérification d’équité (âge, sexe).' },
       ],
       maths: [
         {
           title: 'Quand un prêt vaut-il la peine ?',
           text: 'p est la probabilité de défaut estimée, m la marge si le client rembourse et L la perte s’il fait défaut. Le seuil dépend d’abord du rapport entre marge et perte, que l’analyse fait varier.',
+        },
+        {
+          title: 'Que veut dire une AUC de 0,715 ?',
+          text: 'On tire un client en défaut et un client sain : le modèle donne le score le plus élevé au client en défaut environ 7 fois sur 10. Un classement au hasard donne 0,5. L’AUC ne mesure que le classement, pas la justesse des probabilités : c’est l’étape de calibration.',
         },
       ],
     },
