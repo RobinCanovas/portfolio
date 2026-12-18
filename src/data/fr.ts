@@ -353,16 +353,17 @@ export const fr: FrOverlay = {
     },
     'credit-scoring': {
       title: 'Scoring de crédit : où un prêteur doit-il placer son seuil ?',
-      context: 'Personnel · Data et finance, en binôme, en cours',
+      context: 'Personnel · Data et finance, avec Chamssedine Zaatout, en cours',
       description:
         'Un organisme de crédit à la consommation veut ajuster son seuil d’acceptation : quel seuil maximise le profit attendu, et que perd-il si le modèle se trompe ? Une analyse sur données publiques (30 000 clients de cartes de crédit, UCI).',
       problem:
-        'Passer d’une prédiction à une décision : un modèle de défaut ne sert que s’il dit au prêteur qui accepter, avec des hypothèses de marge et de perte posées clairement.',
+        'Passer d’une prédiction à une décision : un modèle de défaut ne sert que s’il dit au prêteur qui accepter, avec des hypothèses de marge et de perte posées clairement. Notre hypothèse : le bon seuil dépend moins de la précision du modèle que de ce que rapporte un bon client par rapport à ce que coûte un défaut.',
       outcome: [
+        'Semaine 1 : 22,1 % des clients font défaut le mois suivant, la référence à battre.',
+        'Le retard de paiement est le signal le plus fort : 13,8 % de défaut sans retard, 69,1 % avec deux mois de retard.',
         'La règle de décision écrite avant tout modèle : accepter quand (1 − p)·m − p·L > 0.',
         'Un plan sur cinq semaines : exploration, régression logistique, comparaison et calibration des modèles, courbe profit-seuil, puis une note de 2 pages.',
         'Le travail réparti entre nous deux et relu par pull requests, pour que l’historique montre qui a fait quoi.',
-        'Aucun résultat n’est publié avant d’avoir été calculé.',
       ],
       highlights: ['Probabilité de défaut', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
       build: [

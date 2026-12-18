@@ -543,20 +543,19 @@ export const allProjects: Project[] = [
   {
     id: 'credit-scoring',
     domain: 'finance',
-    // Hidden until the analysis has results to show.
-    hidden: true,
     title: 'Credit scoring: where should a lender set its threshold?',
-    context: 'Personal · Data & finance, team of 2, in progress',
+    context: 'Personal · Data & finance, with Chamssedine Zaatout, in progress',
     year: '2026',
     description:
       'A consumer-credit lender wants to adjust its acceptance threshold: which threshold maximises expected profit, and what does it lose if the model is wrong? An analysis on public data (30,000 credit-card clients, UCI).',
     problem:
-      'Go from a prediction to a decision: a default model is only useful once it tells the lender whom to accept, under margin and loss assumptions stated openly.',
+      'Go from a prediction to a decision: a default model is only useful once it tells the lender whom to accept, under margin and loss assumptions stated openly. Our hypothesis: the right threshold depends less on the model’s accuracy than on what a good client brings compared with what a default costs.',
     outcome: [
+      'Week 1: 22.1 % of clients default the following month, the baseline to beat.',
+      'Late payment is the strongest signal: 13.8 % default with no delay, 69.1 % after two months late.',
       'The decision rule written down before any model: accept when (1 − p)·m − p·L > 0.',
       'A five-week plan: exploration, logistic regression, model comparison and calibration, profit-versus-threshold curve, then a 2-page memo.',
       'Work split between the two of us and reviewed through pull requests, so the history shows who did what.',
-      'No result is published before it has been computed.',
     ],
     highlights: ['Probability of default', 'Expected profit vs threshold', 'Explicit assumptions, public data'],
     build: [
