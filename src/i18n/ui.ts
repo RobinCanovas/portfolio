@@ -184,6 +184,7 @@ export const ui = {
     'skills.solid': 'Working knowledge',
     'skills.learning': 'Learning',
     'skills.languages': 'Languages',
+    'skills.certificate': 'View the certificate',
     'skills.direction': 'Direction',
 
     'edu.vmodel': 'V-Model: each design phase is verified by a matching test phase',
@@ -471,6 +472,7 @@ export const ui = {
     'skills.solid': 'Acquis',
     'skills.learning': 'En apprentissage',
     'skills.languages': 'Langues',
+    'skills.certificate': 'Voir le certificat',
     'skills.direction': 'Cap',
 
     'edu.vmodel': 'Cycle en V : chaque phase de conception est vérifiée par une phase de test',
