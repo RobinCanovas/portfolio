@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { measure, seg } from './introTimeline';
+import { BUILD_MS, T, hiddenFiring, measure, seg } from './introTimeline';
 
 const desktop = measure({ width: 620, height: 88, font: 96 }, 1440, 900, 8)!;
 const phone = measure({ width: 300, height: 50, font: 46 }, 390, 844, 8)!;
@@ -23,5 +23,17 @@ describe('intro timeline', () => {
     expect(seg(0, 100, 200)).toBe(0);
     expect(seg(200, 100, 200)).toBe(0.5);
     expect(seg(900, 100, 200)).toBe(1);
+  });
+
+  it('only fires the hidden units a facet leads to, after the signal reaches them', () => {
+    const at = hiddenFiring(8, 5);
+    const reached = at.filter((v): v is number => v !== null);
+    expect(reached.length).toBeGreaterThan(0);
+    expect(reached.length).toBeLessThanOrEqual(5);
+    for (const v of reached) expect(v).toBeGreaterThanOrEqual(T.fireIn(0) + T.travelIn);
+    // The output fires once every relay has arrived.
+    expect(T.outFire).toBeGreaterThanOrEqual(T.fireOut(reached.length - 1) + T.travelOut);
+    // The name is written before the figure hands over.
+    expect(T.name + T.nameDur).toBeLessThan(BUILD_MS);
   });
 });

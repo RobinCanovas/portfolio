@@ -68,6 +68,31 @@ export function seg(t: number, start: number, dur: number, ease: (v: number) => 
 }
 
 /* ------------------------------------------------------------------ */
+/* The network                                                         */
+/* ------------------------------------------------------------------ */
+
+/** Deterministic weight in [-1, 1] for the edge i → j. */
+export const weight = (i: number, j: number) => {
+  const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453;
+  return (s - Math.floor(s)) * 2 - 1;
+};
+
+/** The hidden unit each facet weighs most on: where its pulse goes. */
+export const target = (i: number, hiddenCount: number) =>
+  Array.from({ length: hiddenCount }, (_, k) => k).reduce((best, k) => (Math.abs(weight(i, k)) > Math.abs(weight(i, best)) ? k : best), 0);
+
+/** When each hidden unit is reached (null: no facet leads to it, so it stays hollow). */
+export function hiddenFiring(inputCount: number, hiddenCount: number): (number | null)[] {
+  const at: (number | null)[] = Array.from({ length: hiddenCount }, () => null);
+  for (let i = 0; i < inputCount; i++) {
+    const j = target(i, hiddenCount);
+    const arrival = T.fireIn(i) + T.travelIn;
+    at[j] = at[j] === null ? arrival : Math.min(at[j], arrival);
+  }
+  return at;
+}
+
+/* ------------------------------------------------------------------ */
 /* Layout                                                              */
 /* ------------------------------------------------------------------ */
 
