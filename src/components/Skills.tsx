@@ -87,6 +87,21 @@ export function Skills() {
               </li>
             ))}
           </ul>
+          {languages.map((l) =>
+            'cert' in l && l.cert ? (
+              <p key={l.code} className="mt-3 font-mono text-[11px] text-ink-3">
+                {l.code} · {l.cert.name} {l.cert.score} ({l.level}) ·{' '}
+                <a
+                  href={l.cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted underline-offset-2 hover:text-ink"
+                >
+                  {t('skills.certificate')}
+                </a>
+              </p>
+            ) : null,
+          )}
         </div>
         <div className="border-l-2 border-accent pl-6 lg:self-start">
           <p className="label text-accent">{t('skills.direction')}</p>

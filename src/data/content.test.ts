@@ -41,4 +41,10 @@ describe('French content', () => {
     expect(JSON.stringify(en.volunteering)).not.toMatch(/lead|14/i);
     expect(en.languages.find((l) => l.code === 'ES')?.level).toBe('B1');
   });
+
+  it('shows English as B2 with the EF SET certificate', () => {
+    const english = getContent('fr').languages.find((l) => l.code === 'EN');
+    expect(english?.level).toBe('B2');
+    expect(english && 'cert' in english && english.cert?.url).toBe('https://cert.efset.org/JGH4yg');
+  });
 });

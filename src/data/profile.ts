@@ -1021,7 +1021,12 @@ export const skillGroups: SkillGroup[] = [
 
 export const languages = [
   { name: 'French', level: 'Native', code: 'FR' },
-  { name: 'English', level: 'B1', code: 'EN' },
+  {
+    name: 'English',
+    level: 'B2',
+    code: 'EN',
+    cert: { name: 'EF SET', score: '59/100', url: 'https://cert.efset.org/JGH4yg' },
+  },
   { name: 'Spanish', level: 'B1', code: 'ES' },
 ];
 
