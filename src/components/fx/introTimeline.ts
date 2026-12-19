@@ -92,6 +92,25 @@ export function hiddenFiring(inputCount: number, hiddenCount: number): (number |
   return at;
 }
 
+/**
+ * Edges are drawn as a slight bow, like a line drawn by hand rather than by a ruler: the control point
+ * sits off the middle by a few percent of the length, on a side and depth set by the weight.
+ */
+export function bow(a: Point, b: Point, wt: number): Point {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const k = 0.045 * wt;
+  return { x: (a.x + b.x) / 2 - dy * k, y: (a.y + b.y) / 2 + dx * k };
+}
+
+export const curve = (a: Point, c: Point, b: Point) => `M${a.x} ${a.y}Q${c.x} ${c.y} ${b.x} ${b.y}`;
+
+/** Point at parameter s of the quadratic curve a → b with control c. */
+export function along(a: Point, c: Point, b: Point, s: number): Point {
+  const u = 1 - s;
+  return { x: u * u * a.x + 2 * u * s * c.x + s * s * b.x, y: u * u * a.y + 2 * u * s * c.y + s * s * b.y };
+}
+
 /* ------------------------------------------------------------------ */
 /* Layout                                                              */
 /* ------------------------------------------------------------------ */
