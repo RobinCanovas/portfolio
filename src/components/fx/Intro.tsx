@@ -17,9 +17,13 @@ import {
   T,
   along,
   bow,
+  cameraKeys,
+  cameraPath,
+  cameraTransform,
   curve,
   hiddenFiring,
   measure,
+  restCamera,
   seg,
   target,
   weight,
@@ -151,7 +155,11 @@ interface Glide {
   scale: MotionValue<number>;
 }
 
-/** The figure, laid out once at its real size. */
+/**
+ * The figure on its sheet, filmed by a camera. Everything is laid out once at its real size; the camera
+ * is a single transform on the sheet, computed from the same timeline as the drawing, so it always looks
+ * where the signal is.
+ */
 function Figure({
   L,
   facets,
@@ -169,6 +177,13 @@ function Figure({
   nameRef: RefObject<HTMLSpanElement | null>;
   glide: Glide;
 }) {
+  const path = useMemo(() => cameraPath(cameraKeys(L)), [L]);
+  const rest = useMemo(() => restCamera(L), [L]);
+  const shot = (p: number) => cameraTransform(path(p), rest);
+  const x = useTransform(progress, (p) => shot(p).x);
+  const y = useTransform(progress, (p) => shot(p).y);
+  const scale = useTransform(progress, (p) => shot(p).scale);
+
   const firing = useMemo(() => hiddenFiring(L.inputs.length, L.hidden.length), [L]);
   // Units that were reached pass the signal on, in the order they were reached.
   const relays = firing
@@ -177,7 +192,7 @@ function Figure({
     .sort((a, b) => a.at - b.at);
 
   return (
-    <div aria-hidden="true" className="absolute top-0 left-0" style={{ width: L.w, height: L.h }}>
+    <motion.div aria-hidden="true" className="absolute top-0 left-0" style={{ width: L.w, height: L.h, x, y, scale, originX: 0, originY: 0 }}>
       <motion.svg className="absolute inset-0 overflow-visible" width={L.w} height={L.h} viewBox={`0 0 ${L.w} ${L.h}`} style={{ opacity: ink }}>
         {/* Wiring, input → hidden: every facet feeds every unit. Strong inhibitions in blue. */}
         {L.inputs.map((a, i) =>
@@ -246,7 +261,7 @@ function Figure({
       </motion.svg>
 
       <Name progress={progress} L={L} text={text} nameRef={nameRef} glide={glide} />
-    </div>
+    </motion.div>
   );
 }
 
@@ -256,12 +271,13 @@ function Figure({
 
 /**
  * Opening sequence, played when a visitor lands on the home page: "Fig. 1 — what I'm made of".
- * A small neural network draws itself on the paper. Its inputs are the facets that make me (maths,
- * code, AI, strategy, scouting, volleyball, piano, travel), a signal runs through the hidden layer and
- * the output writes my name. The figure then fades and the name glides into the home title.
+ * A small neural network draws itself on the paper while a camera films it. The camera travels down
+ * the inputs as each facet is presented (maths, code, AI, strategy, scouting, volleyball, piano,
+ * travel), follows the signal through the hidden layer, pushes in on the output as it fires and writes
+ * my name, then pulls back on the whole figure. The figure fades and the name glides into the home title.
  *
- * One Motion value, `progress`, runs through the timeline; every stroke and dot is a pure function of
- * it. Skipping (button, click, scroll, Escape, Enter, Space) goes to its end.
+ * One Motion value, `progress`, runs through the timeline; every stroke, dot and the camera are pure
+ * functions of it. Skipping (button, click, scroll, Escape, Enter, Space) goes to its end.
  */
 export function Intro({ onReveal }: { onReveal: () => void }) {
   const { t } = useLang();
@@ -334,11 +350,12 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
         later(finish, 380);
         return;
       }
-      // The figure is complete, whatever happened before.
+      // The figure is complete and the camera at rest, whatever happened before.
       progress.set(BUILD_MS);
       play(animate(ink, 0, { duration: 0.38, ease: EASE }));
-      // FLIP: the written name travels onto the real title, which then takes over in place. The
-      // name stands at its laid-out place: no need to wait for a frame (a background tab may not paint one) to know where it starts.
+      // FLIP: the written name travels onto the real title, which then takes over in place. With the
+      // camera at rest the sheet is not transformed, so the name stands at its laid-out place: no need
+      // to wait for a frame (a background tab may not paint one) to know where it starts.
       const to = title?.getBoundingClientRect();
       const width = nameRef.current?.offsetWidth || laid?.name.w || 0;
       if (laid && to && width) {
@@ -412,7 +429,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
         <Figure L={L} facets={facets} text={text} progress={progress} ink={ink} nameRef={nameRef} glide={glide} />
       )}
 
-      {/* The caption stays in the corner, like the legend under a figure in a report. */}
+      {/* The caption stays put while the camera moves, like the legend under a figure in a report. */}
       {L && (
         <motion.div
           aria-hidden="true"
