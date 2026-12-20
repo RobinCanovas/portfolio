@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BUILD_MS, T, cameraKeys, cameraTransform, hiddenFiring, measure, restCamera, seg } from './introTimeline';
+import { BUILD_MS, T, cameraKeys, cameraPath, cameraTransform, hiddenFiring, measure, monotone, restCamera, seg } from './introTimeline';
 
 const desktop = measure({ width: 620, height: 88, font: 96 }, 1440, 900, 8)!;
 const phone = measure({ width: 300, height: 50, font: 46 }, 390, 844, 8)!;
@@ -37,13 +37,45 @@ describe('intro timeline', () => {
     expect(T.name + T.nameDur).toBeLessThan(BUILD_MS);
   });
 
-  it('opens close on the first facet and ends on the whole figure', () => {
-    for (const l of [desktop, phone]) {
-      const keys = cameraKeys(l);
-      expect(keys[0].z).toBeGreaterThan(1.4);
-      expect(keys[keys.length - 1]).toMatchObject(restCamera(l));
-      // At rest the camera leaves the figure exactly where it was laid out.
-      expect(cameraTransform(restCamera(l), restCamera(l))).toEqual({ x: 0, y: 0, scale: 1 });
+  it('interpolates through every key without overshooting', () => {
+    const ts = [0, 1, 2, 4];
+    const vs = [0, 10, 10, -5];
+    const f = monotone(ts, vs);
+    ts.forEach((t, k) => expect(f(t)).toBeCloseTo(vs[k]));
+    // Flat between two equal keys, and within bounds everywhere.
+    for (let t = 1; t <= 2; t += 0.1) expect(f(t)).toBeCloseTo(10);
+    for (let t = 0; t <= 4; t += 0.05) {
+      expect(f(t)).toBeLessThanOrEqual(10 + 1e-9);
+      expect(f(t)).toBeGreaterThanOrEqual(-5 - 1e-9);
     }
+    // Speed is continuous across a key: no jolt.
+    const g = monotone([0, 1, 3], [0, 5, 6]);
+    const e = 1e-6;
+    const before = (g(1) - g(1 - e)) / e;
+    const after = (g(1 + e) - g(1)) / e;
+    expect(before).toBeGreaterThan(0);
+    expect(before).toBeCloseTo(after, 3);
+  });
+
+  it('opens close on the first facet and ends at rest on the whole figure', () => {
+    for (const l of [desktop, phone]) {
+      const path = cameraPath(cameraKeys(l));
+      const rest = restCamera(l);
+      expect(path(0).z).toBeGreaterThan(1.4);
+      expect(path(0).y).toBeLessThan(l.out.y);
+      const end = path(BUILD_MS);
+      expect(end).toEqual(rest);
+      // At rest the camera leaves the figure exactly where it was laid out.
+      expect(cameraTransform(end, rest)).toEqual({ x: 0, y: 0, scale: 1 });
+    }
+  });
+
+  it('keeps the point looked at in the middle of the screen', () => {
+    const path = cameraPath(cameraKeys(desktop));
+    const rest = restCamera(desktop);
+    const cam = path(2800);
+    const m = cameraTransform(cam, rest);
+    expect(m.x + cam.x * m.scale).toBeCloseTo(desktop.w / 2);
+    expect(m.y + cam.y * m.scale).toBeCloseTo(desktop.h / 2);
   });
 });
