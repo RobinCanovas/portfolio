@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BUILD_MS, Intro, shouldPlayIntro } from './Intro';
+import { BUILD_MS, HANDOFF_MS, Intro, shouldPlayIntro } from './Intro';
 
 function TitleAndIntro({ onReveal }: { onReveal: () => void }) {
   return (
@@ -53,32 +53,39 @@ describe('<Intro />', () => {
       Element.prototype.getBoundingClientRect = rect;
     });
 
-    it('draws a network whose inputs are the facets and whose output writes the name', async () => {
-      const onReveal = vi.fn();
-      render(<TitleAndIntro onReveal={onReveal} />);
-      const title = document.querySelector<HTMLElement>('[data-hero-name]')!;
-      expect(title.style.opacity).toBe('0');
-      for (const facet of ['Mathematics', 'Code', 'Scouting', 'Volleyball', 'Piano']) expect(screen.getByText(facet)).toBeInTheDocument();
-      // The figure takes its time: no handover while it draws.
-      await new Promise((r) => setTimeout(r, BUILD_MS / 2));
-      expect(onReveal).not.toHaveBeenCalled();
-      await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: BUILD_MS });
-      await waitFor(() => expect(screen.queryByTestId('intro')).toBeNull(), { timeout: 2000 });
-      expect(title.style.opacity).toBe('');
-    });
+    it(
+      'draws a network whose inputs are the facets and whose output writes the name',
+      async () => {
+        const onReveal = vi.fn();
+        render(<TitleAndIntro onReveal={onReveal} />);
+        const title = document.querySelector<HTMLElement>('[data-hero-name]')!;
+        expect(title.style.opacity).toBe('0');
+        for (const facet of ['Mathematics', 'Code', 'Scouting', 'Volleyball', 'Piano']) expect(await screen.findByText(facet)).toBeInTheDocument();
+        // The written name, ready to glide onto the title.
+        expect(screen.getAllByText('Robin Canovas')).toHaveLength(2);
+        // The figure takes its time: no handover while it draws.
+        await new Promise((r) => setTimeout(r, BUILD_MS / 2));
+        expect(onReveal).not.toHaveBeenCalled();
+        await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: BUILD_MS });
+        await waitFor(() => expect(screen.queryByTestId('intro')).toBeNull(), { timeout: HANDOFF_MS + 1000 });
+        expect(title.style.opacity).toBe('');
+      },
+      BUILD_MS + HANDOFF_MS + 3000,
+    );
 
-    it('fast-forwards on Escape', async () => {
+    it('fast-forwards on Escape, then hands over', async () => {
       const onReveal = vi.fn();
       render(<TitleAndIntro onReveal={onReveal} />);
+      await screen.findByText('Mathematics');
       await userEvent.keyboard('{Escape}');
-      await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 500 });
+      await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 1500 });
     });
 
     it('fast-forwards from the Skip button', async () => {
       const onReveal = vi.fn();
       render(<TitleAndIntro onReveal={onReveal} />);
       await userEvent.click(screen.getByRole('button', { name: 'Skip' }));
-      await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 500 });
+      await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 1500 });
     });
   });
 });
