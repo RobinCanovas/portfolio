@@ -20,6 +20,14 @@ export interface Layout {
   name: { x: number; y: number; w: number; h: number; scale: number; font: number };
 }
 
+export interface Camera {
+  /** The point of the figure the camera looks at. */
+  x: number;
+  y: number;
+  /** Zoom: 1 is the figure at its real size, the way it stands when it hands over to the page. */
+  z: number;
+}
+
 /* ------------------------------------------------------------------ */
 /* Timeline (ms from the start of the drawing)                         */
 /* ------------------------------------------------------------------ */
@@ -158,4 +166,47 @@ export function measure(title: { width: number; height: number; font: number }, 
     out: { x: x2, y: outY },
     name: { x: x2 + 30, y: outY - (title.height * scale) / 2, w: nameW, h: title.height * scale, scale, font: title.font },
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* The camera                                                          */
+/* ------------------------------------------------------------------ */
+
+export interface CameraKey extends Camera {
+  t: number;
+}
+
+/** Where the camera sits when it looks at the whole figure: the screen centre, at zoom 1. */
+export const restCamera = (l: Pick<Layout, 'w' | 'h'>): Camera => ({ x: l.w / 2, y: l.h / 2, z: 1 });
+
+/**
+ * The shot list. The camera opens close on the first facet and travels down the inputs as they are
+ * presented, pulls back and follows the signal across the hidden layer, pushes in on the output as it
+ * fires, follows the name being written, then pulls back on the whole figure.
+ */
+export function cameraKeys(l: Layout): CameraKey[] {
+  const first = l.inputs[0];
+  const last = l.inputs[l.inputs.length - 1];
+  const hx = l.hidden[0].x;
+  const mid = l.out.y;
+  // On a phone the screen is narrow already: the camera stays wider.
+  const z = l.mobile ? [1.55, 1.45, 1.2, 1.25, 1.4, 1.1] : [2, 1.85, 1.45, 1.5, 1.7, 1.3];
+  const labelSide = l.mobile ? 45 : 50;
+  return [
+    { t: 0, x: first.x - labelSide, y: first.y + 30, z: z[0] },
+    { t: 1650, x: last.x - labelSide + 20, y: last.y - 30, z: z[1] },
+    { t: 2250, x: (first.x + hx) / 2, y: mid, z: z[2] },
+    { t: 2800, x: hx + 30, y: mid, z: z[3] },
+    { t: 3450, x: l.out.x, y: l.out.y, z: z[4] },
+    { t: 4100, x: l.name.x + l.name.w / 2, y: l.name.y + l.name.h / 2, z: z[5] },
+    { t: 4750, ...restCamera(l) },
+  ];
+}
+
+/**
+ * The transform of the figure for a camera (origin at the top left): the point looked at lands on the
+ * screen centre, enlarged by the zoom. At rest it is the identity, so the figure stands where it was laid out.
+ */
+export function cameraTransform(c: Camera, rest: Camera): { x: number; y: number; scale: number } {
+  return { x: rest.x - c.x * c.z, y: rest.y - c.y * c.z, scale: c.z };
 }
