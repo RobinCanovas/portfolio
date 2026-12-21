@@ -33,7 +33,7 @@ describe('<Intro />', () => {
   it('opens the page straight away when there is nothing to draw', async () => {
     const onReveal = vi.fn();
     render(<Intro onReveal={onReveal} />);
-    expect(screen.getByRole('button', { name: 'Skip' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Skip intro' })).toBeInTheDocument();
     expect(document.documentElement.style.overflow).toBe('hidden');
     await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 1000 });
     await waitFor(() => expect(screen.queryByTestId('intro')).toBeNull(), { timeout: 1500 });
@@ -90,10 +90,10 @@ describe('<Intro />', () => {
       expect(onReveal).toHaveBeenCalledTimes(1);
     });
 
-    it('fast-forwards from the Skip button', async () => {
+    it('fast-forwards from the Skip button, which is there from the start', async () => {
       const onReveal = vi.fn();
       render(<TitleAndIntro onReveal={onReveal} />);
-      await userEvent.click(screen.getByRole('button', { name: 'Skip' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
       await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 1500 });
     });
   });
