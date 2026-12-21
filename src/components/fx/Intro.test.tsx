@@ -81,6 +81,15 @@ describe('<Intro />', () => {
       await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 1500 });
     });
 
+    it('goes straight to the page on a second Escape', async () => {
+      const onReveal = vi.fn();
+      render(<TitleAndIntro onReveal={onReveal} />);
+      await screen.findByText('Mathematics');
+      await userEvent.keyboard('{Escape}');
+      await userEvent.keyboard('{Escape}');
+      expect(onReveal).toHaveBeenCalledTimes(1);
+    });
+
     it('fast-forwards from the Skip button', async () => {
       const onReveal = vi.fn();
       render(<TitleAndIntro onReveal={onReveal} />);

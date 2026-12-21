@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BUILD_MS, T, cameraKeys, cameraPath, cameraTransform, hiddenFiring, measure, monotone, restCamera, seg } from './introTimeline';
+import { BUILD_MS, T, blendCamera, cameraKeys, cameraPath, cameraTransform, hiddenFiring, measure, monotone, restCamera, seg } from './introTimeline';
 
 const desktop = measure({ width: 620, height: 88, font: 96 }, 1440, 900, 8)!;
 const phone = measure({ width: 300, height: 50, font: 46 }, 390, 844, 8)!;
@@ -67,6 +67,9 @@ describe('intro timeline', () => {
       expect(end).toEqual(rest);
       // At rest the camera leaves the figure exactly where it was laid out.
       expect(cameraTransform(end, rest)).toEqual({ x: 0, y: 0, scale: 1 });
+      // Skipping blends any shot back to rest.
+      expect(blendCamera(path(2000), rest, 1).z).toBeCloseTo(1);
+      expect(cameraTransform(blendCamera(path(2000), rest, 1), rest).x).toBeCloseTo(0);
     }
   });
 
