@@ -120,6 +120,14 @@ function Facet({ progress, i, p, text, mobile }: { progress: MotionValue<number>
   );
 }
 
+/** The output fires: one ring of ink spreads and fades, like a drop on paper. */
+function Ripple({ progress, p }: { progress: MotionValue<number>; p: Point }) {
+  const k = useTransform(progress, (t) => seg(t, T.outFire, 950, circOut));
+  const r = useTransform(k, (v) => 8 + 30 * v);
+  const opacity = useTransform(k, (v) => (v <= 0 || v >= 1 ? 0 : 0.5 * (1 - v)));
+  return <motion.circle cx={p.x} cy={p.y} r={r} fill="none" stroke={ACCENT} strokeWidth={1.2} style={{ opacity }} />;
+}
+
 /** The name, written from left to right by a vermilion nib. */
 function Name({ progress, L, text, nameRef, glide }: { progress: MotionValue<number>; L: Layout; text: string; nameRef: RefObject<HTMLSpanElement | null>; glide: Glide }) {
   const s = useTransform(progress, (t) => seg(t, T.name, T.nameDur, easeInOut));
@@ -260,11 +268,22 @@ function Figure({
         {L.hidden.map((b, j) => (
           <Unit key={`h${j}`} progress={progress} p={b} at={T.hidden(j)} fire={firing[j]} r={5.5} core={3} />
         ))}
+        <Ripple progress={progress} p={L.out} />
         <Unit progress={progress} p={L.out} at={T.out} fire={T.outFire} r={8} core={4.5} fill={ACCENT} />
+        <OutputMark progress={progress} p={L.out} />
       </motion.svg>
 
       <Name progress={progress} L={L} text={text} nameRef={nameRef} glide={glide} />
     </motion.div>
+  );
+}
+
+function OutputMark({ progress, p }: { progress: MotionValue<number>; p: Point }) {
+  const shown = useTransform(progress, (t) => seg(t, T.out + 100, 400));
+  return (
+    <motion.text x={p.x} y={p.y - 17} textAnchor="middle" className="font-mono" fontSize={10} fill={INK_4} style={{ opacity: shown }}>
+      ŷ
+    </motion.text>
   );
 }
 
