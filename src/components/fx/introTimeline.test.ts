@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BUILD_MS, T, blendCamera, cameraKeys, cameraPath, cameraTransform, hiddenFiring, measure, monotone, restCamera, seg } from './introTimeline';
+import { BUILD_MS, T, blendCamera, cameraKeys, cameraPath, cameraTransform, hiddenFiring, measure, monotone, restCamera, seg, stepAt } from './introTimeline';
 
 const desktop = measure({ width: 620, height: 88, font: 96 }, 1440, 900, 8)!;
 const phone = measure({ width: 300, height: 50, font: 46 }, 390, 844, 8)!;
@@ -80,5 +80,11 @@ describe('intro timeline', () => {
     const m = cameraTransform(cam, rest);
     expect(m.x + cam.x * m.scale).toBeCloseTo(desktop.w / 2);
     expect(m.y + cam.y * m.scale).toBeCloseTo(desktop.h / 2);
+  });
+
+  it('names the three moments of the figure', () => {
+    expect(stepAt(0)).toBe(0);
+    expect(stepAt(2500)).toBe(1);
+    expect(stepAt(BUILD_MS)).toBe(2);
   });
 });

@@ -65,6 +65,10 @@ export const T = {
   nameDur: 950,
 };
 
+/** The three moments of the figure, for its running caption. */
+export const STEPS = [0, 1800, 3500];
+export const stepAt = (t: number) => STEPS.reduce((step, start, i) => (t >= start ? i : step), 0);
+
 /* ------------------------------------------------------------------ */
 /* Easing helpers                                                      */
 /* ------------------------------------------------------------------ */
