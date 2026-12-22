@@ -479,17 +479,6 @@
   }
 }
 
-/* Opening intro: a signal crossing one edge of the network (endpoints set inline). */
-.intro-pulse {
-  opacity: 0;
-  animation: intro-pulse 520ms cubic-bezier(0.45, 0, 0.25, 1) both;
-}
-@keyframes intro-pulse {
-  0% { transform: translate(var(--x0), var(--y0)); opacity: 0; }
-  15%, 85% { opacity: 1; }
-  100% { transform: translate(var(--x1), var(--y1)); opacity: 0; }
-}
-
 /*
  * Newsreader picks its optical size from the font size: fine contrast in titles, sturdier in captions.
  * In the base layer so tracking-* and font-* utilities still win.
