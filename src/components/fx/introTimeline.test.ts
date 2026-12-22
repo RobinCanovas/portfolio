@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BUILD_MS, T, hiddenFiring, measure, seg } from './introTimeline';
+import { BUILD_MS, T, cameraKeys, cameraTransform, hiddenFiring, measure, restCamera, seg } from './introTimeline';
 
 const desktop = measure({ width: 620, height: 88, font: 96 }, 1440, 900, 8)!;
 const phone = measure({ width: 300, height: 50, font: 46 }, 390, 844, 8)!;
@@ -35,5 +35,15 @@ describe('intro timeline', () => {
     expect(T.outFire).toBeGreaterThanOrEqual(T.fireOut(reached.length - 1) + T.travelOut);
     // The name is written before the figure hands over.
     expect(T.name + T.nameDur).toBeLessThan(BUILD_MS);
+  });
+
+  it('opens close on the first facet and ends on the whole figure', () => {
+    for (const l of [desktop, phone]) {
+      const keys = cameraKeys(l);
+      expect(keys[0].z).toBeGreaterThan(1.4);
+      expect(keys[keys.length - 1]).toMatchObject(restCamera(l));
+      // At rest the camera leaves the figure exactly where it was laid out.
+      expect(cameraTransform(restCamera(l), restCamera(l))).toEqual({ x: 0, y: 0, scale: 1 });
+    }
   });
 });
