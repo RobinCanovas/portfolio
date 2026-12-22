@@ -364,7 +364,7 @@ export const experiences: Experience[] = [
 export const allProjects: Project[] = [
   {
     id: 'ellipses-royalties',
-    domain: 'dev',
+    domain: 'finance',
     featured: true,
     title: 'Author royalties module for distributed publishers',
     context: 'Éditions Ellipses · Apprenticeship',
