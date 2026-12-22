@@ -1,11 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import {
+  AnimatePresence,
   animate,
   backOut,
   circOut,
   easeInOut,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useTransform,
   type AnimationPlaybackControls,
   type MotionValue,
@@ -15,6 +17,7 @@ import {
   BUILD_MS,
   HANDOFF_MS,
   SKIP_MS,
+  STEPS,
   T,
   along,
   blendCamera,
@@ -27,6 +30,7 @@ import {
   measure,
   restCamera,
   seg,
+  stepAt,
   target,
   weight,
   type Layout,
@@ -309,10 +313,12 @@ function OutputMark({ progress, p }: { progress: MotionValue<number>; p: Point }
 export function Intro({ onReveal }: { onReveal: () => void }) {
   const { t } = useLang();
   const facets = t('intro.facets').split('|');
+  const steps = t('intro.steps').split('|');
   const [open, setOpen] = useState(true);
   const [stage, setStage] = useState<Stage>('wait');
   const [layout, setLayout] = useState<Layout | null>(null);
   const [text, setText] = useState('');
+  const [step, setStep] = useState(0);
 
   /** Milliseconds along the timeline. */
   const progress = useMotionValue(0);
@@ -323,6 +329,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
   const glide = { x: useMotionValue(0), y: useMotionValue(0), scale: useMotionValue(1) };
   const glideRef = useRef(glide);
   const bar = useTransform(progress, [0, BUILD_MS], [0, 1]);
+  useMotionValueEvent(progress, 'change', (p) => setStep(stepAt(p)));
 
   const nameRef = useRef<HTMLSpanElement>(null);
   const skipRequest = useRef<() => void>(() => undefined);
@@ -488,6 +495,23 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
           <p className="flex items-baseline gap-3 whitespace-nowrap">
             <span className="label text-ink-3">{t('intro.fig')}</span>
             <span className="font-serif text-xl text-ink-2 italic sm:text-2xl">{t('intro.caption')}</span>
+          </p>
+          <p className="relative mt-1.5 h-5 overflow-hidden label text-ink-3">
+            <AnimatePresence initial={false}>
+              <motion.span
+                key={step}
+                className="absolute inset-x-0 top-0 flex items-baseline gap-2 whitespace-nowrap"
+                initial={{ y: '100%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                exit={{ y: '-100%', opacity: 0 }}
+                transition={{ duration: 0.45, ease: EASE }}
+              >
+                <span className="font-mono text-[11px] text-ink-4">
+                  {step + 1}/{STEPS.length}
+                </span>
+                {steps[step]}
+              </motion.span>
+            </AnimatePresence>
           </p>
         </motion.div>
       )}
