@@ -16,6 +16,13 @@ function TitleAndIntro({ onReveal }: { onReveal: () => void }) {
   );
 }
 
+// The visitor's reduced-motion setting, as Motion reports it.
+const motionPrefs = vi.hoisted(() => ({ reduce: false }));
+vi.mock('framer-motion', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('framer-motion')>()),
+  useReducedMotion: () => motionPrefs.reduce,
+}));
+
 describe('<Intro />', () => {
   beforeEach(() => {
     window.sessionStorage.clear();
@@ -51,6 +58,7 @@ describe('<Intro />', () => {
     });
     afterEach(() => {
       Element.prototype.getBoundingClientRect = rect;
+      motionPrefs.reduce = false;
     });
 
     it(
@@ -95,6 +103,18 @@ describe('<Intro />', () => {
       render(<TitleAndIntro onReveal={onReveal} />);
       await userEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
       await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 1500 });
+    });
+
+    it('shows the finished figure, still, with reduced motion', async () => {
+      motionPrefs.reduce = true;
+      const onReveal = vi.fn();
+      render(<TitleAndIntro onReveal={onReveal} />);
+      expect(await screen.findByText('Mathematics')).toBeInTheDocument();
+      // No running caption: nothing moves.
+      expect(screen.queryByText('The inputs')).toBeNull();
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(onReveal).toHaveBeenCalledTimes(1), { timeout: 500 });
+      await waitFor(() => expect(screen.queryByTestId('intro')).toBeNull(), { timeout: 1500 });
     });
   });
 });
