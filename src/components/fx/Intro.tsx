@@ -1,5 +1,33 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import {
+  animate,
+  backOut,
+  circOut,
+  easeInOut,
+  motion,
+  useMotionValue,
+  useTransform,
+  type AnimationPlaybackControls,
+  type MotionValue,
+} from 'framer-motion';
 import { useLang } from '../../i18n';
+import {
+  BUILD_MS,
+  HANDOFF_MS,
+  T,
+  along,
+  bow,
+  curve,
+  hiddenFiring,
+  measure,
+  seg,
+  target,
+  weight,
+  type Layout,
+  type Point,
+} from './introTimeline';
+
+export { BUILD_MS, HANDOFF_MS } from './introTimeline';
 
 /** True while the home page may play its entrance animations (false while the intro covers it). */
 export const IntroContext = createContext(true);
@@ -7,8 +35,7 @@ export const useRevealed = () => useContext(IntroContext);
 
 /**
  * The intro plays each time the site is opened on the home page (not when navigating inside it, nor
- * when landing on a detail page). It is only fades and lines drawing themselves, so it also plays with
- * reduced motion; it can always be skipped.
+ * when landing on a detail page). It can always be skipped.
  */
 export function shouldPlayIntro(): boolean {
   const hash = window.location.hash;
@@ -21,102 +48,220 @@ export function shouldPlayIntro(): boolean {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Timeline (ms from the start of the drawing)                         */
-/* ------------------------------------------------------------------ */
-
-/** The figure draws itself: facets, hidden layer, output, then the name is written. */
-export const BUILD_MS = 3300;
-/** The figure fades and the name glides into the home title. */
-export const HANDOFF_MS = 720;
 /** Never wait longer than this for the title's web font. */
 const FONT_WAIT_MS = 600;
-
-const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+const EASE = [0.16, 1, 0.3, 1] as const;
 const INK = '#1b1915';
+const INK_2 = '#48443c';
+const INK_4 = '#a49d8e';
 const ACCENT = '#b23c1c';
 const BLUE = '#2c4f7c';
 const CARD = '#fbfaf6';
-
-/** Deterministic weight in [-1, 1] for the edge i → j. */
-const weight = (i: number, j: number) => {
-  const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453;
-  return (s - Math.floor(s)) * 2 - 1;
-};
-
-interface Layout {
-  w: number;
-  h: number;
-  mobile: boolean;
-  inputs: { x: number; y: number }[];
-  hidden: { x: number; y: number }[];
-  out: { x: number; y: number };
-  caption: { x: number; y: number };
-  /** Where the name is written, and the scale it is written at (relative to the home title). */
-  name: { x: number; y: number; scale: number; font: number };
-}
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
 
 const TITLE_SELECTOR = '[data-hero-name]';
 
-function measure(title: HTMLElement | null, count: number): Layout | null {
-  if (!title) return null;
-  const r = title.getBoundingClientRect();
-  const font = parseFloat(getComputedStyle(title).fontSize) || 96;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  if (!r.width || !w || !h) return null;
-  const mobile = w < 768;
-  const pad = mobile ? 20 : 32;
-  const content = Math.min(w - 2 * pad, 1080);
-  const left = (w - content) / 2;
-  const hiddenCount = 5;
-
-  if (mobile) {
-    const scale = Math.min(1, (content * 0.92) / r.width);
-    const netH = Math.min(h * 0.4, 300);
-    const top = Math.max(96, h * 0.2);
-    const x0 = left + 122;
-    const x2 = left + content - 10;
-    const outY = top + netH / 2;
-    return {
-      w,
-      h,
-      mobile,
-      inputs: Array.from({ length: count }, (_, i) => ({ x: x0, y: top + (i * netH) / (count - 1) })),
-      hidden: Array.from({ length: hiddenCount }, (_, i) => ({ x: (x0 + x2) / 2, y: outY + (i - (hiddenCount - 1) / 2) * (netH / 5.2) })),
-      out: { x: x2, y: outY },
-      caption: { x: left, y: top - 52 },
-      name: { x: (w - r.width * scale) / 2, y: top + netH + 44, scale, font },
-    };
-  }
-
-  const nameW = Math.min(r.width, content * 0.44);
-  const scale = nameW / r.width;
-  const netH = Math.min(h * 0.54, 420);
-  const top = (h - netH) / 2 + 16;
-  const x0 = left + 178;
-  const x2 = left + content - nameW - 44;
-  const outY = top + netH / 2;
-  return {
-    w,
-    h,
-    mobile,
-    inputs: Array.from({ length: count }, (_, i) => ({ x: x0, y: top + (i * netH) / (count - 1) })),
-    hidden: Array.from({ length: hiddenCount }, (_, i) => ({ x: (x0 + x2) / 2, y: outY + (i - (hiddenCount - 1) / 2) * (netH / 5) })),
-    out: { x: x2, y: outY },
-    caption: { x: left, y: top - 64 },
-    name: { x: x2 + 30, y: outY - (r.height * scale) / 2, scale, font },
-  };
-}
-
 type Stage = 'wait' | 'build' | 'handoff';
 
+/* ------------------------------------------------------------------ */
+/* Parts of the figure: each one reads the shared timeline              */
+/* ------------------------------------------------------------------ */
+
+/** A faint wire that draws itself from its start. */
+function Wire({ progress, d, start, dur, stroke, opacity, width = 1 }: { progress: MotionValue<number>; d: string; start: number; dur: number; stroke: string; opacity: number; width?: number }) {
+  const length = useTransform(progress, (p) => seg(p, start, dur, circOut));
+  return <motion.path d={d} fill="none" stroke={stroke} strokeOpacity={opacity} strokeWidth={width} style={{ pathLength: length }} />;
+}
+
+/** The signal crossing one wire: a dot that leaves an ink trace behind it. */
+function Pulse({ progress, a, b, wt, start, dur }: { progress: MotionValue<number>; a: Point; b: Point; wt: number; start: number; dur: number }) {
+  const c = bow(a, b, wt);
+  const s = useTransform(progress, (p) => seg(p, start, dur, easeInOut));
+  const cx = useTransform(s, (v) => along(a, c, b, v).x);
+  const cy = useTransform(s, (v) => along(a, c, b, v).y);
+  const dot = useTransform(s, (v) => (v <= 0 || v >= 1 ? 0 : Math.min(1, v * 6, (1 - v) * 6)));
+  return (
+    <g>
+      <motion.path d={curve(a, c, b)} fill="none" stroke={ACCENT} strokeOpacity={0.6} strokeWidth={1.4} style={{ pathLength: s }} />
+      <motion.circle cx={cx} cy={cy} r={2.8} fill={ACCENT} style={{ opacity: dot }} />
+    </g>
+  );
+}
+
+/** A unit: the ring comes in with a small spring, the core inks in when the signal reaches it. */
+function Unit({ progress, p, at, fire, r, core, fill = INK }: { progress: MotionValue<number>; p: Point; at: number; fire: number | null; r: number; core: number; fill?: string }) {
+  const ring = useTransform(progress, (t) => r * backOut(seg(t, at, T.nodeDur)));
+  const ink = useTransform(progress, (t) => (fire === null ? 0 : core * backOut(seg(t, fire, 300))));
+  return (
+    <g>
+      <motion.circle cx={p.x} cy={p.y} r={ring} fill={CARD} stroke={INK} strokeWidth={1.2} />
+      {fire !== null && <motion.circle cx={p.x} cy={p.y} r={ink} fill={fill} />}
+    </g>
+  );
+}
+
+/** One facet, set in the margin as the camera passes it, with its index as in a textbook figure. */
+function Facet({ progress, i, p, text, mobile }: { progress: MotionValue<number>; i: number; p: Point; text: string; mobile: boolean }) {
+  const shown = useTransform(progress, (t) => seg(t, T.facet(i) + 60, T.facetDur, circOut));
+  const x = useTransform(shown, (v) => p.x - 16 - 14 * (1 - v));
+  return (
+    <g>
+      <motion.text x={x} y={p.y} textAnchor="end" dominantBaseline="central" className="font-serif italic" fontSize={mobile ? 15 : 19} fill={INK_2} style={{ opacity: shown }}>
+        {text}
+      </motion.text>
+      <motion.text x={p.x + 8} y={p.y - 10} className="font-mono" fontSize={9} fill={INK_4} style={{ opacity: shown }}>
+        {`x${SUB[(i + 1) % 10]}`}
+      </motion.text>
+    </g>
+  );
+}
+
+/** The name, written from left to right. */
+function Name({ progress, L, text, nameRef, glide }: { progress: MotionValue<number>; L: Layout; text: string; nameRef: RefObject<HTMLSpanElement | null>; glide: Glide }) {
+  const s = useTransform(progress, (t) => seg(t, T.name, T.nameDur, easeInOut));
+  const clipPath = useTransform(s, (v) => `inset(-10% ${100 - 102 * v}% -20% 0)`);
+  return (
+    <motion.span
+      ref={nameRef}
+      className="absolute inline-block font-serif whitespace-nowrap text-ink"
+      style={{
+        left: L.name.x,
+        top: L.name.y,
+        fontSize: L.name.font * L.name.scale,
+        fontWeight: 380,
+        lineHeight: 0.98,
+        letterSpacing: '-0.035em',
+        originX: 0,
+        originY: 0,
+        x: glide.x,
+        y: glide.y,
+        scale: glide.scale,
+      }}
+    >
+      <motion.span className="inline-block" style={{ clipPath }}>
+        {text}
+      </motion.span>
+    </motion.span>
+  );
+}
+
+interface Glide {
+  x: MotionValue<number>;
+  y: MotionValue<number>;
+  scale: MotionValue<number>;
+}
+
+/** The figure, laid out once at its real size. */
+function Figure({
+  L,
+  facets,
+  text,
+  progress,
+  ink,
+  nameRef,
+  glide,
+}: {
+  L: Layout;
+  facets: string[];
+  text: string;
+  progress: MotionValue<number>;
+  ink: MotionValue<number>;
+  nameRef: RefObject<HTMLSpanElement | null>;
+  glide: Glide;
+}) {
+  const firing = useMemo(() => hiddenFiring(L.inputs.length, L.hidden.length), [L]);
+  // Units that were reached pass the signal on, in the order they were reached.
+  const relays = firing
+    .map((at, j) => ({ j, at }))
+    .filter((u): u is { j: number; at: number } => u.at !== null)
+    .sort((a, b) => a.at - b.at);
+
+  return (
+    <div aria-hidden="true" className="absolute top-0 left-0" style={{ width: L.w, height: L.h }}>
+      <motion.svg className="absolute inset-0 overflow-visible" width={L.w} height={L.h} viewBox={`0 0 ${L.w} ${L.h}`} style={{ opacity: ink }}>
+        {/* Wiring, input → hidden: every facet feeds every unit. Strong inhibitions in blue. */}
+        {L.inputs.map((a, i) =>
+          L.hidden.map((b, j) => {
+            const wt = weight(i, j);
+            const strong = Math.abs(wt) > 0.62;
+            return (
+              <Wire
+                key={`a${i}-${j}`}
+                progress={progress}
+                d={curve(a, bow(a, b, wt), b)}
+                start={T.wireIn(i, j)}
+                dur={T.wireInDur}
+                stroke={strong && wt < 0 ? BLUE : INK}
+                opacity={strong ? 0.32 : 0.1 + Math.abs(wt) * 0.12}
+                width={strong ? 1.2 : 1}
+              />
+            );
+          }),
+        )}
+        {/* Wiring, hidden → output. */}
+        {L.hidden.map((b, j) => (
+          <Wire key={`b${j}`} progress={progress} d={curve(b, bow(b, L.out, weight(9, j)), L.out)} start={T.wireOut(j)} dur={T.wireOutDur} stroke={INK} opacity={0.26} width={1.2} />
+        ))}
+        {/* Output → the name. */}
+        {!L.mobile && (
+          <Wire
+            progress={progress}
+            d={`M${L.out.x + 9} ${L.out.y}L${L.name.x - 10} ${L.out.y}`}
+            start={T.link}
+            dur={T.linkDur}
+            stroke={ACCENT}
+            opacity={0.9}
+            width={1.3}
+          />
+        )}
+
+        {/* The signal: each facet fires towards the unit it weighs most on, the units reached pass it on. */}
+        {L.inputs.map((a, i) => {
+          const j = target(i, L.hidden.length);
+          return <Pulse key={`p${i}`} progress={progress} a={a} b={L.hidden[j]} wt={weight(i, j)} start={T.fireIn(i)} dur={T.travelIn} />;
+        })}
+        {relays.map(({ j, at }, rank) => (
+          <Pulse
+            key={`q${j}`}
+            progress={progress}
+            a={L.hidden[j]}
+            b={L.out}
+            wt={weight(9, j)}
+            start={Math.max(T.fireOut(rank), at + 80)}
+            dur={T.travelOut}
+          />
+        ))}
+
+        {/* Units and labels. */}
+        {L.inputs.map((a, i) => (
+          <g key={`n${i}`}>
+            <Unit progress={progress} p={a} at={T.facet(i)} fire={T.fireIn(i)} r={4.5} core={2.4} />
+            <Facet progress={progress} i={i} p={a} text={facets[i]} mobile={L.mobile} />
+          </g>
+        ))}
+        {L.hidden.map((b, j) => (
+          <Unit key={`h${j}`} progress={progress} p={b} at={T.hidden(j)} fire={firing[j]} r={5.5} core={3} />
+        ))}
+        <Unit progress={progress} p={L.out} at={T.out} fire={T.outFire} r={8} core={4.5} fill={ACCENT} />
+      </motion.svg>
+
+      <Name progress={progress} L={L} text={text} nameRef={nameRef} glide={glide} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* The intro                                                           */
+/* ------------------------------------------------------------------ */
+
 /**
- * Opening sequence, played once when a visitor lands on the home page: "Fig. 1 — what I'm made of".
- * A small neural network draws itself on the paper. Its inputs are the things that make me (maths,
- * code, AI, strategy, scouting, volleyball, piano, travel), a signal runs through the hidden layer,
- * and the output writes my name. The figure then fades and the name glides into the home title.
- * Click, scroll, Escape, Enter, Space or Skip fast-forward.
+ * Opening sequence, played when a visitor lands on the home page: "Fig. 1 — what I'm made of".
+ * A small neural network draws itself on the paper. Its inputs are the facets that make me (maths,
+ * code, AI, strategy, scouting, volleyball, piano, travel), a signal runs through the hidden layer and
+ * the output writes my name. The figure then fades and the name glides into the home title.
+ *
+ * One Motion value, `progress`, runs through the timeline; every stroke and dot is a pure function of
+ * it. Skipping (button, click, scroll, Escape, Enter, Space) goes to its end.
  */
 export function Intro({ onReveal }: { onReveal: () => void }) {
   const { t } = useLang();
@@ -124,7 +269,15 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
   const [open, setOpen] = useState(true);
   const [stage, setStage] = useState<Stage>('wait');
   const [layout, setLayout] = useState<Layout | null>(null);
-  const [glide, setGlide] = useState<string | null>(null);
+  const [text, setText] = useState('');
+
+  /** Milliseconds along the timeline. */
+  const progress = useMotionValue(0);
+  /** Opacity of the drawing (not of the name). */
+  const ink = useMotionValue(1);
+  const glide = { x: useMotionValue(0), y: useMotionValue(0), scale: useMotionValue(1) };
+  const glideRef = useRef(glide);
+
   const nameRef = useRef<HTMLSpanElement>(null);
   const skipRequest = useRef<() => void>(() => undefined);
   const revealRef = useRef(onReveal);
@@ -143,13 +296,21 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
     const overflow = html.style.overflow;
     const timers: number[] = [];
     const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const clearTimers = () => timers.splice(0).forEach((id) => window.clearTimeout(id));
+    const running: AnimationPlaybackControls[] = [];
+    const play = (a: AnimationPlaybackControls) => running.push(a);
+    const stopAll = () => running.splice(0).forEach((a) => a.stop());
+    const g = glideRef.current;
 
     let stageNow: Stage = 'wait';
+    let drawn = false;
+    let laid: Layout | null = null;
     let released = false;
     const release = () => {
       if (released) return;
       released = true;
-      timers.forEach((id) => window.clearTimeout(id));
+      clearTimers();
+      stopAll();
       title?.style.removeProperty('opacity');
       html.style.overflow = overflow;
       window.removeEventListener('keydown', onKey);
@@ -163,37 +324,55 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
     };
 
     const handoff = () => {
-      if (stageNow === 'handoff') return;
+      if (released || stageNow === 'handoff') return;
       stageNow = 'handoff';
+      clearTimers();
+      stopAll();
       setStage('handoff');
       revealRef.current();
-      // FLIP: the written name travels onto the real title, which then takes over in place.
-      const from = nameRef.current?.getBoundingClientRect();
+      if (!drawn) {
+        later(finish, 380);
+        return;
+      }
+      // The figure is complete, whatever happened before.
+      progress.set(BUILD_MS);
+      play(animate(ink, 0, { duration: 0.38, ease: EASE }));
+      // FLIP: the written name travels onto the real title, which then takes over in place. The
+      // name stands at its laid-out place: no need to wait for a frame (a background tab may not paint one) to know where it starts.
       const to = title?.getBoundingClientRect();
-      if (from && to && from.width) {
-        const k = to.width / from.width;
-        setGlide(`translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${k})`);
+      const width = nameRef.current?.offsetWidth || laid?.name.w || 0;
+      if (laid && to && width) {
+        const o = { duration: HANDOFF_MS / 1000, ease: EASE };
+        play(animate(g.x, to.left - laid.name.x, o));
+        play(animate(g.y, to.top - laid.name.y, o));
+        play(animate(g.scale, to.width / width, o));
         later(finish, HANDOFF_MS + 60);
       } else {
         later(finish, 380);
       }
     };
+
     skipRequest.current = handoff;
 
     const start = () => {
       // Released already (React dev mode mounts effects twice): the font promise must not restart it.
       if (released || stageNow !== 'wait') return;
-      const l = measure(title, count);
+      const r = title?.getBoundingClientRect();
+      const l = title && r ? measure({ width: r.width, height: r.height, font: parseFloat(getComputedStyle(title).fontSize) || 96 }, window.innerWidth, window.innerHeight, count) : null;
+      stageNow = 'build';
+      setStage('build');
       // Nothing to draw (no title on screen): open the page straight away.
       if (!l) {
-        stageNow = 'build';
         later(handoff, 200);
         return;
       }
+      drawn = true;
+      laid = l;
+      setText(title?.textContent ?? '');
       setLayout(l);
-      stageNow = 'build';
-      // One frame with everything at rest, then the transitions run.
-      later(() => setStage('build'), 40);
+      progress.set(0);
+      ink.set(1);
+      play(animate(progress, BUILD_MS, { duration: BUILD_MS / 1000, ease: 'linear' }));
       later(handoff, BUILD_MS);
     };
     const fonts = document.fonts;
@@ -218,200 +397,50 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
     window.addEventListener('touchmove', onWheel, { passive: true });
     window.addEventListener('resize', onResize);
     return release;
-  }, [count]);
+  }, [count, progress, ink]);
 
   if (!open) return null;
-  const built = stage !== 'wait';
   const gone = stage === 'handoff';
-
-  /** A transition that waits for its turn in the drawing (immediate once skipped). */
-  const at = (delay: number, duration = 500, props = 'opacity'): CSSProperties => ({
-    transition: props
-      .split(',')
-      .map((p) => `${p.trim()} ${gone ? Math.min(duration, 380) : duration}ms ${EASE} ${gone ? 0 : delay}ms`)
-      .join(', '),
-  });
-
   const L = layout;
+
   return (
-    <div role="presentation" data-testid="intro" onClick={skip} className="fixed inset-0 z-[65] cursor-pointer" style={{ pointerEvents: gone ? 'none' : undefined }}>
+    <div role="presentation" data-testid="intro" onClick={skip} className="fixed inset-0 z-[65] cursor-pointer overflow-hidden" style={{ pointerEvents: gone ? 'none' : undefined }}>
       {/* The intro sits on the same paper as the page: when it fades, nothing changes but the figure. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-paper" style={{ opacity: gone ? 0 : 1, transition: `opacity 560ms ${EASE} 120ms` }} />
+      <motion.div aria-hidden="true" className="absolute inset-0 bg-paper" initial={false} animate={{ opacity: gone ? 0 : 1 }} transition={{ duration: 0.56, delay: 0.12, ease: EASE }} />
 
       {L && (
-        <div aria-hidden="true" className="absolute inset-0" style={{ opacity: gone ? 0 : 1, transition: `opacity 380ms ${EASE}` }}>
-          <p
-            className="absolute flex items-baseline gap-3 whitespace-nowrap"
-            style={{ left: L.caption.x, top: L.caption.y, opacity: built ? 1 : 0, ...at(0, 700) }}
-          >
+        <Figure L={L} facets={facets} text={text} progress={progress} ink={ink} nameRef={nameRef} glide={glide} />
+      )}
+
+      {/* The caption stays in the corner, like the legend under a figure in a report. */}
+      {L && (
+        <motion.div
+          aria-hidden="true"
+          className="absolute top-6 left-5 rounded-sm bg-paper shadow-[0_0_16px_12px_var(--color-paper)] sm:top-auto sm:bottom-8 sm:left-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: gone ? 0 : 1 }}
+          transition={{ duration: gone ? 0.3 : 0.7, ease: EASE }}
+        >
+          <p className="flex items-baseline gap-3 whitespace-nowrap">
             <span className="label text-ink-3">{t('intro.fig')}</span>
             <span className="font-serif text-xl text-ink-2 italic sm:text-2xl">{t('intro.caption')}</span>
           </p>
-
-          <svg className="absolute inset-0" width={L.w} height={L.h} viewBox={`0 0 ${L.w} ${L.h}`}>
-            {/* Input → hidden: every facet feeds every unit. */}
-            {L.inputs.map((a, i) =>
-              L.hidden.map((b, j) => {
-                const wt = weight(i, j);
-                const strong = Math.abs(wt) > 0.62;
-                return (
-                  <line
-                    key={`a${i}-${j}`}
-                    x1={a.x}
-                    y1={a.y}
-                    x2={b.x}
-                    y2={b.y}
-                    pathLength={1}
-                    strokeDasharray="1 1"
-                    stroke={strong ? (wt > 0 ? ACCENT : BLUE) : INK}
-                    strokeOpacity={strong ? 0.55 : 0.12 + Math.abs(wt) * 0.12}
-                    strokeWidth={strong ? 1.3 : 1}
-                    style={{ strokeDashoffset: built ? 0 : 1, ...at(520 + i * 70 + j * 30, 700, 'stroke-dashoffset') }}
-                  />
-                );
-              }),
-            )}
-            {/* Hidden → output. */}
-            {L.hidden.map((b, j) => (
-              <line
-                key={`b${j}`}
-                x1={b.x}
-                y1={b.y}
-                x2={L.out.x}
-                y2={L.out.y}
-                pathLength={1}
-                strokeDasharray="1 1"
-                stroke={j % 2 ? INK : ACCENT}
-                strokeOpacity={j % 2 ? 0.3 : 0.6}
-                strokeWidth={1.3}
-                style={{ strokeDashoffset: built ? 0 : 1, ...at(1500 + j * 50, 600, 'stroke-dashoffset') }}
-              />
-            ))}
-            {/* Output → the name. */}
-            {!L.mobile && (
-              <line
-                x1={L.out.x + 9}
-                y1={L.out.y}
-                x2={L.name.x - 10}
-                y2={L.out.y}
-                pathLength={1}
-                strokeDasharray="1 1"
-                stroke={ACCENT}
-                strokeWidth={1.3}
-                style={{ strokeDashoffset: built ? 0 : 1, ...at(2050, 300, 'stroke-dashoffset') }}
-              />
-            )}
-
-            {/* The signal: one pulse per facet, crossing to the hidden unit it weighs most on. */}
-            {built &&
-              !gone &&
-              L.inputs.map((a, i) => {
-                const j = L.hidden.reduce((best, _, k) => (Math.abs(weight(i, k)) > Math.abs(weight(i, best)) ? k : best), 0);
-                const b = L.hidden[j];
-                return (
-                  <circle
-                    key={`p${i}`}
-                    r={2.6}
-                    fill={ACCENT}
-                    className="intro-pulse"
-                    style={
-                      {
-                        '--x0': `${a.x}px`,
-                        '--y0': `${a.y}px`,
-                        '--x1': `${b.x}px`,
-                        '--y1': `${b.y}px`,
-                        animationDelay: `${1150 + i * 60}ms`,
-                      } as CSSProperties
-                    }
-                  />
-                );
-              })}
-            {built &&
-              !gone &&
-              L.hidden.map((b, j) => (
-                <circle
-                  key={`q${j}`}
-                  r={2.6}
-                  fill={ACCENT}
-                  className="intro-pulse"
-                  style={
-                    {
-                      '--x0': `${b.x}px`,
-                      '--y0': `${b.y}px`,
-                      '--x1': `${L.out.x}px`,
-                      '--y1': `${L.out.y}px`,
-                      animationDelay: `${1780 + j * 40}ms`,
-                    } as CSSProperties
-                  }
-                />
-              ))}
-
-            {/* Nodes. */}
-            {L.inputs.map((a, i) => (
-              <g key={`n${i}`} style={{ opacity: built ? 1 : 0, ...at(i * 70, 500) }}>
-                <circle cx={a.x} cy={a.y} r={4.5} fill={CARD} stroke={INK} strokeWidth={1.2} />
-                <circle cx={a.x} cy={a.y} r={2.4} fill={INK} style={{ opacity: built ? 1 : 0, ...at(1150 + i * 60, 250) }} />
-                <text
-                  x={a.x - 16}
-                  y={a.y}
-                  textAnchor="end"
-                  dominantBaseline="central"
-                  className="font-serif italic"
-                  fontSize={L.mobile ? 15 : 19}
-                  fill="#48443c"
-                >
-                  {facets[i]}
-                </text>
-              </g>
-            ))}
-            {L.hidden.map((b, j) => (
-              <g key={`h${j}`} style={{ opacity: built ? 1 : 0, ...at(900 + j * 60, 450) }}>
-                <circle cx={b.x} cy={b.y} r={5.5} fill={CARD} stroke={INK} strokeWidth={1.2} />
-                <circle cx={b.x} cy={b.y} r={3} fill={INK} style={{ opacity: built ? 1 : 0, ...at(1500 + j * 50, 250) }} />
-              </g>
-            ))}
-            <g style={{ opacity: built ? 1 : 0, ...at(1500, 450) }}>
-              <circle cx={L.out.x} cy={L.out.y} r={8} fill={CARD} stroke={INK} strokeWidth={1.3} />
-              <circle cx={L.out.x} cy={L.out.y} r={4.5} fill={ACCENT} style={{ opacity: built ? 1 : 0, ...at(2000, 250) }} />
-            </g>
-          </svg>
-        </div>
+        </motion.div>
       )}
 
-      {L && (
-        <span
-          ref={nameRef}
-          aria-hidden="true"
-          className="absolute inline-block font-serif whitespace-nowrap text-ink"
-          style={{
-            left: L.name.x,
-            top: L.name.y,
-            fontSize: L.name.font * L.name.scale,
-            lineHeight: 0.92,
-            letterSpacing: '-0.02em',
-            transformOrigin: '0 0',
-            transform: glide ?? 'none',
-            clipPath: built ? 'inset(-10% -2% -20% 0)' : 'inset(-10% 100% -20% 0)',
-            transition: glide
-              ? `transform ${HANDOFF_MS}ms ${EASE}, clip-path 200ms linear`
-              : `clip-path 900ms cubic-bezier(0.45, 0, 0.25, 1) ${gone ? 0 : 2150}ms`,
-          }}
-        >
-          {document.querySelector(TITLE_SELECTOR)?.textContent}
-        </span>
-      )}
-
-      <button
+      <motion.button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
           skip();
         }}
-        style={{ opacity: built && !gone ? 1 : 0, transition: `opacity 400ms ${EASE} ${gone ? 0 : 500}ms` }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: gone ? 0 : 1 }}
+        transition={{ duration: 0.4, delay: gone ? 0 : 0.5, ease: EASE }}
         className="absolute top-5 right-5 rounded-full px-4 py-1.5 label text-ink-3 hover:text-ink focus-visible:opacity-100 sm:top-7 sm:right-8"
       >
         {t('intro.skip')}
-      </button>
+      </motion.button>
     </div>
   );
 }
