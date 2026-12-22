@@ -36,6 +36,8 @@ export interface Camera {
 export const BUILD_MS = 5000;
 /** The figure fades and the name glides into the home title. */
 export const HANDOFF_MS = 800;
+/** Skipping fast-forwards the rest of the figure in this time, while the camera pulls back. */
+export const SKIP_MS = 650;
 
 export const T = {
   /** Each facet is presented in turn while the camera travels down the inputs. */
@@ -248,6 +250,11 @@ export function cameraPath(keys: CameraKey[]): (t: number) => Camera {
     keys.map((k) => Math.log(k.z)),
   );
   return (t) => ({ x: x(t), y: y(t), z: Math.exp(z(t)) });
+}
+
+/** Blends a camera towards the rest position (k = 1: at rest), for skipping. */
+export function blendCamera(c: Camera, rest: Camera, k: number): Camera {
+  return { x: lerp(c.x, rest.x, k), y: lerp(c.y, rest.y, k), z: Math.exp(lerp(Math.log(c.z), Math.log(rest.z), k)) };
 }
 
 /**

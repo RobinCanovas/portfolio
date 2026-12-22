@@ -14,8 +14,10 @@ import { useLang } from '../../i18n';
 import {
   BUILD_MS,
   HANDOFF_MS,
+  SKIP_MS,
   T,
   along,
+  blendCamera,
   bow,
   cameraKeys,
   cameraPath,
@@ -65,7 +67,7 @@ const SUB = '₀₁₂₃₄₅₆₇₈₉';
 
 const TITLE_SELECTOR = '[data-hero-name]';
 
-type Stage = 'wait' | 'build' | 'handoff';
+type Stage = 'wait' | 'build' | 'skip' | 'handoff';
 
 /* ------------------------------------------------------------------ */
 /* Parts of the figure: each one reads the shared timeline              */
@@ -176,6 +178,7 @@ function Figure({
   facets,
   text,
   progress,
+  settle,
   ink,
   nameRef,
   glide,
@@ -184,16 +187,17 @@ function Figure({
   facets: string[];
   text: string;
   progress: MotionValue<number>;
+  settle: MotionValue<number>;
   ink: MotionValue<number>;
   nameRef: RefObject<HTMLSpanElement | null>;
   glide: Glide;
 }) {
   const path = useMemo(() => cameraPath(cameraKeys(L)), [L]);
   const rest = useMemo(() => restCamera(L), [L]);
-  const shot = (p: number) => cameraTransform(path(p), rest);
-  const x = useTransform(progress, (p) => shot(p).x);
-  const y = useTransform(progress, (p) => shot(p).y);
-  const scale = useTransform(progress, (p) => shot(p).scale);
+  const shot = (p: number, k: number) => cameraTransform(blendCamera(path(p), rest, k), rest);
+  const x = useTransform([progress, settle], ([p, k]: number[]) => shot(p, k).x);
+  const y = useTransform([progress, settle], ([p, k]: number[]) => shot(p, k).y);
+  const scale = useTransform([progress, settle], ([p, k]: number[]) => shot(p, k).scale);
 
   const firing = useMemo(() => hiddenFiring(L.inputs.length, L.hidden.length), [L]);
   // Units that were reached pass the signal on, in the order they were reached.
@@ -299,7 +303,8 @@ function OutputMark({ progress, p }: { progress: MotionValue<number>; p: Point }
  * my name, then pulls back on the whole figure. The figure fades and the name glides into the home title.
  *
  * One Motion value, `progress`, runs through the timeline; every stroke, dot and the camera are pure
- * functions of it. Skipping (button, click, scroll, Escape, Enter, Space) goes to its end.
+ * functions of it. Skipping (button, click, scroll, Escape, Enter, Space) fast-forwards it while the
+ * camera settles.
  */
 export function Intro({ onReveal }: { onReveal: () => void }) {
   const { t } = useLang();
@@ -311,6 +316,8 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
 
   /** Milliseconds along the timeline. */
   const progress = useMotionValue(0);
+  /** 0: the camera follows its shot list; 1: it rests on the whole figure. */
+  const settle = useMotionValue(0);
   /** Opacity of the drawing (not of the name). */
   const ink = useMotionValue(1);
   const glide = { x: useMotionValue(0), y: useMotionValue(0), scale: useMotionValue(1) };
@@ -374,6 +381,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
       }
       // The figure is complete and the camera at rest, whatever happened before.
       progress.set(BUILD_MS);
+      settle.set(1);
       play(animate(ink, 0, { duration: 0.38, ease: EASE }));
       // FLIP: the written name travels onto the real title, which then takes over in place. With the
       // camera at rest the sheet is not transformed, so the name stands at its laid-out place: no need
@@ -391,7 +399,22 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
       }
     };
 
-    skipRequest.current = handoff;
+    /** `insist`: a second deliberate request (key, click) goes straight to the page; a scroll gesture does not. */
+    const fastForward = (insist = true) => {
+      if (released) return;
+      if (stageNow === 'skip') return insist ? handoff() : undefined;
+      if (stageNow === 'wait' || !drawn) return handoff();
+      if (stageNow !== 'build') return;
+      stageNow = 'skip';
+      setStage('skip');
+      clearTimers();
+      stopAll();
+      // The rest of the drawing plays quickly while the camera settles on the whole figure.
+      play(animate(progress, BUILD_MS, { duration: SKIP_MS / 1000, ease: easeInOut }));
+      play(animate(settle, 1, { duration: SKIP_MS / 1000, ease: EASE }));
+      later(handoff, SKIP_MS);
+    };
+    skipRequest.current = fastForward;
 
     const start = () => {
       // Released already (React dev mode mounts effects twice): the font promise must not restart it.
@@ -410,6 +433,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
       setText(title?.textContent ?? '');
       setLayout(l);
       progress.set(0);
+      settle.set(0);
       ink.set(1);
       play(animate(progress, BUILD_MS, { duration: BUILD_MS / 1000, ease: 'linear' }));
       later(handoff, BUILD_MS);
@@ -428,15 +452,15 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
         skipRequest.current();
       }
     };
-    const onWheel = () => skipRequest.current();
-    const onResize = () => skipRequest.current();
+    const onWheel = () => fastForward(false);
+    const onResize = () => fastForward(false);
     html.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
     window.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('touchmove', onWheel, { passive: true });
     window.addEventListener('resize', onResize);
     return release;
-  }, [count, progress, ink]);
+  }, [count, progress, settle, ink]);
 
   if (!open) return null;
   const gone = stage === 'handoff';
@@ -448,7 +472,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
       <motion.div aria-hidden="true" className="absolute inset-0 bg-paper" initial={false} animate={{ opacity: gone ? 0 : 1 }} transition={{ duration: 0.56, delay: 0.12, ease: EASE }} />
 
       {L && (
-        <Figure L={L} facets={facets} text={text} progress={progress} ink={ink} nameRef={nameRef} glide={glide} />
+        <Figure L={L} facets={facets} text={text} progress={progress} settle={settle} ink={ink} nameRef={nameRef} glide={glide} />
       )}
 
       {/* The caption stays put while the camera moves, like the legend under a figure in a report. */}
