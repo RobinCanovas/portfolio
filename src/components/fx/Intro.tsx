@@ -8,6 +8,7 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
+  useReducedMotion,
   useTransform,
   type AnimationPlaybackControls,
   type MotionValue,
@@ -17,6 +18,7 @@ import {
   BUILD_MS,
   HANDOFF_MS,
   SKIP_MS,
+  STILL_MS,
   STEPS,
   T,
   along,
@@ -45,7 +47,7 @@ export const useRevealed = () => useContext(IntroContext);
 
 /**
  * The intro plays each time the site is opened on the home page (not when navigating inside it, nor
- * when landing on a detail page). It can always be skipped.
+ * when landing on a detail page). It can always be skipped; with reduced motion it is a still figure.
  */
 export function shouldPlayIntro(): boolean {
   const hash = window.location.hash;
@@ -308,12 +310,13 @@ function OutputMark({ progress, p }: { progress: MotionValue<number>; p: Point }
  *
  * One Motion value, `progress`, runs through the timeline; every stroke, dot and the camera are pure
  * functions of it. Skipping (button, click, scroll, Escape, Enter, Space) fast-forwards it while the
- * camera settles.
+ * camera settles. With reduced motion the finished figure is shown still, then fades.
  */
 export function Intro({ onReveal }: { onReveal: () => void }) {
   const { t } = useLang();
   const facets = t('intro.facets').split('|');
   const steps = t('intro.steps').split('|');
+  const still = useReducedMotion() ?? false;
   const [open, setOpen] = useState(true);
   const [stage, setStage] = useState<Stage>('wait');
   const [layout, setLayout] = useState<Layout | null>(null);
@@ -391,6 +394,12 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
       progress.set(BUILD_MS);
       settle.set(1);
       play(animate(ink, 0, { duration: 0.38, ease: EASE }));
+      if (still) {
+        // No travel: the page shows through as the sheet fades.
+        title?.style.removeProperty('opacity');
+        later(finish, 620);
+        return;
+      }
       // FLIP: the written name travels onto the real title, which then takes over in place. With the
       // camera at rest the sheet is not transformed, so the name stands at its laid-out place: no need
       // to wait for a frame (a background tab may not paint one) to know where it starts.
@@ -411,7 +420,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
     const fastForward = (insist = true) => {
       if (released) return;
       if (stageNow === 'skip') return insist ? handoff() : undefined;
-      if (stageNow === 'wait' || !drawn) return handoff();
+      if (stageNow === 'wait' || !drawn || still) return handoff();
       if (stageNow !== 'build') return;
       stageNow = 'skip';
       setStage('skip');
@@ -440,6 +449,14 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
       laid = l;
       setText(title?.textContent ?? '');
       setLayout(l);
+      if (still) {
+        progress.set(BUILD_MS);
+        settle.set(1);
+        ink.set(0);
+        play(animate(ink, 1, { duration: 0.5 }));
+        later(handoff, STILL_MS);
+        return;
+      }
       progress.set(0);
       settle.set(0);
       ink.set(1);
@@ -468,7 +485,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
     window.addEventListener('touchmove', onWheel, { passive: true });
     window.addEventListener('resize', onResize);
     return release;
-  }, [count, progress, settle, ink]);
+  }, [count, still, progress, settle, ink]);
 
   if (!open) return null;
   const gone = stage === 'handoff';
@@ -477,10 +494,12 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
   return (
     <div role="presentation" data-testid="intro" onClick={skip} className="fixed inset-0 z-[65] cursor-pointer overflow-hidden" style={{ pointerEvents: gone ? 'none' : undefined }}>
       {/* The intro sits on the same paper as the page: when it fades, nothing changes but the figure. */}
-      <motion.div aria-hidden="true" className="absolute inset-0 bg-paper" initial={false} animate={{ opacity: gone ? 0 : 1 }} transition={{ duration: 0.56, delay: 0.12, ease: EASE }} />
+      <motion.div aria-hidden="true" className="absolute inset-0 bg-paper" initial={false} animate={{ opacity: gone ? 0 : 1 }} transition={{ duration: 0.56, delay: still ? 0 : 0.12, ease: EASE }} />
 
       {L && (
-        <Figure L={L} facets={facets} text={text} progress={progress} settle={settle} ink={ink} nameRef={nameRef} glide={glide} />
+        <motion.div className="absolute inset-0" initial={false} animate={{ opacity: gone && still ? 0 : 1 }} transition={{ duration: 0.56, ease: EASE }}>
+          <Figure L={L} facets={facets} text={text} progress={progress} settle={settle} ink={ink} nameRef={nameRef} glide={glide} />
+        </motion.div>
       )}
 
       {/* The caption stays put while the camera moves, like the legend under a figure in a report. */}
@@ -496,23 +515,25 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
             <span className="label text-ink-3">{t('intro.fig')}</span>
             <span className="font-serif text-xl text-ink-2 italic sm:text-2xl">{t('intro.caption')}</span>
           </p>
-          <p className="relative mt-1.5 h-5 overflow-hidden label text-ink-3">
-            <AnimatePresence initial={false}>
-              <motion.span
-                key={step}
-                className="absolute inset-x-0 top-0 flex items-baseline gap-2 whitespace-nowrap"
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                exit={{ y: '-100%', opacity: 0 }}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                <span className="font-mono text-[11px] text-ink-4">
-                  {step + 1}/{STEPS.length}
-                </span>
-                {steps[step]}
-              </motion.span>
-            </AnimatePresence>
-          </p>
+          {!still && (
+            <p className="relative mt-1.5 h-5 overflow-hidden label text-ink-3">
+              <AnimatePresence initial={false}>
+                <motion.span
+                  key={step}
+                  className="absolute inset-x-0 top-0 flex items-baseline gap-2 whitespace-nowrap"
+                  initial={{ y: '100%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  exit={{ y: '-100%', opacity: 0 }}
+                  transition={{ duration: 0.45, ease: EASE }}
+                >
+                  <span className="font-mono text-[11px] text-ink-4">
+                    {step + 1}/{STEPS.length}
+                  </span>
+                  {steps[step]}
+                </motion.span>
+              </AnimatePresence>
+            </p>
+          )}
         </motion.div>
       )}
 

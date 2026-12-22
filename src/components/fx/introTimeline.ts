@@ -38,6 +38,8 @@ export const BUILD_MS = 5000;
 export const HANDOFF_MS = 800;
 /** Skipping fast-forwards the rest of the figure in this time, while the camera pulls back. */
 export const SKIP_MS = 650;
+/** With reduced motion the finished figure is simply shown, for this long. */
+export const STILL_MS = 2400;
 
 export const T = {
   /** Each facet is presented in turn while the camera travels down the inputs. */
