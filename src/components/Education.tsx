@@ -180,9 +180,13 @@ export function Education() {
                 <span key={i}>
                   {i}
                   {n < interests.length - 1 && (
-                    <span className="mx-2.5 text-accent" aria-hidden="true">
-                      ·
-                    </span>
+                    <>
+                      <span className="mx-2.5 text-accent" aria-hidden="true">
+                        ·
+                      </span>
+                      {/* A line may break after the dot: without it the list is one unbreakable run on a phone. */}
+                      <wbr />
+                    </>
                   )}
                 </span>
               ))}
