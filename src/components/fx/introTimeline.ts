@@ -204,6 +204,53 @@ export function cameraKeys(l: Layout): CameraKey[] {
 }
 
 /**
+ * Monotone cubic interpolation (Fritsch–Carlson): the curve passes through every key, never overshoots
+ * between two keys, and its speed is continuous, so the camera glides through each key instead of
+ * turning at it. It starts and ends at rest.
+ */
+export function monotone(ts: number[], vs: number[]): (t: number) => number {
+  const n = ts.length;
+  const d: number[] = [];
+  for (let k = 0; k < n - 1; k++) d.push((vs[k + 1] - vs[k]) / (ts[k + 1] - ts[k]));
+  const m: number[] = Array.from({ length: n }, () => 0);
+  for (let k = 1; k < n - 1; k++) {
+    if (d[k - 1] * d[k] <= 0) continue;
+    const h0 = ts[k] - ts[k - 1];
+    const h1 = ts[k + 1] - ts[k];
+    m[k] = (3 * (h0 + h1)) / ((2 * h1 + h0) / d[k - 1] + (h1 + 2 * h0) / d[k]);
+  }
+  return (t: number) => {
+    if (t <= ts[0]) return vs[0];
+    if (t >= ts[n - 1]) return vs[n - 1];
+    let k = 0;
+    while (t > ts[k + 1]) k++;
+    const h = ts[k + 1] - ts[k];
+    const s = (t - ts[k]) / h;
+    const s2 = s * s;
+    const s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * vs[k] + (s3 - 2 * s2 + s) * h * m[k] + (-2 * s3 + 3 * s2) * vs[k + 1] + (s3 - s2) * h * m[k + 1];
+  };
+}
+
+/** The camera path as a function of time. Zoom is interpolated in log space, where it reads evenly. */
+export function cameraPath(keys: CameraKey[]): (t: number) => Camera {
+  const ts = keys.map((k) => k.t);
+  const x = monotone(
+    ts,
+    keys.map((k) => k.x),
+  );
+  const y = monotone(
+    ts,
+    keys.map((k) => k.y),
+  );
+  const z = monotone(
+    ts,
+    keys.map((k) => Math.log(k.z)),
+  );
+  return (t) => ({ x: x(t), y: y(t), z: Math.exp(z(t)) });
+}
+
+/**
  * The transform of the figure for a camera (origin at the top left): the point looked at lands on the
  * screen centre, enlarged by the zoom. At rest it is the identity, so the figure stands where it was laid out.
  */
