@@ -120,10 +120,12 @@ function Facet({ progress, i, p, text, mobile }: { progress: MotionValue<number>
   );
 }
 
-/** The name, written from left to right. */
+/** The name, written from left to right by a vermilion nib. */
 function Name({ progress, L, text, nameRef, glide }: { progress: MotionValue<number>; L: Layout; text: string; nameRef: RefObject<HTMLSpanElement | null>; glide: Glide }) {
   const s = useTransform(progress, (t) => seg(t, T.name, T.nameDur, easeInOut));
   const clipPath = useTransform(s, (v) => `inset(-10% ${100 - 102 * v}% -20% 0)`);
+  const nib = useTransform(s, (v) => `calc(${102 * v}% - 2px)`);
+  const nibOpacity = useTransform(s, (v) => (v <= 0 || v >= 1 ? 0 : Math.min(1, v * 12, (1 - v) * 8)));
   return (
     <motion.span
       ref={nameRef}
@@ -145,6 +147,7 @@ function Name({ progress, L, text, nameRef, glide }: { progress: MotionValue<num
       <motion.span className="inline-block" style={{ clipPath }}>
         {text}
       </motion.span>
+      <motion.span className="absolute top-[0.1em] h-[0.82em] w-[1.5px] rounded-full bg-accent" style={{ left: nib, opacity: nibOpacity }} />
     </motion.span>
   );
 }
