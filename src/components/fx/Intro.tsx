@@ -322,6 +322,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
   const ink = useMotionValue(1);
   const glide = { x: useMotionValue(0), y: useMotionValue(0), scale: useMotionValue(1) };
   const glideRef = useRef(glide);
+  const bar = useTransform(progress, [0, BUILD_MS], [0, 1]);
 
   const nameRef = useRef<HTMLSpanElement>(null);
   const skipRequest = useRef<() => void>(() => undefined);
@@ -491,18 +492,23 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
         </motion.div>
       )}
 
+      {/* Skip: in plain sight from the first frame, with the time left drawn underneath. */}
       <motion.button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
           skip();
         }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: gone ? 0 : 1 }}
-        transition={{ duration: 0.4, delay: gone ? 0 : 0.5, ease: EASE }}
-        className="absolute top-5 right-5 rounded-full px-4 py-1.5 label text-ink-3 hover:text-ink focus-visible:opacity-100 sm:top-7 sm:right-8"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: gone ? 0 : 1, y: 0 }}
+        transition={{ duration: gone ? 0.25 : 0.5, delay: gone ? 0 : 0.2, ease: EASE }}
+        className="btn-line lift absolute right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] inline-flex items-center gap-3 overflow-hidden rounded-full bg-card px-5 py-2.5 text-sm font-medium sm:right-8 sm:bottom-8"
       >
         {t('intro.skip')}
+        <kbd aria-hidden="true" className="hidden rounded border border-rule bg-paper px-1.5 py-px font-mono text-[11px] font-normal text-ink-3 sm:inline">
+          {t('intro.key')}
+        </kbd>
+        <motion.span aria-hidden="true" className="absolute inset-x-5 bottom-1 h-px origin-left bg-accent/70" style={{ scaleX: bar }} />
       </motion.button>
     </div>
   );
