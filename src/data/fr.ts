@@ -122,7 +122,7 @@ export const fr: FrOverlay = {
       missions: [
         {
           title: 'Développement',
-          items: ['Développer et maintenir des fonctionnalités de la plateforme Symfony / PHP de l’éditeur.', 'Appliquer les pratiques de qualité, de revue de code et de tests de l’équipe.'],
+          items: ['Développer et maintenir des fonctionnalités de la plateforme Symfony / PHP de l’éditeur.', 'Conception et livraison du module de gestion des droits d’auteur, dont j’assure toujours la maintenance.', 'Appliquer les pratiques de qualité, de revue de code et de tests de l’équipe.'],
         },
         {
           title: 'Espace auteur DBooker',
@@ -131,8 +131,15 @@ export const fr: FrOverlay = {
             'Utilisation d’un outil local d’interception des e-mails pour tester les e-mails transactionnels sans en envoyer de réels.',
           ],
         },
+        {
+          title: 'Client & offre',
+          items: [
+            'Présentation du logiciel de droits d’auteur et de ses options à un client, en réunion.',
+            'Participation aux échanges sur le modèle économique et la façon de le vendre. Un premier client a signé.',
+          ],
+        },
       ],
-      skills: ['PHP', 'Symfony', 'Développement web', 'Apache', 'Configuration d’environnement'],
+      skills: ['PHP', 'Symfony', 'Développement web', 'Présentation client', 'Apache', 'Configuration d’environnement'],
     },
     acelys: {
       role: 'Analyste du développement',
@@ -220,7 +227,7 @@ export const fr: FrOverlay = {
       duration: 'En cours',
       location: 'Toulouse, Occitanie',
       summary:
-        'Bénévole responsable de l’informatique de l’association : conception de son site web, structuration de toute sa visibilité, et refonte en cours du site sur une plateforme PHP sur mesure avec CMS pour les membres et conformité RGPD intégrée.',
+        'Bénévole responsable de l’informatique de l’association : conception de son site web, structuration de toute sa visibilité, puis refonte du site sur une plateforme PHP sur mesure avec CMS pour les membres et conformité RGPD intégrée.',
       missions: [
         {
           title: 'Site web',
@@ -245,7 +252,7 @@ export const fr: FrOverlay = {
           title: 'Espace membres & CMS',
           items: [
             'Création d’un espace membres protégé par identifiant avec un petit CMS sur mesure, pour que les membres publient des actualités sans toucher au code.',
-            'Refonte du site en PHP et Vite, sans framework, sur l’hébergement OVH existant de l’association (nouvelle version en préproduction, appelée à remplacer WordPress).',
+            'Refonte du site en PHP et Vite, sans framework, sur l’hébergement OVH existant de l’association (nouvelle version en ligne, à la place de WordPress).',
           ],
         },
         {
@@ -340,14 +347,14 @@ export const fr: FrOverlay = {
         'Une conversion Python rejouable des données du secteur financier en RDF : 432 organisations et environ 27 000 triplets pour 2024 et 2025.',
         'Une ontologie OWL avec des hiérarchies à plusieurs niveaux, une propriété de rattachement transitive et la chaîne des codes NAF.',
         'Des requêtes SPARQL vérifiées avec un raisonneur OWL-RL, comme « par quelles fédérations, directes ou indirectes, cette banque est-elle représentée ? ».',
-        'En cours : l’enrichissement par Wikidata, puis une application web pensée pour un citoyen non spécialiste.',
+        'La suite : l’import dans GraphDB, l’enrichissement par Wikidata, puis une application web pensée pour un citoyen non spécialiste.',
       ],
       highlights: ['RDF, OWL et SPARQL', 'Inférence avec un raisonneur OWL-RL', 'Données ouvertes : HATVP et Sirene'],
       build: [
         { title: 'Sources', detail: 'Répertoire de la HATVP et base Sirene, en données ouvertes.' },
         { title: 'Conversion', detail: 'Script Python (rdflib) qui transforme les déclarations en triplets RDF.' },
         { title: 'Ontologie', detail: 'Classes et propriétés en OWL, libellées en français et en anglais.' },
-        { title: 'GraphDB', detail: 'Graphe chargé avec le jeu de règles OWL2-RL pour inférer de nouveaux faits.' },
+        { title: 'Inférence', detail: 'Nouveaux faits inférés et testés avec un raisonneur OWL-RL ; l’import dans GraphDB est l’étape suivante.' },
         { title: 'SPARQL', detail: 'Une requête commentée par question à laquelle le graphe doit répondre.' },
       ],
     },
@@ -359,23 +366,28 @@ export const fr: FrOverlay = {
       problem:
         'Passer d’une prédiction à une décision : un modèle de défaut ne sert que s’il dit au prêteur qui accepter, avec des hypothèses de marge et de perte posées clairement. Notre hypothèse : le bon seuil dépend moins de la précision du modèle que de ce que rapporte un bon client par rapport à ce que coûte un défaut.',
       outcome: [
-        'Semaine 1 : 22,1 % des clients font défaut le mois suivant, la référence à battre.',
-        'Le retard de paiement est le signal le plus fort : 13,8 % de défaut sans retard, 69,1 % avec deux mois de retard.',
+        'Premier modèle : une régression logistique qui classe un client en défaut au-dessus d’un bon client environ 7 fois sur 10 (AUC de test de 0,715), sans surapprentissage visible.',
+        'Ma partie : la fonction de coût, son gradient et la méthode de Newton écrits à la main avec NumPy. On retrouve les 24 mêmes paramètres que scikit-learn.',
+        'Le retard de paiement est le signal le plus fort : 13,8 % de défaut sans retard, 69,1 % à deux mois de retard, contre 22,1 % en moyenne. À lui seul, le dernier retard atteint déjà une AUC de 0,683.',
         'La règle de décision écrite avant tout modèle : accepter quand (1 − p)·m − p·L > 0.',
-        'Un plan sur cinq semaines : exploration, régression logistique, comparaison et calibration des modèles, courbe profit-seuil, puis une note de 2 pages.',
+        'La suite : arbres boostés et calibration, puis la courbe profit-seuil et une note de 2 pages.',
         'Le travail réparti entre nous deux et relu par pull requests, pour que l’historique montre qui a fait quoi.',
       ],
-      highlights: ['Probabilité de défaut', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
+      highlights: ['Probabilité de défaut', 'AUC de test 0,715', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
       build: [
         { title: 'Données', detail: 'Jeu de données UCI « Default of Credit Card Clients », téléchargé par le notebook.' },
         { title: 'Exploration', detail: 'Notebook pandas et premiers graphiques.' },
-        { title: 'Modèles', detail: 'Régression logistique, puis arbres boostés, comparés et calibrés.' },
+        { title: 'Modèles', detail: 'Régression logistique sur une séparation stratifiée 70/30, avec scikit-learn et à la main ; arbres boostés et calibration ensuite.' },
         { title: 'Décision', detail: 'Seuil optimal, sensibilité aux hypothèses, vérification d’équité.' },
       ],
       maths: [
         {
           title: 'Quand un prêt vaut-il la peine ?',
           text: 'p est la probabilité de défaut estimée, m la marge si le client rembourse et L la perte s’il fait défaut. Le seuil dépend d’abord du rapport entre marge et perte, que l’analyse fait varier.',
+        },
+        {
+          title: 'Que dit un coefficient ?',
+          text: 'Ajouter une unité à une variable multiplie la cote de défaut par eʷ, toutes choses égales par ailleurs. Chaque mois de retard supplémentaire en septembre la multiplie par environ 1,79 (intervalle à 95 % : 1,72 à 1,87).',
         },
       ],
     },
@@ -481,7 +493,8 @@ export const fr: FrOverlay = {
       outcome: [
         'Import des ventes depuis des fichiers Excel (PhpSpreadsheet), avec des contrôles avant tout enregistrement.',
         'Calcul automatisé des droits, puis un circuit de paiement jusqu’aux écritures comptables.',
-        'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests ; travail en cours.',
+        'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests, puis livré ; j’en assure toujours la maintenance.',
+        'Présenté à un client avec ses options, puis signé : un premier client, avec l’objectif d’en avoir d’autres.',
       ],
       highlights: ['Gestion des droits d’auteur', 'Plusieurs éditeurs diffusés', 'Symfony · Twig · MySQL', 'Pratiques de l’équipe interne'],
       build: [
@@ -526,12 +539,12 @@ export const fr: FrOverlay = {
       title: 'Site web d’Aeroboat France',
       context: 'Aeroboat France · Bénévolat',
       description:
-        'Le site de l’association, conçu et développé de zéro : un site WordPress en ligne, et une nouvelle version PHP sur mesure en préproduction, avec CMS pour les membres, pages en français et en anglais et RGPD intégré.',
+        'Le site de l’association, conçu et développé de zéro : une première version sous WordPress, puis un site PHP sur mesure, aujourd’hui en ligne, avec CMS pour les membres, pages en français et en anglais et RGPD intégré.',
       problem:
         'Une toute jeune association avait besoin d’une présence en ligne crédible pour présenter ses projets et ses fondateurs, et attirer membres et partenaires, tout en traitant correctement les données personnelles des membres et des candidats.',
       outcome: [
         'Site en ligne présentant l’association et son équipe, cohérent sur ordinateur, tablette et mobile.',
-        'Nouvelle version en préproduction : PHP + Vite sur mesure, bilingue, avec espace membres et petit CMS pour publier des actualités.',
+        'Nouvelle version en ligne : PHP + Vite sur mesure, bilingue, avec espace membres et petit CMS pour publier des actualités.',
         'RGPD dès la conception : pages confidentialité, cookies et mentions légales, formulaire de droits, purge automatique des données, aucun traceur pour les visiteurs.',
       ],
       highlights: ['Architecture de l’information', 'CMS sur mesure', 'RGPD dès la conception', 'Performance & SEO'],
@@ -626,14 +639,14 @@ export const fr: FrOverlay = {
       title: 'Cuve de traitement des eaux usées — concours d’innovation, brevet déposé',
       context: 'Lycée Françoise Combes, internat d’excellence · Concours d’innovation, équipe de 4 (coordinateur d’équipe)',
       description:
-        'Un projet de concours d’innovation au lycée : une cuve domestique de traitement des eaux usées, sur le modèle d’un cumulus, combinant un filtre à charbon actif et une dépollution biologique par algues. Concours gagné, idée brevetée.',
+        'Un projet de concours d’innovation au lycée : une cuve domestique de traitement des eaux usées, sur le modèle d’un cumulus, combinant un filtre à charbon actif et une dépollution biologique par algues. Concours gagné, brevet déposé sur l’idée.',
       problem:
         'Traiter les eaux usées à la source permettrait d’économiser l’eau des foyers et de valoriser les déchets retirés, plutôt que de tout envoyer vers une station d’épuration municipale.',
       outcome: [
         'Concept de cuve en forme de cumulus, en plusieurs formats selon le foyer.',
         'Traitement en deux étapes : filtration par charbon actif, puis dépollution biologique par des algues identifiées lors des recherches de l’équipe.',
         'Un système de collecte transformant les boues retirées en biomasse revendable aux entreprises, en plus de l’économie d’eau pour le foyer.',
-        'Concours gagné ; un brevet déposé sur l’idée, toujours actif avec un droit de priorité.',
+        'Concours gagné ; un brevet déposé sur l’idée.',
       ],
       highlights: ['Coordination d’équipe (4 personnes)', 'Concept appuyé sur des études', 'Filtration charbon actif + algues', 'Brevet déposé'],
       build: [
@@ -641,7 +654,7 @@ export const fr: FrOverlay = {
         { title: 'Concept', detail: 'Une cuve domestique en forme de cumulus, en plusieurs formats selon le foyer.' },
         { title: 'Filtration', detail: 'L’eau passe par un filtre à charbon actif, puis une étape biologique à base d’algues.' },
         { title: 'Déchets → biomasse', detail: 'Les boues retirées sont collectées et revendues comme biomasse.' },
-        { title: 'Résultat', detail: 'Concours gagné ; idée brevetée, avec un droit de priorité toujours actif aujourd’hui.' },
+        { title: 'Résultat', detail: 'Concours gagné ; brevet déposé sur l’idée.' },
       ],
     },
   },

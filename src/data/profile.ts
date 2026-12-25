@@ -170,6 +170,7 @@ export const experiences: Experience[] = [
         title: 'Development',
         items: [
           'Develop and maintain features of the publisher’s Symfony / PHP platform.',
+          'Designed and delivered the royalties management module, which I still maintain.',
           'Apply the team’s code-quality, review and testing practices.',
         ],
       },
@@ -180,9 +181,16 @@ export const experiences: Experience[] = [
           'Used a local mail-interception tool to test transactional e-mails without sending anything real.',
         ],
       },
+      {
+        title: 'Client & offer',
+        items: [
+          'Presented the royalties software and its options to a client, in meetings.',
+          'Took part in the discussions on the business model and on how to sell it. A first client has signed.',
+        ],
+      },
     ],
     stack: ['Symfony', 'PHP', 'MySQL'],
-    skills: ['PHP', 'Symfony', 'Web development', 'Apache', 'Environment setup'],
+    skills: ['PHP', 'Symfony', 'Web development', 'Client presentation', 'Apache', 'Environment setup'],
     projectIds: ['ellipses-royalties'],
   },
   {
@@ -298,7 +306,7 @@ export const experiences: Experience[] = [
     mode: 'Remote',
     current: true,
     summary:
-      'Volunteer in charge of the association’s IT: built its website, structured its whole visibility, and is now rebuilding the site as a custom PHP platform with a members’ CMS and built-in GDPR compliance.',
+      'Volunteer in charge of the association’s IT: built its website, structured its whole visibility, then rebuilt the site as a custom PHP platform with a members’ CMS and built-in GDPR compliance.',
     missions: [
       {
         title: 'Website',
@@ -323,7 +331,7 @@ export const experiences: Experience[] = [
         title: 'Members’ area & CMS',
         items: [
           'Built a login-protected members’ area with a small custom CMS, so members can publish news posts without touching code.',
-          'Rebuilt the site on PHP and Vite, without a framework, on the association’s existing OVH hosting (new version in preview, currently replacing WordPress).',
+          'Rebuilt the site on PHP and Vite, without a framework, on the association’s existing OVH hosting (now live, replacing the first WordPress version).',
         ],
       },
       {
@@ -377,7 +385,8 @@ export const allProjects: Project[] = [
     outcome: [
       'Sales imported from Excel files (PhpSpreadsheet), checked before anything is saved.',
       'Royalties calculated automatically, then a payment workflow down to the accounting entries.',
-      'Built within the in-house technical team, with its review and testing practices; work in progress.',
+      'Built within the in-house technical team, with its review and testing practices, delivered, and still maintained by me.',
+      'Presented to a client with its options, and signed: a first client, with more as the goal.',
     ],
     highlights: ['Royalties management', 'Several distributed publishers', 'Symfony · Twig · MySQL', 'In-house team practices'],
     build: [
@@ -433,14 +442,14 @@ export const allProjects: Project[] = [
       'A replayable Python conversion of the finance-sector data to RDF: 432 organisations and about 27,000 triples for 2024 and 2025.',
       'An OWL ontology with multi-level hierarchies, a transitive affiliation property and the chain of NAF activity codes.',
       'SPARQL queries checked with an OWL-RL reasoner, such as “which federations represent this bank, directly or indirectly?”.',
-      'In progress: Wikidata enrichment, then a web app for citizens who are not specialists.',
+      'Next: import into GraphDB, Wikidata enrichment, then a web app for citizens who are not specialists.',
     ],
     highlights: ['RDF, OWL & SPARQL', 'Inference with an OWL-RL reasoner', 'Open data: HATVP & Sirene'],
     build: [
       { icon: 'file', title: 'Sources', detail: 'HATVP register and Sirene directory, both open data.' },
       { icon: 'code', title: 'Conversion', detail: 'Python script (rdflib) that turns the declarations into RDF triples.' },
       { icon: 'layout', title: 'Ontology', detail: 'Classes and properties in OWL, labelled in French and English.' },
-      { icon: 'database', title: 'GraphDB', detail: 'Graph loaded with the OWL2-RL ruleset to infer new facts.' },
+      { icon: 'database', title: 'Inference', detail: 'New facts inferred and tested with an OWL-RL reasoner; import into GraphDB comes next.' },
       { icon: 'search', title: 'SPARQL', detail: 'One commented query per question the graph must answer.' },
     ],
     stack: ['Python'],
@@ -522,11 +531,11 @@ export const allProjects: Project[] = [
     experienceId: 'aeroboat',
     year: '2025',
     description:
-      'The association’s website, designed and built from scratch: a live WordPress site, and a new custom PHP version in preview with a members’ CMS, French/English pages and GDPR built in.',
+      'The association’s website, designed and built from scratch: a first version on WordPress, then a custom PHP site, now live, with a members’ CMS, French/English pages and GDPR built in.',
     problem: 'A brand-new association needed a credible online presence to present its projects and founders, and to attract members and partners, while handling members’ and applicants’ personal data properly.',
     outcome: [
       'Live website presenting the association and its team, consistent on desktop, tablet and mobile.',
-      'New version in preview: custom PHP + Vite, bilingual, with a members’ area and a small CMS to publish news.',
+      'New version live: custom PHP + Vite, bilingual, with a members’ area and a small CMS to publish news.',
       'GDPR by design: privacy, cookie and legal pages, rights form, automatic data purge, no trackers for visitors.',
     ],
     highlights: ['Information architecture', 'Custom CMS', 'GDPR by design', 'Performance & SEO'],
@@ -551,17 +560,18 @@ export const allProjects: Project[] = [
     problem:
       'Go from a prediction to a decision: a default model is only useful once it tells the lender whom to accept, under margin and loss assumptions stated openly. Our hypothesis: the right threshold depends less on the model’s accuracy than on what a good client brings compared with what a default costs.',
     outcome: [
-      'Week 1: 22.1 % of clients default the following month, the baseline to beat.',
-      'Late payment is the strongest signal: 13.8 % default with no delay, 69.1 % after two months late.',
+      'First model: a logistic regression that ranks a defaulter above a good client about 7 times out of 10 (test AUC 0.715), with no visible overfitting.',
+      'My part: the cost function, its gradient and Newton’s method written by hand with NumPy. They give the same 24 parameters as scikit-learn.',
+      'Late payment is the strongest signal: 13.8% default with no delay, 69.1% at two months late, against 22.1% overall. On its own, the latest delay already reaches an AUC of 0.683.',
       'The decision rule written down before any model: accept when (1 − p)·m − p·L > 0.',
-      'A five-week plan: exploration, logistic regression, model comparison and calibration, profit-versus-threshold curve, then a 2-page memo.',
+      'Next: boosted trees and calibration, then the profit-versus-threshold curve and a 2-page memo.',
       'Work split between the two of us and reviewed through pull requests, so the history shows who did what.',
     ],
-    highlights: ['Probability of default', 'Expected profit vs threshold', 'Explicit assumptions, public data'],
+    highlights: ['Probability of default', 'Test AUC 0.715', 'Expected profit vs threshold', 'Explicit assumptions, public data'],
     build: [
       { icon: 'file', title: 'Data', detail: 'UCI “Default of Credit Card Clients” dataset, downloaded by the notebook.' },
       { icon: 'search', title: 'Exploration', detail: 'pandas notebook and first charts.' },
-      { icon: 'cpu', title: 'Models', detail: 'Logistic regression, then boosted trees, compared and calibrated.' },
+      { icon: 'cpu', title: 'Models', detail: 'Logistic regression on a stratified 70/30 split, by scikit-learn and by hand; boosted trees and calibration next.' },
       { icon: 'check', title: 'Decision', detail: 'Optimal threshold, sensitivity to the assumptions, fairness check.' },
     ],
     stack: ['Python', 'Maths', 'AI'],
@@ -571,6 +581,11 @@ export const allProjects: Project[] = [
         title: 'When is a loan worth granting?',
         formula: '(1 − p)·m − p·L > 0   ⟺   p < m / (m + L)',
         text: 'p is the estimated probability of default, m the margin if the client repays and L the loss if they default. The threshold depends first on the ratio between margin and loss, which the analysis makes vary.',
+      },
+      {
+        title: 'What does a coefficient say?',
+        formula: 'ln( p / (1 − p) ) = b + w·x      odds ratio = eʷ',
+        text: 'Adding one unit to a variable multiplies the odds of default by eʷ, all else equal. Each extra month of delay in September multiplies them by about 1.79 (95% interval: 1.72 to 1.87).',
       },
     ],
   },
@@ -867,7 +882,7 @@ def neural_network(X, y, n1=32, learning_rate=0.1, n_iter=1000):
       'Concept of a cumulus-shaped tank, in several formats depending on the household.',
       'Two-stage treatment: activated-carbon filtration, then biological depollution by algae identified in the team’s research.',
       'A collection system turning the removed sludge into biomass, sellable to companies — alongside water savings for the household.',
-      'Contest won; a patent filed on the idea, with priority rights still active today.',
+      'Contest won; a patent filed on the idea.',
     ],
     highlights: ['Team coordination (4 people)', 'Research-backed concept', 'Activated carbon + algae filtration', 'Patent filed'],
     build: [
@@ -875,7 +890,7 @@ def neural_network(X, y, n1=32, learning_rate=0.1, n_iter=1000):
       { icon: 'layout', title: 'Concept', detail: 'A cumulus-shaped home tank, in several formats depending on the household.' },
       { icon: 'cpu', title: 'Filtration', detail: 'Water passes through an activated-carbon filter, then an algae-based biological stage.' },
       { icon: 'database', title: 'Waste → biomass', detail: 'Removed sludge collected and sold on as biomass.' },
-      { icon: 'check', title: 'Result', detail: 'Contest won; the idea patented, with priority rights still active today.' },
+      { icon: 'check', title: 'Result', detail: 'Contest won; patent filed on the idea.' },
     ],
     stack: [],
   },
