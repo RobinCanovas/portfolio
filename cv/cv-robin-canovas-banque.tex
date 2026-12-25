@@ -1,11 +1,18 @@
 % ---------------------------------------------------------------------------
 %  CV de Robin Canovas, version « banque » (alternance ou stage en banque ou
-%  grand groupe). Même mise en page que cv-robin-canovas.tex : seuls l'accroche,
-%  le profil et l'ordre des arguments changent. Compiler avec XeLaTeX.
+%  grand groupe). Même mise en page et mêmes faits que cv-robin-canovas.tex, mais
+%  accroche, profil, expériences, projets et compétences sont écrits pour la banque. Compiler avec XeLaTeX.
 % ---------------------------------------------------------------------------
 \input{cv-layout}
-\renewcommand{\cvheadline}{Étudiant en informatique en alternance \,·\, Expérience en environnement bancaire}
-\renewcommand{\cvheaddomains}{Sécurité \,·\, Bases de données \& SQL \,·\, DevOps \,·\, Mathématiques}
+\renewcommand{\cvheadline}{Étudiant en informatique en alternance \,·\, Banque, finance \& data}
+\renewcommand{\cvheaddomains}{Données \& SQL \,·\, Scoring de crédit \,·\, Sécurité \,·\, Mathématiques}
+\hypersetup{
+  pdfsubject={Étudiant en informatique, alternance ou stage en banque et finance},
+  pdfkeywords={BUT Informatique, alternance, stage, banque, finance, crédit à la consommation, scoring de crédit,
+    risque de crédit, probabilité de défaut, régression logistique, AUC, Python, pandas, NumPy, scikit-learn, SQL,
+    MySQL, PL/SQL, analyse de données, BNP Paribas, Domofinance, MFA, sécurité, recette, spécifications, AMOA,
+    écritures comptables, Symfony, PHP, Java, Ansible, SSH, Linux, Scrum, UML, statistiques, probabilités},
+}
 
 \begin{document}
 \makeheader
@@ -15,10 +22,10 @@
 \raggedright
 
 \cvsection{Profil}
-Étudiant en 3\textsuperscript{e} année de BUT Informatique, en alternance chez Ellipses. En stage, j'ai
-travaillé pour Domofinance, filiale de \textbf{BNP Paribas Personal Finance} et d'EDF, dans un cadre très réglementé : accès sécurisés,
-recette, mises en production encadrées. Je souhaite poursuivre dans la
-\textbf{banque ou un grand groupe}, en alternance ou en stage, pendant ma L3 MIAGE, qui renforcera mes bases en maths et en gestion, puis mon master MIAGE.
+Étudiant en 3\textsuperscript{e} année de BUT Informatique, en alternance chez Ellipses. En stage, j'ai travaillé
+quatre mois pour \textbf{Domofinance}, spécialiste du crédit travaux et filiale de \textbf{BNP Paribas Personal Finance} et d'EDF, dans un cadre réglementé.
+Je prolonge cette expérience avec un projet de \textbf{scoring de crédit}. Je souhaite rejoindre une \textbf{banque}, en alternance ou en
+stage, pendant ma L3 MIAGE puis mon master MIAGE.
 
 \cvsection{Expériences professionnelles}
 
@@ -26,8 +33,7 @@ recette, mises en production encadrées. Je souhaite poursuivre dans la
   {Éditions Ellipses}{Alternance}{Paris}
   {Premier éditeur universitaire et des classes préparatoires}
 \begin{itemize}
-  \item Développement sur la plateforme web interne : \textbf{Symfony, Twig, Doctrine, MySQL}, tests, Git.
-  \item Conception, livraison et maintenance d'un \textbf{module de droits d'auteur} : import Excel (\textbf{PhpSpreadsheet}) avec contrôles avant enregistrement, calcul automatisé des droits et circuit de paiement jusqu'aux écritures comptables.
+  \item Conception, livraison et maintenance d'un \textbf{module de droits d'auteur} : import Excel contrôlé, calcul automatisé des montants, circuit de paiement jusqu'aux \textbf{écritures comptables} (Symfony, Doctrine, MySQL).
   \item \textbf{Présentation du logiciel et de ses options à un client}, participation aux échanges sur le modèle économique : premier client signé.
 \end{itemize}
 
@@ -35,43 +41,43 @@ recette, mises en production encadrées. Je souhaite poursuivre dans la
   {Acelys Services Numériques}{Stage · 4 mois}{Montpellier}
   {ESN · Client : Domofinance (\textbf{\color{ink}BNP Paribas} Personal Finance × EDF)}
 \begin{itemize}
-  \item Mise en place de la \textbf{MFA} (environ 3 500 utilisateurs) et du filtrage des e-mails transactionnels.
-  \item Recueil des besoins métier et rédaction des spécifications, en Scrum.
-  \item Recette des livrables externes, diagnostic d'anomalies Symfony et React.
-  \item \textbf{Pipelines de déploiement Ansible} lancés depuis Bitbucket (dépendances, migrations, mise en ligne) et accès aux serveurs par \textbf{clés et tunnels SSH}.
+  \item Sur une \textbf{plateforme de crédit à la consommation} réglementée : mise en place de la \textbf{MFA} (environ 3 500 utilisateurs) et du filtrage des e-mails transactionnels.
+  \item Recueil des besoins métier et rédaction des \textbf{spécifications}, en Scrum.
+  \item \textbf{Recette} des livrables externes avant mise en production.
+  \item Mises en production automatisées (Ansible), accès par tunnels SSH.
 \end{itemize}
 
 \experience{Développeur full-stack}{Janv. 2026\dateto févr. 2026}
   {Éducation nationale}{Freelance}{Alès, à distance}
   {Dossiers d'aménagement des élèves, établissements du Gard}
 \begin{itemize}
-  \item Mission menée de bout en bout : \textbf{conception de la base de données}, application PHP, workflows automatisés.
-  \item Dossiers centralisés et personnel formé à l'outil.
+  \item Conception de la \textbf{base de données} et de l'application PHP, dossiers centralisés, personnel formé à l'outil.
 \end{itemize}
 
 \experience{Développeur full-stack}{Sept. 2025\dateto janv. 2026}
   {Solutions Solstice}{Alternance}{Île-de-France}
   {Éditeur d'un logiciel de surveillance environnementale (DAHS)}
 \begin{itemize}
-  \item Fonctionnalités Java et participation à la \textbf{certification du logiciel}.
-  \item Requêtes SQL automatisées et analyse des diagnostics assistée par l'IA.
+  \item Java, requêtes \textbf{SQL} automatisées, participation à la \textbf{certification}.
 \end{itemize}
 
 \experience{Conseiller vente \& services}{Juil. 2025\dateto août 2025}
   {Boulanger}{Job d'été}{Lattes}{}
 \begin{itemize}
-  \item Conseil client, SAV et présentation d'offres de crédit à la consommation.
+  \item Conseil client, SAV et présentation de \textbf{solutions de financement}.
 \end{itemize}
 
-\cvsection{Projets choisis}
+\cvsection{Projets finance et data}
 \begin{itemize}[itemsep=1pt]
+  \item \textbf{Scoring de crédit} {\color{muted}· en binôme, en cours · Python, scikit-learn, NumPy}\newline
+    Quel seuil d'acceptation maximise le profit d'un prêteur ? Probabilité de défaut, données de 30 000 clients (AUC de test 0,715), régression logistique recodée à la main.
+  \item \textbf{Graphe du lobbying financier} {\color{muted}· en binôme, en cours · Python, SPARQL}\newline
+    432 organisations du secteur financier, à partir de données ouvertes (HATVP, Sirene).
+  \item \textbf{Base de données AC-Motors} {\color{muted}· MCD, MLD, SQL : ventes, stock, clients}
   \item \textbf{Cahier des charges (AMOA)} {\color{muted}· analyse des besoins, UML, spécifications}
-  \item \textbf{Base de données AC-Motors} {\color{muted}· MCD, MLD, requêtes métier, SQL en ligne}
-  \item \textbf{Réseau de neurones from scratch} {\color{muted}· Python, NumPy, rétropropagation, deep learning}
-  \item \textbf{Descente de gradient en images} {\color{muted}· TypeScript, démo interactive}
-  \item \textbf{Graphe de connaissances du lobbying} {\color{muted}· RDF, OWL, SPARQL, données HATVP}
+  \item \textbf{Réseau de neurones from scratch} {\color{muted}· Python, NumPy, rétropropagation}
 \end{itemize}
-{\small\color{muted}Démos interactives sur le portfolio (QR code en haut à droite).}
+{\small\color{muted}Détails et démos sur le portfolio (QR code en haut à droite).}
 
 \end{minipage}%
 \hfill%
@@ -89,17 +95,17 @@ recette, mises en production encadrées. Je souhaite poursuivre dans la
   {Maths et NSI, option maths expertes.}
 
 \sidesection{Compétences}
-\skillgroup{Bases de données}{SQL avancé, MySQL, PL/SQL, SQLite, MCD et MLD, index, Doctrine}
-\skillgroup{Sécurité, réseaux \& DevOps}{MFA, SSH, TCP/IP, sous-réseaux, Linux, Ansible, Bitbucket Pipelines, Git}
-\skillgroup{Mathématiques}{Algèbre linéaire, probabilités, statistiques, graphes, optimisation, analyse numérique}
-\skillgroup{Développement}{PHP, Symfony, API Platform, Java, Python, C et C++, React, TypeScript}
+\skillgroup{Données \& SQL}{SQL avancé, MySQL, PL/SQL, modélisation (MCD, MLD), index}
+\skillgroup{Data \& risque de crédit}{Python, pandas, NumPy, scikit-learn, régression logistique}
+\skillgroup{Mathématiques}{Probabilités, statistiques, algèbre linéaire, optimisation, graphes}
+\skillgroup{Sécurité \& DevOps}{MFA, SSH, Linux, réseaux, Ansible, Git}
+\skillgroup{Développement}{PHP, Symfony, Java, C, C++, React}
 \skillgroup{Conseil \& méthodes}{Spécifications, AMOA, recette, Agile (Scrum), UML, gestion de projet}
 
 \sidesection{Savoir-être}
-\softskill{Rigueur}{Cadre bancaire réglementé, certification}
-\softskill{Relation client}{Conseil en magasin, recueil des besoins métier}
+\softskill{Rigueur}{Crédit réglementé, recette, certification}
+\softskill{Relation client}{Présentation client, conseil en magasin}
 \softskill{Autonomie}{Mission freelance menée de bout en bout}
-\softskill{Transmettre}{Personnel et nouveaux scouts formés}
 
 \sidesection{Langues}
 \langitem{Français}{natif}{5}
