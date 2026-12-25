@@ -873,7 +873,7 @@ def neural_network(X, y, n1=32, learning_rate=0.1, n_iter=1000):
       'Concept of a cumulus-shaped tank, in several formats depending on the household.',
       'Two-stage treatment: activated-carbon filtration, then biological depollution by algae identified in the team’s research.',
       'A collection system turning the removed sludge into biomass, sellable to companies — alongside water savings for the household.',
-      'Contest won; a patent filed on the idea, with priority rights still active today.',
+      'Contest won; a patent filed on the idea.',
     ],
     highlights: ['Team coordination (4 people)', 'Research-backed concept', 'Activated carbon + algae filtration', 'Patent filed'],
     build: [
@@ -881,7 +881,7 @@ def neural_network(X, y, n1=32, learning_rate=0.1, n_iter=1000):
       { icon: 'layout', title: 'Concept', detail: 'A cumulus-shaped home tank, in several formats depending on the household.' },
       { icon: 'cpu', title: 'Filtration', detail: 'Water passes through an activated-carbon filter, then an algae-based biological stage.' },
       { icon: 'database', title: 'Waste → biomass', detail: 'Removed sludge collected and sold on as biomass.' },
-      { icon: 'check', title: 'Result', detail: 'Contest won; the idea patented, with priority rights still active today.' },
+      { icon: 'check', title: 'Result', detail: 'Contest won; patent filed on the idea.' },
     ],
     stack: [],
   },
