@@ -46,5 +46,8 @@ describe('French content', () => {
     const english = getContent('fr').languages.find((l) => l.code === 'EN');
     expect(english?.level).toBe('B2');
     expect(english && 'cert' in english && english.cert?.url).toBe('https://cert.efset.org/JGH4yg');
+    // The goals section repeats the levels in its own words: keep both in step.
+    expect(ui.en['goals.p3.text']).toContain('English B2');
+    expect(ui.fr['goals.p3.text']).toContain('Anglais B2');
   });
 });
