@@ -14,18 +14,22 @@
     écritures comptables, Symfony, PHP, Java, Ansible, SSH, Linux, Scrum, UML, statistiques, probabilités},
 }
 
+% Interligne et bandeau un peu resserrés : cette version porte plus de contenu, toujours sur une page.
+\setlength{\headerheight}{42.5mm}
+\linespread{0.97}\selectfont
+
 \begin{document}
 \makeheader
 
 % ============================== Colonne principale =========================
 \begin{minipage}[t]{\mainwidth}
-\raggedright
+\raggedright\fontsize{9.6}{11.5}\selectfont
 
 \cvsection{Profil}
 Étudiant en 3\textsuperscript{e} année de BUT Informatique, en alternance chez Ellipses. En stage, j'ai travaillé
-quatre mois pour \textbf{Domofinance}, spécialiste du crédit travaux et filiale de \textbf{BNP Paribas Personal Finance} et d'EDF, dans un cadre réglementé.
-Je prolonge cette expérience avec un projet de \textbf{scoring de crédit}. Je souhaite rejoindre une \textbf{banque}, en alternance ou en
-stage, pendant ma L3 MIAGE puis mon master MIAGE.
+quatre mois pour \textbf{Domofinance}, spécialiste du crédit travaux et filiale de \textbf{BNP Paribas Personal Finance} et d'EDF, dans un cadre très réglementé : accès sécurisés, recette, mises en production encadrées.
+Je prolonge cette expérience avec un projet de \textbf{scoring de crédit}. Je souhaite rejoindre une \textbf{banque ou un grand groupe}, en alternance ou en
+stage, pendant ma L3 MIAGE, qui renforcera mes bases en maths et en gestion, puis mon master MIAGE.
 
 \cvsection{Expériences professionnelles}
 
@@ -33,8 +37,9 @@ stage, pendant ma L3 MIAGE puis mon master MIAGE.
   {Éditions Ellipses}{Alternance}{Paris}
   {Premier éditeur universitaire et des classes préparatoires}
 \begin{itemize}
-  \item Conception, livraison et maintenance d'un \textbf{module de droits d'auteur} : import Excel contrôlé, calcul automatisé des montants, circuit de paiement jusqu'aux \textbf{écritures comptables} (Symfony, Doctrine, MySQL).
+  \item Conception, livraison et maintenance d'un \textbf{module de droits d'auteur} : import Excel (PhpSpreadsheet) avec contrôles avant enregistrement, calcul automatisé des droits, circuit de paiement jusqu'aux \textbf{écritures comptables}.
   \item \textbf{Présentation du logiciel et de ses options à un client}, participation aux échanges sur le modèle économique : premier client signé.
+  \item Plateforme web interne : \textbf{Symfony, Twig, Doctrine, MySQL}, tests, Git.
 \end{itemize}
 
 \experience{Analyste développement}{Avr. 2026\dateto juil. 2026}
@@ -43,39 +48,41 @@ stage, pendant ma L3 MIAGE puis mon master MIAGE.
 \begin{itemize}
   \item Sur une \textbf{plateforme de crédit à la consommation} réglementée : mise en place de la \textbf{MFA} (environ 3 500 utilisateurs) et du filtrage des e-mails transactionnels.
   \item Recueil des besoins métier et rédaction des \textbf{spécifications}, en Scrum.
-  \item \textbf{Recette} des livrables externes avant mise en production.
-  \item Mises en production automatisées (Ansible), accès par tunnels SSH.
+  \item \textbf{Recette} des livrables externes, diagnostic d'anomalies Symfony et React.
+  \item \textbf{Pipelines de déploiement Ansible} lancés depuis Bitbucket (dépendances, migrations, mise en ligne) et accès aux serveurs par clés et tunnels SSH.
 \end{itemize}
 
 \experience{Développeur full-stack}{Janv. 2026\dateto févr. 2026}
   {Éducation nationale}{Freelance}{Alès, à distance}
   {Dossiers d'aménagement des élèves, établissements du Gard}
 \begin{itemize}
-  \item Conception de la \textbf{base de données} et de l'application PHP, dossiers centralisés, personnel formé à l'outil.
+  \item Mission menée de bout en bout : \textbf{conception de la base de données}, application PHP, workflows automatisés, dossiers centralisés, personnel formé à l'outil.
 \end{itemize}
 
 \experience{Développeur full-stack}{Sept. 2025\dateto janv. 2026}
   {Solutions Solstice}{Alternance}{Île-de-France}
   {Éditeur d'un logiciel de surveillance environnementale (DAHS)}
 \begin{itemize}
-  \item Java, requêtes \textbf{SQL} automatisées, participation à la \textbf{certification}.
+  \item Fonctionnalités Java et participation à la \textbf{certification du logiciel}.
+  \item Requêtes \textbf{SQL} automatisées et analyse des diagnostics assistée par l'IA.
 \end{itemize}
 
 \experience{Conseiller vente \& services}{Juil. 2025\dateto août 2025}
   {Boulanger}{Job d'été}{Lattes}{}
 \begin{itemize}
-  \item Conseil client, SAV et présentation de \textbf{solutions de financement}.
+  \item Conseil client, SAV et présentation d'offres de \textbf{crédit à la consommation}.
 \end{itemize}
 
 \cvsection{Projets finance et data}
 \begin{itemize}[itemsep=1pt]
   \item \textbf{Scoring de crédit} {\color{muted}· en binôme, en cours · Python, scikit-learn, NumPy}\newline
-    Quel seuil d'acceptation maximise le profit d'un prêteur ? Probabilité de défaut, données de 30 000 clients (AUC de test 0,715), régression logistique recodée à la main.
-  \item \textbf{Graphe du lobbying financier} {\color{muted}· en binôme, en cours · Python, SPARQL}\newline
-    432 organisations du secteur financier, à partir de données ouvertes (HATVP, Sirene).
-  \item \textbf{Base de données AC-Motors} {\color{muted}· MCD, MLD, SQL : ventes, stock, clients}
+    Quel seuil d'acceptation maximise le profit ? Probabilité de défaut sur 30 000 clients (AUC 0,715), régression logistique recodée à la main.
+  \item \textbf{Graphe de connaissances du lobbying financier} {\color{muted}· RDF, OWL, SPARQL}\newline
+    432 organisations du secteur financier, données HATVP et Sirene, en binôme.
+  \item \textbf{Base de données AC-Motors} {\color{muted}· MCD, MLD, requêtes métier, SQL en ligne}
   \item \textbf{Cahier des charges (AMOA)} {\color{muted}· analyse des besoins, UML, spécifications}
-  \item \textbf{Réseau de neurones from scratch} {\color{muted}· Python, NumPy, rétropropagation}
+  \item \textbf{Réseau de neurones from scratch} {\color{muted}· Python, NumPy, deep learning, rétropropagation}
+  \item \textbf{Descente de gradient en images} {\color{muted}· TypeScript, démo interactive}
 \end{itemize}
 {\small\color{muted}Détails et démos sur le portfolio (QR code en haut à droite).}
 
@@ -95,17 +102,18 @@ stage, pendant ma L3 MIAGE puis mon master MIAGE.
   {Maths et NSI, option maths expertes.}
 
 \sidesection{Compétences}
-\skillgroup{Données \& SQL}{SQL avancé, MySQL, PL/SQL, modélisation (MCD, MLD), index}
+\skillgroup{Données \& SQL}{SQL avancé, MySQL, PL/SQL, SQLite, MCD et MLD, index, Doctrine}
 \skillgroup{Data \& risque de crédit}{Python, pandas, NumPy, scikit-learn, régression logistique}
-\skillgroup{Mathématiques}{Probabilités, statistiques, algèbre linéaire, optimisation, graphes}
-\skillgroup{Sécurité \& DevOps}{MFA, SSH, Linux, réseaux, Ansible, Git}
-\skillgroup{Développement}{PHP, Symfony, Java, C, C++, React}
+\skillgroup{Mathématiques}{Algèbre linéaire, probabilités, statistiques, graphes, optimisation, analyse numérique}
+\skillgroup{Sécurité, réseaux \& DevOps}{MFA, SSH, TCP/IP, sous-réseaux, Linux, Ansible, Bitbucket Pipelines, Git}
+\skillgroup{Développement}{PHP, Symfony, API Platform, Java, C et C++, React, TypeScript}
 \skillgroup{Conseil \& méthodes}{Spécifications, AMOA, recette, Agile (Scrum), UML, gestion de projet}
 
 \sidesection{Savoir-être}
 \softskill{Rigueur}{Crédit réglementé, recette, certification}
-\softskill{Relation client}{Présentation client, conseil en magasin}
+\softskill{Relation client}{Client, conseil en magasin, besoins métier}
 \softskill{Autonomie}{Mission freelance menée de bout en bout}
+\softskill{Transmettre}{Personnel et nouveaux scouts formés}
 
 \sidesection{Langues}
 \langitem{Français}{natif}{5}
@@ -120,9 +128,8 @@ stage, pendant ma L3 MIAGE puis mon master MIAGE.
 
 \sidesection{Centres d'intérêt}
 \interest{\drawball}{Volley, beach-volley, tennis, lutte}
-\interest{\drawnote}{Piano}
 \interest{\drawglobe}{Voyages : Roumanie, Angleterre, Espagne}
-\interest{\drawatom}{Vulgarisation scientifique}
+\interest{\drawnote}{Piano, vulgarisation scientifique}
 
 \end{minipage}
 

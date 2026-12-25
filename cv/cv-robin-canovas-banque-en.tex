@@ -16,18 +16,22 @@
     statistics, probability},
 }
 
+% Interligne et bandeau un peu resserrés : cette version porte plus de contenu, toujours sur une page.
+\setlength{\headerheight}{42.5mm}
+\linespread{0.97}\selectfont
+
 \begin{document}
 \makeheader
 
 % ============================== Main column ================================
 \begin{minipage}[t]{\mainwidth}
-\raggedright
+\raggedright\fontsize{9.6}{11.5}\selectfont
 
 \cvsection{Profile}
 Third-year Computer Science student (BUT), in work-study at Ellipses. As an intern, I worked for four months
-for \textbf{Domofinance}, a home-improvement lender owned by \textbf{BNP Paribas Personal Finance} and EDF, in a regulated setting.
-I am building on that experience with a \textbf{credit scoring} project. I want to join a \textbf{bank}, through work-study or
-an internship, during my L3 in MIAGE and then my MIAGE master's.
+for \textbf{Domofinance}, a home-improvement lender owned by \textbf{BNP Paribas Personal Finance} and EDF, in a highly regulated setting: secured access, acceptance testing, controlled releases.
+I am building on that experience with a \textbf{credit scoring} project. I want to join a \textbf{bank or a large group}, through work-study or
+internships, during my L3 in MIAGE, which will strengthen my maths and management foundations, then my MIAGE master's.
 
 \cvsection{Professional experience}
 
@@ -35,8 +39,9 @@ an internship, during my L3 in MIAGE and then my MIAGE master's.
   {Éditions Ellipses}{Apprenticeship}{Paris}
   {France's leading publisher for universities and preparatory classes}
 \begin{itemize}
-  \item Designed, delivered and now maintain a \textbf{royalties management module}: validated Excel import, automated calculation, payment workflow through to \textbf{accounting entries} (Symfony, Doctrine, MySQL).
+  \item Designed, delivered and now maintain a \textbf{royalties management module}: Excel import (PhpSpreadsheet) with validation before saving, automated royalty calculation, payment workflow through to \textbf{accounting entries}.
   \item \textbf{Presented the software and its options to a client}, took part in business-model discussions: first client signed.
+  \item Internal web platform: \textbf{Symfony, Twig, Doctrine, MySQL}, testing, Git.
 \end{itemize}
 
 \experience{Development Analyst}{Apr. 2026\dateto Jul. 2026}
@@ -45,39 +50,41 @@ an internship, during my L3 in MIAGE and then my MIAGE master's.
 \begin{itemize}
   \item On a regulated \textbf{consumer-credit platform}: implemented \textbf{multi-factor authentication} (about 3,500 users) and transactional e-mail filtering.
   \item Gathered business requirements and wrote \textbf{specifications}, in Scrum.
-  \item \textbf{Acceptance testing} of partner deliverables before release.
-  \item Automated releases (Ansible), server access through SSH tunnels.
+  \item \textbf{Acceptance testing} of partner deliverables, debugged Symfony and React issues.
+  \item \textbf{Ansible deployment pipelines} triggered from Bitbucket (dependencies, migrations, go-live), with server access through SSH keys and tunnels.
 \end{itemize}
 
 \experience{Full-Stack Developer}{Jan. 2026\dateto Feb. 2026}
   {French Ministry of Education}{Freelance}{Alès, remote}
   {Student accommodation files, schools in the Gard area}
 \begin{itemize}
-  \item Designed the \textbf{database} and the PHP app, centralised the case files, trained staff on the tool.
+  \item Ran it end to end: \textbf{database design}, PHP app, automated workflows, centralised case files, staff trained on the tool.
 \end{itemize}
 
 \experience{Full-Stack Developer}{Sept. 2025\dateto Jan. 2026}
   {Solutions Solstice}{Apprenticeship}{Paris region}
   {Publisher of environmental monitoring software (DAHS)}
 \begin{itemize}
-  \item Java, automated \textbf{SQL} queries, contribution to the \textbf{certification}.
+  \item Java features and contribution to the \textbf{software certification}.
+  \item Automated \textbf{SQL} queries and AI-assisted analysis of system diagnostics.
 \end{itemize}
 
 \experience{Retail Sales \& Service Advisor}{Jul. 2025\dateto Aug. 2025}
   {Boulanger}{Summer job}{Lattes}{}
 \begin{itemize}
-  \item Customer advice, after-sales support, \textbf{financing solutions}.
+  \item Customer advice, after-sales support and \textbf{consumer credit} offers.
 \end{itemize}
 
 \cvsection{Finance and data projects}
 \begin{itemize}[itemsep=1pt]
   \item \textbf{Credit scoring} {\color{muted}· team of 2, in progress · Python, scikit-learn, NumPy}\newline
-    Which acceptance threshold maximises a lender's profit? Probability of default, data on 30,000 clients (test AUC 0.715), logistic regression rewritten by hand.
-  \item \textbf{Financial lobbying graph} {\color{muted}· team of 2, in progress · Python, SPARQL}\newline
-    432 financial-sector organisations, built from open data (HATVP, Sirene).
-  \item \textbf{AC-Motors database} {\color{muted}· data models, SQL: sales, stock, customers}
+    Which acceptance threshold maximises a lender's profit? Probability of default on 30,000 clients (AUC 0.715), logistic regression coded by hand.
+  \item \textbf{Financial lobbying knowledge graph} {\color{muted}· RDF, OWL, SPARQL}\newline
+    432 financial-sector organisations, HATVP and Sirene open data, team of 2.
+  \item \textbf{AC-Motors database} {\color{muted}· data models, SQL queries, online playground}
   \item \textbf{Requirements specification} {\color{muted}· needs analysis, UML, functional specs}
-  \item \textbf{Neural network from scratch} {\color{muted}· Python, NumPy, backpropagation}
+  \item \textbf{Neural network from scratch} {\color{muted}· Python, NumPy, deep learning, backpropagation}
+  \item \textbf{Gradient descent, visualised} {\color{muted}· TypeScript, linear regression, interactive demo}
 \end{itemize}
 {\small\color{muted}Details and demos on my portfolio (QR code, top right).}
 
@@ -97,17 +104,18 @@ an internship, during my L3 in MIAGE and then my MIAGE master's.
   {Mathematics and Computer Science, Advanced Mathematics option.}
 
 \sidesection{Skills}
-\skillgroup{Data \& SQL}{Advanced SQL, MySQL, PL/SQL, data modelling, indexing}
+\skillgroup{Data \& SQL}{Advanced SQL, MySQL, PL/SQL, SQLite, data modelling, indexing, Doctrine}
 \skillgroup{Data science \& credit risk}{Python, pandas, NumPy, scikit-learn, logistic regression}
-\skillgroup{Mathematics}{Probability, statistics, linear algebra, optimisation, graph theory}
-\skillgroup{Security \& DevOps}{MFA, SSH, Linux, networks, Ansible, Git}
-\skillgroup{Development}{PHP, Symfony, Java, C, C++, React}
+\skillgroup{Mathematics}{Linear algebra, probability, statistics, graph theory, optimisation}
+\skillgroup{Security, networks \& DevOps}{MFA, SSH, TCP/IP, subnetting, Linux, Ansible, Bitbucket Pipelines, Git}
+\skillgroup{Development}{PHP, Symfony, API Platform, Java, C and C++, React, TypeScript}
 \skillgroup{Consulting \& methods}{Specifications, business analysis, testing, Agile (Scrum), UML, project management}
 
 \sidesection{Soft skills}
 \softskill{Rigour}{Regulated credit, testing, certification}
-\softskill{Customer-facing}{Software presented to a client, in-store advice}
+\softskill{Customer-facing}{Client, in-store advice, business requirements}
 \softskill{Ownership}{Freelance project run end to end}
+\softskill{Teaching others}{Trained staff on a new tool and new scouts}
 
 \sidesection{Languages}
 \langitem{French}{native}{5}
@@ -122,9 +130,8 @@ an internship, during my L3 in MIAGE and then my MIAGE master's.
 
 \sidesection{Interests}
 \interest{\drawball}{Volleyball, beach volley, tennis, wrestling}
-\interest{\drawnote}{Piano}
 \interest{\drawglobe}{Travel: Romania, England, Spain}
-\interest{\drawatom}{Science popularisation}
+\interest{\drawnote}{Piano, science popularisation}
 
 \end{minipage}
 
