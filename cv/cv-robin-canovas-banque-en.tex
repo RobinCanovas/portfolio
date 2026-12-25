@@ -1,12 +1,20 @@
 % ---------------------------------------------------------------------------
 %  Resume of Robin Canovas, banking version in English (work-study or
-%  internship in a bank or large group). Same layout as cv-robin-canovas-en.tex:
-%  only the headline, profile and order of arguments change. Compile with XeLaTeX.
+%  internship in a bank or large group). Same layout and facts as cv-robin-canovas-en.tex,
+%  but headline, profile, experience, projects and skills are written for banking. Compile with XeLaTeX.
 % ---------------------------------------------------------------------------
 \def\cvenglish{}
 \input{cv-layout}
-\renewcommand{\cvheadline}{Computer Science student, work-study \,·\, Banking environment experience}
-\renewcommand{\cvheaddomains}{Security \,·\, Databases \& SQL \,·\, DevOps \,·\, Mathematics}
+\renewcommand{\cvheadline}{Computer Science student, work-study \,·\, Banking, finance \& data}
+\renewcommand{\cvheaddomains}{Data \& SQL \,·\, Credit scoring \,·\, Security \,·\, Mathematics}
+\hypersetup{
+  pdfsubject={Computer Science student, work-study or internship in banking and finance},
+  pdfkeywords={Computer Science, work-study, apprenticeship, internship, banking, finance, consumer credit,
+    credit scoring, credit risk, probability of default, logistic regression, AUC, Python, pandas, NumPy,
+    scikit-learn, SQL, MySQL, PL/SQL, data analysis, BNP Paribas, Domofinance, MFA, security, acceptance testing,
+    specifications, business analysis, accounting entries, Symfony, PHP, Java, Ansible, SSH, Linux, Scrum, UML,
+    statistics, probability},
+}
 
 \begin{document}
 \makeheader
@@ -16,10 +24,10 @@
 \raggedright
 
 \cvsection{Profile}
-Third-year Computer Science student (BUT), in work-study at Ellipses. During my internship
-I worked for Domofinance, owned by \textbf{BNP Paribas Personal Finance} and EDF, in a highly regulated setting: secured access,
-acceptance testing, controlled releases. I want to continue in \textbf{banking or a large group},
-through work-study or internships during my L3 in MIAGE, which will strengthen my maths and management foundations, then my MIAGE master's.
+Third-year Computer Science student (BUT), in work-study at Ellipses. As an intern, I worked for four months
+for \textbf{Domofinance}, a home-improvement lender owned by \textbf{BNP Paribas Personal Finance} and EDF, in a regulated setting.
+I am building on that experience with a \textbf{credit scoring} project. I want to join a \textbf{bank}, through work-study or
+an internship, during my L3 in MIAGE and then my MIAGE master's.
 
 \cvsection{Professional experience}
 
@@ -27,8 +35,7 @@ through work-study or internships during my L3 in MIAGE, which will strengthen m
   {Éditions Ellipses}{Apprenticeship}{Paris}
   {France's leading publisher for universities and preparatory classes}
 \begin{itemize}
-  \item Development on the internal web platform: \textbf{Symfony, Twig, Doctrine, MySQL}, testing, Git.
-  \item Designed, delivered and now maintain a \textbf{royalties management module}: Excel import (\textbf{PhpSpreadsheet}) with validation before saving, automated royalty calculation and payment workflow through to accounting entries.
+  \item Designed, delivered and now maintain a \textbf{royalties management module}: validated Excel import, automated calculation, payment workflow through to \textbf{accounting entries} (Symfony, Doctrine, MySQL).
   \item \textbf{Presented the software and its options to a client}, took part in business-model discussions: first client signed.
 \end{itemize}
 
@@ -36,43 +43,43 @@ through work-study or internships during my L3 in MIAGE, which will strengthen m
   {Acelys Services Numériques}{Internship · 4 months}{Montpellier}
   {IT services company · Client: Domofinance (\textbf{\color{ink}BNP Paribas} Personal Finance × EDF)}
 \begin{itemize}
-  \item Implemented \textbf{multi-factor authentication} (about 3,500 users) and e-mail filtering.
-  \item Gathered business requirements and wrote specifications, in Scrum.
-  \item Tested partner deliverables, debugged Symfony and React issues.
-  \item \textbf{Ansible deployment pipelines} triggered from Bitbucket (dependencies, migrations, go-live), with server access through \textbf{SSH keys and tunnels}.
+  \item On a regulated \textbf{consumer-credit platform}: implemented \textbf{multi-factor authentication} (about 3,500 users) and transactional e-mail filtering.
+  \item Gathered business requirements and wrote \textbf{specifications}, in Scrum.
+  \item \textbf{Acceptance testing} of partner deliverables before release.
+  \item Automated releases (Ansible), server access through SSH tunnels.
 \end{itemize}
 
 \experience{Full-Stack Developer}{Jan. 2026\dateto Feb. 2026}
   {French Ministry of Education}{Freelance}{Alès, remote}
   {Student accommodation files, schools in the Gard area}
 \begin{itemize}
-  \item Ran it end to end: \textbf{database design}, PHP app, automated workflows.
-  \item Centralised the case files and trained staff on the tool.
+  \item Designed the \textbf{database} and the PHP app, centralised the case files, trained staff on the tool.
 \end{itemize}
 
 \experience{Full-Stack Developer}{Sept. 2025\dateto Jan. 2026}
   {Solutions Solstice}{Apprenticeship}{Paris region}
   {Publisher of environmental monitoring software (DAHS)}
 \begin{itemize}
-  \item Java features and contribution to the \textbf{software certification}.
-  \item Automated SQL queries and AI-assisted analysis of system diagnostics.
+  \item Java, automated \textbf{SQL} queries, contribution to the \textbf{certification}.
 \end{itemize}
 
 \experience{Retail Sales \& Service Advisor}{Jul. 2025\dateto Aug. 2025}
   {Boulanger}{Summer job}{Lattes}{}
 \begin{itemize}
-  \item Customer advice, after-sales support and consumer credit offers.
+  \item Customer advice, after-sales support, \textbf{financing solutions}.
 \end{itemize}
 
-\cvsection{Selected projects}
+\cvsection{Finance and data projects}
 \begin{itemize}[itemsep=1pt]
+  \item \textbf{Credit scoring} {\color{muted}· team of 2, in progress · Python, scikit-learn, NumPy}\newline
+    Which acceptance threshold maximises a lender's profit? Probability of default, data on 30,000 clients (test AUC 0.715), logistic regression rewritten by hand.
+  \item \textbf{Financial lobbying graph} {\color{muted}· team of 2, in progress · Python, SPARQL}\newline
+    432 financial-sector organisations, built from open data (HATVP, Sirene).
+  \item \textbf{AC-Motors database} {\color{muted}· data models, SQL: sales, stock, customers}
   \item \textbf{Requirements specification} {\color{muted}· needs analysis, UML, functional specs}
-  \item \textbf{AC-Motors database} {\color{muted}· data models, SQL queries, online playground}
-  \item \textbf{Neural network from scratch} {\color{muted}· Python, NumPy, backpropagation, deep learning}
-  \item \textbf{Gradient descent, visualised} {\color{muted}· TypeScript, linear regression, interactive demo}
-  \item \textbf{Financial lobbying knowledge graph} {\color{muted}· RDF, OWL, SPARQL, open data}
+  \item \textbf{Neural network from scratch} {\color{muted}· Python, NumPy, backpropagation}
 \end{itemize}
-{\small\color{muted}Interactive demos on my portfolio (QR code, top right).}
+{\small\color{muted}Details and demos on my portfolio (QR code, top right).}
 
 \end{minipage}%
 \hfill%
@@ -90,17 +97,17 @@ through work-study or internships during my L3 in MIAGE, which will strengthen m
   {Mathematics and Computer Science, Advanced Mathematics option.}
 
 \sidesection{Skills}
-\skillgroup{Databases}{Advanced SQL, MySQL, PL/SQL, SQLite, data modelling, indexing, Doctrine}
-\skillgroup{Security, networks \& DevOps}{MFA, SSH, TCP/IP, subnetting, Linux, Ansible, Bitbucket Pipelines, Git}
-\skillgroup{Mathematics}{Linear algebra, probability, statistics, graph theory, optimisation}
-\skillgroup{Development}{PHP, Symfony, API Platform, Java, Python, C and C++, React, TypeScript}
+\skillgroup{Data \& SQL}{Advanced SQL, MySQL, PL/SQL, data modelling, indexing}
+\skillgroup{Data science \& credit risk}{Python, pandas, NumPy, scikit-learn, logistic regression}
+\skillgroup{Mathematics}{Probability, statistics, linear algebra, optimisation, graph theory}
+\skillgroup{Security \& DevOps}{MFA, SSH, Linux, networks, Ansible, Git}
+\skillgroup{Development}{PHP, Symfony, Java, C, C++, React}
 \skillgroup{Consulting \& methods}{Specifications, business analysis, testing, Agile (Scrum), UML, project management}
 
 \sidesection{Soft skills}
-\softskill{Rigour}{Regulated banking setting, certification}
-\softskill{Customer-facing}{In-store advice, business requirements}
+\softskill{Rigour}{Regulated credit, testing, certification}
+\softskill{Customer-facing}{Software presented to a client, in-store advice}
 \softskill{Ownership}{Freelance project run end to end}
-\softskill{Teaching others}{Trained staff on a new tool and new scouts}
 
 \sidesection{Languages}
 \langitem{French}{native}{5}
