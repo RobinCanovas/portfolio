@@ -122,7 +122,7 @@ export const fr: FrOverlay = {
       missions: [
         {
           title: 'Développement',
-          items: ['Développer et maintenir des fonctionnalités de la plateforme Symfony / PHP de l’éditeur.', 'Appliquer les pratiques de qualité, de revue de code et de tests de l’équipe.'],
+          items: ['Développer et maintenir des fonctionnalités de la plateforme Symfony / PHP de l’éditeur.', 'Conception et livraison du module de gestion des droits d’auteur, dont j’assure toujours la maintenance.', 'Appliquer les pratiques de qualité, de revue de code et de tests de l’équipe.'],
         },
         {
           title: 'Espace auteur DBooker',
@@ -493,7 +493,7 @@ export const fr: FrOverlay = {
       outcome: [
         'Import des ventes depuis des fichiers Excel (PhpSpreadsheet), avec des contrôles avant tout enregistrement.',
         'Calcul automatisé des droits, puis un circuit de paiement jusqu’aux écritures comptables.',
-        'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests, puis livré.',
+        'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests, puis livré ; j’en assure toujours la maintenance.',
         'Présenté à un client avec ses options, puis signé : un premier client, avec l’objectif d’en avoir d’autres.',
       ],
       highlights: ['Gestion des droits d’auteur', 'Plusieurs éditeurs diffusés', 'Symfony · Twig · MySQL', 'Pratiques de l’équipe interne'],

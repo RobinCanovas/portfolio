@@ -170,6 +170,7 @@ export const experiences: Experience[] = [
         title: 'Development',
         items: [
           'Develop and maintain features of the publisher’s Symfony / PHP platform.',
+          'Designed and delivered the royalties management module, which I still maintain.',
           'Apply the team’s code-quality, review and testing practices.',
         ],
       },
@@ -384,7 +385,7 @@ export const allProjects: Project[] = [
     outcome: [
       'Sales imported from Excel files (PhpSpreadsheet), checked before anything is saved.',
       'Royalties calculated automatically, then a payment workflow down to the accounting entries.',
-      'Built within the in-house technical team, with its review and testing practices, and delivered.',
+      'Built within the in-house technical team, with its review and testing practices, delivered, and still maintained by me.',
       'Presented to a client with its options, and signed: a first client, with more as the goal.',
     ],
     highlights: ['Royalties management', 'Several distributed publishers', 'Symfony · Twig · MySQL', 'In-house team practices'],
