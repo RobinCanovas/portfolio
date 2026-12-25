@@ -359,23 +359,28 @@ export const fr: FrOverlay = {
       problem:
         'Passer d’une prédiction à une décision : un modèle de défaut ne sert que s’il dit au prêteur qui accepter, avec des hypothèses de marge et de perte posées clairement. Notre hypothèse : le bon seuil dépend moins de la précision du modèle que de ce que rapporte un bon client par rapport à ce que coûte un défaut.',
       outcome: [
-        'Semaine 1 : 22,1 % des clients font défaut le mois suivant, la référence à battre.',
-        'Le retard de paiement est le signal le plus fort : 13,8 % de défaut sans retard, 69,1 % avec deux mois de retard.',
+        'Premier modèle : une régression logistique qui classe un client en défaut au-dessus d’un bon client environ 7 fois sur 10 (AUC de test de 0,715), sans surapprentissage visible.',
+        'Ma partie : la fonction de coût, son gradient et la méthode de Newton écrits à la main avec NumPy. On retrouve les 24 mêmes paramètres que scikit-learn.',
+        'Le retard de paiement est le signal le plus fort : 13,8 % de défaut sans retard, 69,1 % à deux mois de retard, contre 22,1 % en moyenne. À lui seul, le dernier retard atteint déjà une AUC de 0,683.',
         'La règle de décision écrite avant tout modèle : accepter quand (1 − p)·m − p·L > 0.',
-        'Un plan sur cinq semaines : exploration, régression logistique, comparaison et calibration des modèles, courbe profit-seuil, puis une note de 2 pages.',
+        'La suite : arbres boostés et calibration, puis la courbe profit-seuil et une note de 2 pages.',
         'Le travail réparti entre nous deux et relu par pull requests, pour que l’historique montre qui a fait quoi.',
       ],
-      highlights: ['Probabilité de défaut', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
+      highlights: ['Probabilité de défaut', 'AUC de test 0,715', 'Profit attendu selon le seuil', 'Hypothèses explicites, données publiques'],
       build: [
         { title: 'Données', detail: 'Jeu de données UCI « Default of Credit Card Clients », téléchargé par le notebook.' },
         { title: 'Exploration', detail: 'Notebook pandas et premiers graphiques.' },
-        { title: 'Modèles', detail: 'Régression logistique, puis arbres boostés, comparés et calibrés.' },
+        { title: 'Modèles', detail: 'Régression logistique sur une séparation stratifiée 70/30, avec scikit-learn et à la main ; arbres boostés et calibration ensuite.' },
         { title: 'Décision', detail: 'Seuil optimal, sensibilité aux hypothèses, vérification d’équité.' },
       ],
       maths: [
         {
           title: 'Quand un prêt vaut-il la peine ?',
           text: 'p est la probabilité de défaut estimée, m la marge si le client rembourse et L la perte s’il fait défaut. Le seuil dépend d’abord du rapport entre marge et perte, que l’analyse fait varier.',
+        },
+        {
+          title: 'Que dit un coefficient ?',
+          text: 'Ajouter une unité à une variable multiplie la cote de défaut par eʷ, toutes choses égales par ailleurs. Chaque mois de retard supplémentaire en septembre la multiplie par environ 1,79 (intervalle à 95 % : 1,72 à 1,87).',
         },
       ],
     },
