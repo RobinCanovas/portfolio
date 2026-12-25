@@ -486,7 +486,7 @@ export const fr: FrOverlay = {
       outcome: [
         'Import des ventes depuis des fichiers Excel (PhpSpreadsheet), avec des contrôles avant tout enregistrement.',
         'Calcul automatisé des droits, puis un circuit de paiement jusqu’aux écritures comptables.',
-        'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests ; travail en cours.',
+        'Développé au sein de l’équipe technique interne, avec ses pratiques de revue et de tests, puis livré.',
       ],
       highlights: ['Gestion des droits d’auteur', 'Plusieurs éditeurs diffusés', 'Symfony · Twig · MySQL', 'Pratiques de l’équipe interne'],
       build: [

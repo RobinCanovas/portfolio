@@ -377,7 +377,7 @@ export const allProjects: Project[] = [
     outcome: [
       'Sales imported from Excel files (PhpSpreadsheet), checked before anything is saved.',
       'Royalties calculated automatically, then a payment workflow down to the accounting entries.',
-      'Built within the in-house technical team, with its review and testing practices; work in progress.',
+      'Built within the in-house technical team, with its review and testing practices, and delivered.',
     ],
     highlights: ['Royalties management', 'Several distributed publishers', 'Symfony · Twig · MySQL', 'In-house team practices'],
     build: [
