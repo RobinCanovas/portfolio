@@ -220,7 +220,7 @@ export const fr: FrOverlay = {
       duration: 'En cours',
       location: 'Toulouse, Occitanie',
       summary:
-        'Bénévole responsable de l’informatique de l’association : conception de son site web, structuration de toute sa visibilité, et refonte en cours du site sur une plateforme PHP sur mesure avec CMS pour les membres et conformité RGPD intégrée.',
+        'Bénévole responsable de l’informatique de l’association : conception de son site web, structuration de toute sa visibilité, puis refonte du site sur une plateforme PHP sur mesure avec CMS pour les membres et conformité RGPD intégrée.',
       missions: [
         {
           title: 'Site web',
@@ -245,7 +245,7 @@ export const fr: FrOverlay = {
           title: 'Espace membres & CMS',
           items: [
             'Création d’un espace membres protégé par identifiant avec un petit CMS sur mesure, pour que les membres publient des actualités sans toucher au code.',
-            'Refonte du site en PHP et Vite, sans framework, sur l’hébergement OVH existant de l’association (nouvelle version en préproduction, appelée à remplacer WordPress).',
+            'Refonte du site en PHP et Vite, sans framework, sur l’hébergement OVH existant de l’association (nouvelle version en ligne, à la place de WordPress).',
           ],
         },
         {
@@ -531,12 +531,12 @@ export const fr: FrOverlay = {
       title: 'Site web d’Aeroboat France',
       context: 'Aeroboat France · Bénévolat',
       description:
-        'Le site de l’association, conçu et développé de zéro : un site WordPress en ligne, et une nouvelle version PHP sur mesure en préproduction, avec CMS pour les membres, pages en français et en anglais et RGPD intégré.',
+        'Le site de l’association, conçu et développé de zéro : une première version sous WordPress, puis un site PHP sur mesure, aujourd’hui en ligne, avec CMS pour les membres, pages en français et en anglais et RGPD intégré.',
       problem:
         'Une toute jeune association avait besoin d’une présence en ligne crédible pour présenter ses projets et ses fondateurs, et attirer membres et partenaires, tout en traitant correctement les données personnelles des membres et des candidats.',
       outcome: [
         'Site en ligne présentant l’association et son équipe, cohérent sur ordinateur, tablette et mobile.',
-        'Nouvelle version en préproduction : PHP + Vite sur mesure, bilingue, avec espace membres et petit CMS pour publier des actualités.',
+        'Nouvelle version en ligne : PHP + Vite sur mesure, bilingue, avec espace membres et petit CMS pour publier des actualités.',
         'RGPD dès la conception : pages confidentialité, cookies et mentions légales, formulaire de droits, purge automatique des données, aucun traceur pour les visiteurs.',
       ],
       highlights: ['Architecture de l’information', 'CMS sur mesure', 'RGPD dès la conception', 'Performance & SEO'],

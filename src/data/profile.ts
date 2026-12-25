@@ -298,7 +298,7 @@ export const experiences: Experience[] = [
     mode: 'Remote',
     current: true,
     summary:
-      'Volunteer in charge of the association’s IT: built its website, structured its whole visibility, and is now rebuilding the site as a custom PHP platform with a members’ CMS and built-in GDPR compliance.',
+      'Volunteer in charge of the association’s IT: built its website, structured its whole visibility, then rebuilt the site as a custom PHP platform with a members’ CMS and built-in GDPR compliance.',
     missions: [
       {
         title: 'Website',
@@ -323,7 +323,7 @@ export const experiences: Experience[] = [
         title: 'Members’ area & CMS',
         items: [
           'Built a login-protected members’ area with a small custom CMS, so members can publish news posts without touching code.',
-          'Rebuilt the site on PHP and Vite, without a framework, on the association’s existing OVH hosting (new version in preview, currently replacing WordPress).',
+          'Rebuilt the site on PHP and Vite, without a framework, on the association’s existing OVH hosting (now live, replacing the first WordPress version).',
         ],
       },
       {
@@ -522,11 +522,11 @@ export const allProjects: Project[] = [
     experienceId: 'aeroboat',
     year: '2025',
     description:
-      'The association’s website, designed and built from scratch: a live WordPress site, and a new custom PHP version in preview with a members’ CMS, French/English pages and GDPR built in.',
+      'The association’s website, designed and built from scratch: a first version on WordPress, then a custom PHP site, now live, with a members’ CMS, French/English pages and GDPR built in.',
     problem: 'A brand-new association needed a credible online presence to present its projects and founders, and to attract members and partners, while handling members’ and applicants’ personal data properly.',
     outcome: [
       'Live website presenting the association and its team, consistent on desktop, tablet and mobile.',
-      'New version in preview: custom PHP + Vite, bilingual, with a members’ area and a small CMS to publish news.',
+      'New version live: custom PHP + Vite, bilingual, with a members’ area and a small CMS to publish news.',
       'GDPR by design: privacy, cookie and legal pages, rights form, automatic data purge, no trackers for visitors.',
     ],
     highlights: ['Information architecture', 'Custom CMS', 'GDPR by design', 'Performance & SEO'],
